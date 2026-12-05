@@ -50,8 +50,8 @@ const DEFAULTS = {
     guestPhoto1Done: 'Foto 2 de 2 — ¡una más!',
     guestWhatsappButton: 'Enviar a Sara por WhatsApp',
     guestWhatsappHint: 'Pega la foto en el chat y toca HD en la parte de arriba para que llegue en alta calidad',
-    guestWhatsappMessage: '¡Hola! Te envío mi foto del quinceañero de Sara Sofía. Pégala aquí, ya está copiada en tu portapapeles 📸',
-    guestWhatsappMessageFallback: '¡Hola! Te envío mi foto del quinceañero de Sara Sofía. La descargué a tu teléfono, adjúntala desde tus archivos 📸'
+    guestWhatsappMessage: 'Pega aquí la foto del portapapeles y toca HD arriba 📸',
+    guestWhatsappMessageFallback: 'Adjunta la foto que descargaste y toca HD arriba 📸'
   }
 };
 
