@@ -3,9 +3,14 @@
    Cabina desatendida: PWA offline, cámara frontal, montaje 4x6.
    Guardado e impresión vía Apple Shortcuts (el montaje viaja por el
    portapapeles: el Shortcut lo guarda en Fotos y/o lo imprime).
-   Regla de oro: NINGÚN camino descarta la foto — los tres botones guardan. */
+   Regla de oro: NINGÚN camino descarta la foto — los tres botones guardan.
+   Modo invitado (?guest=1): el invitado abre la cabina en su propio
+   teléfono desde un QR; no hay Shortcuts ni impresión — el montaje se
+   guarda con Compartir o con descarga directa. Necesita internet en su
+   teléfono, porque la página se sirve desde git.inriris.com. */
 
 const $ = (s) => document.querySelector(s);
+const GUEST = new URLSearchParams(location.search).get('guest') === '1';
 
 const DEFAULTS = {
   event: { name: 'Sara Sofía', subtitle: 'Mis Quince Años', date: 'Abril 2027', monogram: 'XV' },
@@ -29,7 +34,11 @@ const DEFAULTS = {
     previewButton: '📸 Toma tus fotos',
     resultTitle: '¡Quedó brutal!',
     resultHint: 'Toca Continuar y elige Imprimir PB o Compartir PB',
-    btnContinue: 'Continuar'
+    btnContinue: 'Continuar',
+    guestAttractHint: 'Modo invitado · tu foto se guarda en tu teléfono',
+    guestResultHint: 'Toca Guardar foto y guárdala en tu teléfono',
+    guestSaveButton: 'Guardar foto',
+    guestSaved: '¡Listo!'
   }
 };
 
@@ -446,7 +455,7 @@ function showResult() {
     compositeBlob = blob;
     $('#result-img').src = URL.createObjectURL(blob);
     $('#btn-continue').disabled = false;
-    $('#btn-continue').textContent = CFG.texts.btnContinue;
+    $('#btn-continue').textContent = GUEST ? CFG.texts.guestSaveButton : CFG.texts.btnContinue;
   }, 'image/png');
   showScreen('result');
 }
@@ -462,8 +471,40 @@ function showResult() {
    de app (un Shortcut que imprime o que abre la cabina), y esperar por
    ella dejaba el botón activo sin cuenta atrás. Solo se cancela el regreso
    si el invitado cierra la hoja sin elegir nada. Plan B (si Compartir no
-   está disponible): portapapeles + shortcuts:// con "Imprimir PB". */
+   está disponible): portapapeles + shortcuts:// con "Imprimir PB".
+   En modo invitado no hay Shortcuts: shareGuest() guarda con el share
+   sheet del teléfono o con descarga directa del PNG. */
+async function shareGuest() {
+  clearResetTimer();
+  if (!compositeBlob) return;
+  const btn = $('#btn-continue');
+  const file = new File([compositeBlob], 'sara-sofia-xv.png', { type: 'image/png' });
+  const returnTimer = () => setTimeout(() => showAttract(), (CFG.timing.returnDelaySeconds || 5) * 1000);
+  if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+    btn.disabled = true;
+    btn.textContent = CFG.texts.guestSaved || '¡Listo!';
+    const t = returnTimer();
+    navigator.share({ files: [file] }).catch(() => {
+      clearTimeout(t);
+      btn.disabled = false;
+      btn.textContent = CFG.texts.guestSaveButton;
+    });
+    return;
+  }
+  // Sin Compartir: descarga directa del PNG.
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(compositeBlob);
+  a.download = 'sara-sofia-xv.png';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  btn.disabled = true;
+  btn.textContent = CFG.texts.guestSaved || '¡Listo!';
+  returnTimer();
+}
+
 async function shareComposite() {
+  if (GUEST) return shareGuest();
   clearResetTimer();
   if (!compositeBlob) return;
   try {
@@ -520,12 +561,12 @@ function applyTexts() {
   $('#attract-title').textContent = CFG.event.name;
   $('#attract-subtitle').textContent = t.attractSubtitle;
   $('#btn-start').textContent = t.attractButton;
-  $('#attract-hint').textContent = t.attractHint;
+  $('#attract-hint').textContent = GUEST ? (t.guestAttractHint || t.attractHint) : t.attractHint;
   $('#preview-welcome').textContent = t.previewWelcome;
   $('#btn-take-photos').textContent = t.previewButton;
   $('#result-title').textContent = t.resultTitle;
-  $('#result-hint').textContent = t.resultHint;
-  $('#btn-continue').textContent = t.btnContinue;
+  $('#result-hint').textContent = GUEST ? (t.guestResultHint || t.resultHint) : t.resultHint;
+  $('#btn-continue').textContent = GUEST ? (t.guestSaveButton || t.btnContinue) : t.btnContinue;
 }
 
 document.addEventListener('pointerdown', unlockAudio);

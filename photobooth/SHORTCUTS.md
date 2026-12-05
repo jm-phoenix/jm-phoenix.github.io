@@ -120,3 +120,27 @@ invitado toca "Toma tus fotos" de nuevo en la pantalla de inicio.
 6. Verificar que la impresión sale en 4×6 sin bordes.
 7. Probar con el iPad en Wi-Fi Direct (sin internet): la PWA debe abrir
    igual, con audios y todo.
+
+## Modo invitado (QR) — fotos fuera de la cabina
+
+El invitado escanea un QR y abre la cabina **en su propio teléfono**:
+`https://git.inriris.com/photobooth/?guest=1`
+
+- El QR está en el repo: `assets/qr-invitado.svg` (vectorial, módulos
+  verde oscuro `#465A43` sobre papel `#FBF7F1`, corrección de errores
+  alta para que escanee aunque se imprima chiquito). Va en el letrero
+  impreso junto a la cabina.
+- En modo invitado (`?guest=1`) la página cambia sola: el botón final
+  dice **Guardar foto** y guarda el montaje con el share sheet del
+  teléfono o con descarga directa del PNG. **No hay Shortcuts ni
+  impresión** — la Epson está en el Wi-Fi Direct del iPad, no al alcance
+  del teléfono del invitado.
+- **El teléfono del invitado necesita internet** (datos o Wi-Fi del
+  salón): la página se sirve desde git.inriris.com. La cabina del iPad
+  sigue siendo offline.
+- El resto del flujo es idéntico: preview, cuenta regresiva, dos fotos,
+  mismo montaje 4×6 con flores. Los textos del modo invitado están en
+  `config.json` (`texts.guest*`).
+
+Prueba antes de la fiesta: abre el QR en tu propio teléfono (con datos),
+tómate las dos fotos y verifica que el montaje se guarda en Fotos.
