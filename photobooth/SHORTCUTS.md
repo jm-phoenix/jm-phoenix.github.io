@@ -130,17 +130,28 @@ El invitado escanea un QR y abre la cabina **en su propio teléfono**:
   verde oscuro `#465A43` sobre papel `#FBF7F1`, corrección de errores
   alta para que escanee aunque se imprima chiquito). Va en el letrero
   impreso junto a la cabina.
-- En modo invitado (`?guest=1`) la página cambia sola: el botón final
-  dice **Guardar foto** y guarda el montaje con el share sheet del
-  teléfono o con descarga directa del PNG. **No hay Shortcuts ni
-  impresión** — la Epson está en el Wi-Fi Direct del iPad, no al alcance
-  del teléfono del invitado.
+- En modo invitado (`?guest=1`) la página cambia sola: estilo selfie, sin
+  pantalla de preview ni cuenta regresiva — del inicio va directo a la
+  cámara con un **obturador abajo**; la página indica **Foto 1 de 2** y
+  **Foto 2 de 2**. El botón final dice **Guardar foto** y guarda el
+  montaje con el share sheet del teléfono o con descarga directa del PNG.
+  **No hay Shortcuts ni impresión** — la Epson está en el Wi-Fi Direct
+  del iPad, no al alcance del teléfono del invitado.
+- Botón **Enviar a Sara por WhatsApp**: descarga la foto y abre el chat
+  de WhatsApp con el número `+1 (787) 922-1276` ya puesto (wa.me, sin
+  añadir a contactos); el invitado adjunta la foto a mano. WhatsApp no
+  permite adjuntarla desde la página. **Alta calidad:** al elegir la foto
+  en WhatsApp, tocar **HD** en la barra superior. No mandar como
+  Documento: en iOS ofrece escanear o subir de Archivos, no de Fotos, y
+  confunde.
 - **El teléfono del invitado necesita internet** (datos o Wi-Fi del
   salón): la página se sirve desde git.inriris.com. La cabina del iPad
   sigue siendo offline.
-- El resto del flujo es idéntico: preview, cuenta regresiva, dos fotos,
-  mismo montaje 4×6 con flores. Los textos del modo invitado están en
-  `config.json` (`texts.guest*`).
+- El montaje es el mismo 4×6 con flores. Los textos y el número de
+  WhatsApp del modo invitado están en `config.json` (`guest.*`,
+  `texts.guest*`).
 
 Prueba antes de la fiesta: abre el QR en tu propio teléfono (con datos),
-tómate las dos fotos y verifica que el montaje se guarda en Fotos.
+tómate las dos fotos con el obturador y verifica que el montaje se guarda
+en Fotos; prueba también el botón de WhatsApp (debe abrir el chat con el
+número ya puesto).

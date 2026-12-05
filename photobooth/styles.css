@@ -115,6 +115,17 @@ body {
 .camera-status { font-size: 1.3rem; color: var(--blush); margin: 0; text-align: center; }
 .preview-welcome { font-size: 1.3rem; color: var(--blush); margin: 0; text-align: center; max-width: min(94vw, 560px); }
 
+/* Obturador del modo invitado: botón redondo grande abajo, tipo selfie */
+.shutter {
+  width: 84px; height: 84px; border-radius: 50%;
+  border: 4px solid var(--gold);
+  background: var(--paper);
+  font-size: 2rem; cursor: pointer;
+  box-shadow: 0 0 0 6px rgba(160, 142, 106, .35);
+}
+.shutter[hidden] { display: none; }
+.btn-whatsapp { background: #25D366; border-color: #25D366; color: #fff; }
+
 /* Pantalla de resultado */
 #screen-result h2 {
   font-family: Georgia, "Times New Roman", serif;

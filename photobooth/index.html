@@ -34,6 +34,8 @@
         <div id="countdown" class="countdown" hidden>3</div>
       </div>
       <p id="camera-status" class="camera-status">Mírense en la pantalla…</p>
+      <!-- Obturador del modo invitado (selfie): solo se muestra con ?guest=1 -->
+      <button id="btn-shutter" class="shutter" hidden aria-label="Tomar foto">📸</button>
     </section>
 
     <!-- Pantalla intermedia: preview en vivo para prepararse y posar -->
@@ -52,7 +54,10 @@
       <p id="result-hint" class="hint">Toca Continuar y elige Imprimir PB o Compartir PB</p>
       <div class="actions">
         <button id="btn-continue" class="btn btn-primary" disabled>Continuar</button>
+        <!-- Solo modo invitado: envía la foto a Sara por WhatsApp -->
+        <button id="btn-whatsapp" class="btn btn-whatsapp" hidden>Enviar a Sara por WhatsApp</button>
       </div>
+      <p id="whatsapp-hint" class="hint" hidden></p>
     </section>
 
   </main>

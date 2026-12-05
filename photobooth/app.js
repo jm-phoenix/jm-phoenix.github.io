@@ -7,7 +7,12 @@
    Modo invitado (?guest=1): el invitado abre la cabina en su propio
    teléfono desde un QR; no hay Shortcuts ni impresión — el montaje se
    guarda con Compartir o con descarga directa. Necesita internet en su
-   teléfono, porque la página se sirve desde git.inriris.com. */
+   teléfono, porque la página se sirve desde git.inriris.com. El flujo
+   invitado es tipo selfie: sin pantalla de preview ni cuenta regresiva,
+   directo a la cámara con un obturador abajo y la página dice si es la
+   foto 1 o la 2. El botón "Enviar a Sara por WhatsApp" descarga la foto
+   y abre el chat con el número ya puesto (wa.me); la foto la adjunta el
+   invitado a mano, tocando HD arriba para que llegue en alta calidad. */
 
 const $ = (s) => document.querySelector(s);
 const GUEST = new URLSearchParams(location.search).get('guest') === '1';
@@ -22,6 +27,7 @@ const DEFAULTS = {
     gain: { ambient: 1.46, countdown: 1.6, final: 1.84, intro: 1, transition: 1.58 }
   },
   camera: { facingMode: 'user', width: 1920, height: 1080 },
+  guest: { whatsappNumber: '17879221276' },
   print: { width: 1800, height: 1200, margin: 40, slotWidth: 640, slotHeight: 1080, slotY: 60, renderWidth: 4096, flowers: true },
   shortcuts: { savePrint: 'Imprimir PB', saveOnly: 'Compartir PB' },
   template: { logo: null },
@@ -36,9 +42,13 @@ const DEFAULTS = {
     resultHint: 'Toca Continuar y elige Imprimir PB o Compartir PB',
     btnContinue: 'Continuar',
     guestAttractHint: 'Modo invitado · tu foto se guarda en tu teléfono',
-    guestResultHint: 'Toca Guardar foto y guárdala en tu teléfono',
+    guestResultHint: 'Guarda tu foto o envíasela a Sara por WhatsApp',
     guestSaveButton: 'Guardar foto',
-    guestSaved: '¡Listo!'
+    guestSaved: '¡Listo!',
+    guestPhoto1: 'Foto 1 de 2 — toca el botón para tomarte la foto',
+    guestPhoto1Done: 'Foto 2 de 2 — ¡una más!',
+    guestWhatsappButton: 'Enviar a Sara por WhatsApp',
+    guestWhatsappHint: 'Al elegir la foto en WhatsApp, toca HD en la parte de arriba para que llegue en alta calidad'
   }
 };
 
@@ -283,6 +293,45 @@ async function showPreview() {
   armResetTimer();
 }
 
+/* ---------- flujo invitado: selfie con obturador ---------- */
+/* Sin pantalla de preview ni cuenta regresiva: del inicio va directo a
+   la cámara con un obturador abajo. La página dice si es la foto 1 o
+   la 2. Cada toque captura una foto; a la segunda sale el resultado. */
+async function showGuestCamera() {
+  clearResetTimer();
+  photo1 = null; photo2 = null;
+  showScreen('camera');
+  setStatus(CFG.texts.guestPhoto1);
+  $('#btn-shutter').hidden = false;
+  try {
+    await ensureCamera();
+  } catch (e) {
+    setStatus('No pude abrir la cámara. Revisa el permiso y toca de nuevo.');
+    await sleep(2500);
+    showAttract();
+    return;
+  }
+  requestWakeLock();
+  armResetTimer();
+}
+
+async function guestShutter() {
+  clearResetTimer();
+  if (!photo1) {
+    photo1 = captureSlot();
+    setStatus(CFG.texts.guestPhoto1Done);
+    armResetTimer();
+    return;
+  }
+  if (!photo2) {
+    photo2 = captureSlot();
+    $('#btn-shutter').hidden = true;
+    showResult();
+    playAudio('final');
+    armResetTimer();
+  }
+}
+
 /* ---------- flujo de la sesión ---------- */
 async function startSession() {
   clearResetTimer();
@@ -503,6 +552,29 @@ async function shareGuest() {
   returnTimer();
 }
 
+/* Botón "Enviar a Sara por WhatsApp" (solo modo invitado): descarga el
+   montaje al teléfono y abre el chat de WhatsApp con el número ya puesto
+   (wa.me no necesita que el número esté en contactos) y un mensaje listo.
+   WhatsApp no permite adjuntar la foto desde la página: el invitado la
+   adjunta a mano desde el carrete. En iOS, mandar como Documento confunde
+   (ofrece escanear o subir de Archivos, no de Fotos): mejor que al elegir
+   la foto toque HD en la barra superior para que llegue en alta calidad. */
+function shareToSara() {
+  clearResetTimer();
+  if (!compositeBlob) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(compositeBlob);
+  a.download = 'sara-sofia-xv.png';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  const num = (CFG.guest && CFG.guest.whatsappNumber) || '17879221276';
+  const text = encodeURIComponent('¡Hola! Te envío mi foto del quinceañero de Sara Sofía 📸');
+  const url = 'https://wa.me/' + num + '?text=' + text;
+  const w = window.open(url, '_blank');
+  if (!w) window.location.href = url;
+}
+
 async function shareComposite() {
   if (GUEST) return shareGuest();
   clearResetTimer();
@@ -567,12 +639,22 @@ function applyTexts() {
   $('#result-title').textContent = t.resultTitle;
   $('#result-hint').textContent = GUEST ? (t.guestResultHint || t.resultHint) : t.resultHint;
   $('#btn-continue').textContent = GUEST ? (t.guestSaveButton || t.btnContinue) : t.btnContinue;
+  if (GUEST) {
+    const waBtn = $('#btn-whatsapp');
+    waBtn.hidden = false;
+    waBtn.textContent = t.guestWhatsappButton;
+    const waHint = $('#whatsapp-hint');
+    waHint.hidden = false;
+    waHint.textContent = t.guestWhatsappHint;
+  }
 }
 
 document.addEventListener('pointerdown', unlockAudio);
-$('#btn-start').addEventListener('click', () => { unlockAudio(); showPreview(); });
+$('#btn-start').addEventListener('click', () => { unlockAudio(); if (GUEST) showGuestCamera(); else showPreview(); });
 $('#btn-take-photos').addEventListener('click', () => { unlockAudio(); startSession(); });
+$('#btn-shutter').addEventListener('click', () => { unlockAudio(); guestShutter(); });
 $('#btn-continue').addEventListener('click', () => shareComposite());
+$('#btn-whatsapp').addEventListener('click', () => shareToSara());
 
 window.addEventListener('load', async () => {
   try {
