@@ -583,7 +583,7 @@ async function shareToSara() {
   }
   const num = (CFG.guest && CFG.guest.whatsappNumber) || '17879221276';
   const msg = copied ? CFG.texts.guestWhatsappMessage : CFG.texts.guestWhatsappMessageFallback;
-  const text = encodeURIComponent(msg || '¡Hola! Te envío mi foto del quinceañero de Sara Sofía 📸');
+  const text = encodeURIComponent(msg || 'Pega aquí la foto del portapapeles y toca HD arriba 📸');
   const url = 'https://wa.me/' + num + '?text=' + text;
   const w = window.open(url, '_blank');
   if (!w) window.location.href = url;
