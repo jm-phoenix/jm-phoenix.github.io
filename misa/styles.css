@@ -1,0 +1,145 @@
+/* Misa Dominica — estilos. Base WCAG 2.1 AA: contraste, foco visible, objetivos táctiles ≥44px. */
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/gh/antijingoist/opendyslexic@master/compiled/OpenDyslexic-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('https://cdn.jsdelivr.net/gh/antijingoist/opendyslexic@master/compiled/OpenDyslexic-Bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --fs: 1.125rem;            /* tamaño base, lo mueve el panel de accesibilidad */
+  --lh: 1.65;
+  --paper: #faf7f0;
+  --surface: #ffffff;
+  --ink: #241f1a;
+  --muted: #5c554b;
+  --line: #ddd3c2;
+  --accent: #2e7d32;         /* color litúrgico de la celebración (lo pone app.js) */
+  --accent-ink: #ffffff;
+  --focus: #1a5fb4;
+  --read-bg: #efe9dc;
+  --current-bg: #ffe082;
+  --radius: 12px;
+  --maxw: 44rem;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: var(--fs);
+  line-height: var(--lh);
+  -webkit-text-size-adjust: 100%;
+}
+body.dyslexia { font-family: 'OpenDyslexic', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .02em; word-spacing: .12em; }
+body.spacing { --lh: 2; }
+body.reduce-motion * { transition: none !important; animation: none !important; }
+
+body.high-contrast {
+  --paper: #000000;
+  --surface: #000000;
+  --ink: #ffffff;
+  --muted: #e8e8e8;
+  --line: #ffffff;
+  --accent: #ffd600;
+  --accent-ink: #000000;
+  --focus: #ffd600;
+  --read-bg: #333333;
+  --current-bg: #ffd600;
+}
+body.high-contrast a { color: #ffd600; }
+body.high-contrast .btn { border-color: #ffffff; }
+
+a { color: var(--accent); }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.site-header {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  max-width: var(--maxw); margin: 0 auto; padding: 1rem 1rem .5rem;
+  border-bottom: 4px solid var(--accent);
+}
+.site-header h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+.tagline { margin: .15rem 0 0; color: var(--muted); font-size: .9rem; }
+
+.btn {
+  min-height: 44px; padding: .5rem .9rem;
+  border: 2px solid var(--ink); border-radius: 8px;
+  background: var(--surface); color: var(--ink);
+  cursor: pointer;
+}
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.btn-ghost { border-color: var(--line); }
+.btn[disabled] { opacity: .45; cursor: default; }
+
+.a11y-panel {
+  max-width: var(--maxw); margin: .75rem auto 0; padding: 1rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.a11y-panel h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.a11y-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem 0; border-top: 1px solid var(--line); }
+.a11y-row .seg { display: flex; gap: .5rem; }
+.a11y-row .seg button, .a11y-row button[role="switch"] {
+  min-height: 44px; min-width: 56px; padding: .4rem .8rem;
+  border: 2px solid var(--ink); border-radius: 8px; background: var(--surface); color: var(--ink);
+  cursor: pointer;
+}
+.a11y-row button[role="switch"][aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.a11y-note { margin: .5rem 0 0; color: var(--muted); font-size: .85rem; }
+
+.mass-nav {
+  max-width: var(--maxw); margin: 0 auto; padding: .75rem 1rem;
+  display: flex; gap: .5rem; justify-content: space-between;
+}
+.mass-nav .btn { flex: 1; }
+
+main { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem 2rem; }
+
+.celebration { padding: .5rem 0 1rem; border-bottom: 1px solid var(--line); }
+.cel-date { margin: 0; color: var(--muted); text-transform: capitalize; }
+.celebration h2 { margin: .25rem 0; font-size: 1.6rem; line-height: 1.25; }
+.cel-meta { margin: .25rem 0 0; color: var(--muted); }
+.cel-note { margin: .75rem 0 0; padding: .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+
+.reading { margin-top: 1.5rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.reading h3 { margin: 0; font-size: 1rem; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
+.reading .citation { margin: .15rem 0 .75rem; color: var(--muted); font-weight: 700; }
+.reading p { margin: 0 0 .75rem; }
+.reading p:last-child { margin-bottom: 0; }
+.response { margin-top: .75rem; font-weight: 700; }
+.psalm-note, .voice-note { margin: .75rem 0 0; padding: .6rem .75rem; background: var(--read-bg); border-radius: 8px; font-size: .92rem; }
+
+.voice-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .75rem; }
+.progress { flex: 1 1 100%; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.progress > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.voice-status { font-size: .9rem; color: var(--muted); }
+
+/* Seguimiento por voz: palabra leída, palabra actual y línea por leer. */
+.w { border-radius: 4px; padding: 0 .05em; }
+.w.read { background: var(--read-bg); color: var(--muted); }
+.w.current { background: var(--current-bg); color: #000; font-weight: 700; }
+.seg.next-line { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+body.high-contrast .w.current { color: #000; }
+
+.fallback { margin-top: 1.5rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.fallback h3 { margin-top: 0; }
+
+.site-footer { max-width: var(--maxw); margin: 0 auto; padding: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.site-footer p { margin: .25rem 0; }
+
+@media (min-width: 48rem) {
+  .site-header h1 { font-size: 1.75rem; }
+  .celebration h2 { font-size: 1.9rem; }
+}

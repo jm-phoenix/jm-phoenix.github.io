@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Misa Dominica — lecturas de la misa dominical y festiva de Puerto Rico, con seguimiento por voz.">
+<meta name="theme-color" content="#4a3728">
+<title>Misa Dominica — Lecturas y seguimiento por voz</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <h1>Misa Dominica</h1>
+    <p class="tagline">Lecturas de la misa · Puerto Rico</p>
+  </div>
+  <button id="btn-a11y" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="a11y-panel">Accesibilidad</button>
+</header>
+
+<section id="a11y-panel" class="a11y-panel" hidden aria-label="Opciones de accesibilidad">
+  <h2>Accesibilidad</h2>
+  <div class="a11y-row">
+    <span id="lbl-fontsize">Tamaño de letra</span>
+    <div class="seg" role="group" aria-labelledby="lbl-fontsize">
+      <button type="button" id="font-minus" aria-label="Letra más pequeña">A−</button>
+      <button type="button" id="font-plus" aria-label="Letra más grande">A+</button>
+    </div>
+  </div>
+  <div class="a11y-row">
+    <label for="toggle-contrast">Alto contraste</label>
+    <button type="button" id="toggle-contrast" role="switch" aria-checked="false">Apagado</button>
+  </div>
+  <div class="a11y-row">
+    <label for="toggle-dyslexia">Letra para dislexia</label>
+    <button type="button" id="toggle-dyslexia" role="switch" aria-checked="false">Apagado</button>
+  </div>
+  <div class="a11y-row">
+    <label for="toggle-spacing">Más espacio entre líneas</label>
+    <button type="button" id="toggle-spacing" role="switch" aria-checked="false">Apagado</button>
+  </div>
+  <div class="a11y-row">
+    <label for="toggle-motion">Reducir movimiento</label>
+    <button type="button" id="toggle-motion" role="switch" aria-checked="false">Apagado</button>
+  </div>
+  <p class="a11y-note">Tus ajustes se guardan en este dispositivo.</p>
+</section>
+
+<nav class="mass-nav" aria-label="Navegación de misas">
+  <button id="nav-prev" class="btn" type="button">‹ Anterior</button>
+  <button id="nav-today" class="btn btn-primary" type="button">Hoy</button>
+  <button id="nav-next" class="btn" type="button">Siguiente ›</button>
+</nav>
+
+<main id="app" aria-live="polite">
+  <section id="celebration" class="celebration" aria-label="Celebración">
+    <p id="cel-date" class="cel-date">Cargando…</p>
+    <h2 id="cel-name">—</h2>
+    <p id="cel-meta" class="cel-meta"></p>
+    <p id="cel-note" class="cel-note" hidden></p>
+  </section>
+  <div id="readings"></div>
+  <section id="fallback" class="fallback" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <p>Textos: <a href="https://www.diocesisdecaguas.org/misa-en-varios-idiomas/" target="_blank" rel="noopener">Diócesis de Caguas</a> (Conferencia Episcopal Española).</p>
+  <p>Calendario litúrgico: Romcal, calendario de Puerto Rico. <a href="https://www.diocesisdecaguas.org/lectura-diaria/" target="_blank" rel="noopener">Lectura diaria en la diócesis</a>.</p>
+</footer>
+
+<script src="voice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
