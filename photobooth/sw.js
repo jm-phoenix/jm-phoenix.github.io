@@ -9,7 +9,7 @@ const ASSETS = [
   'app.js',
   'config.json',
   'manifest.json',
-  'assets/template-overlay.png.b64',
+  'assets/template-overlay.webp.b64',
   'assets/audio/01-ambiente.mp3',
   'assets/audio/02-intro.mp3',
   'assets/audio/03-countdown.mp3',

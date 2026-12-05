@@ -35,7 +35,7 @@ const DEFAULTS = {
   print: {
     width: 2400, height: 3733, renderWidth: 2400,
     captureWidth: 1440, captureHeight: 1080, // foto 4:3 apaisada
-    overlay: 'assets/template-overlay.png.b64',
+    overlay: 'assets/template-overlay.webp.b64',
     slots: [ // huecos del template, medidos del borde dorado
       { x: 292, y: 262, w: 1808, h: 1298 },
       { x: 292, y: 1562, w: 1808, h: 1194 }
@@ -413,20 +413,21 @@ function computeRender() {
    template (medallón, flores, marco, texto) encima como PNG
    transparente. El overlay se precarga al arrancar; si no cargó, la
    composición sale sin él (las fotos solas, mejor que nada). */
-/* El overlay es un PNG transparente de 2400×3733. Como el push al repo
-   no admite archivos binarios, vive como texto base64
-   (assets/template-overlay.png.b64): se descarga, se decodifica y se
-   convierte en imagen. */
+/* El overlay es un WebP transparente de 2400×3733 (calidad 90: el texto
+   y el medallón quedan nítidos y pesa 0.6 MB en vez de 4.3 MB del PNG).
+   Como el push al repo no admite archivos binarios, vive como texto
+   base64 (assets/template-overlay.webp.b64): se descarga, se decodifica
+   y se convierte en imagen. */
 let overlayImg = null;
 async function preloadOverlay() {
-  const url = (CFG.print && CFG.print.overlay) || 'assets/template-overlay.png.b64';
+  const url = (CFG.print && CFG.print.overlay) || 'assets/template-overlay.webp.b64';
   try {
     const res = await fetch(url);
     const b64 = (await res.text()).trim();
     const bin = atob(b64);
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    const blob = new Blob([bytes], { type: 'image/png' });
+    const blob = new Blob([bytes], { type: 'image/webp' });
     const img = new Image();
     img.onload = () => { overlayImg = img; };
     img.onerror = () => { overlayImg = null; };

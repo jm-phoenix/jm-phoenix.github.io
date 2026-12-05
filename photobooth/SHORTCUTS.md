@@ -28,12 +28,13 @@ Maldonado Igartúa / 1 de mayo de 2027").
 - Las fotos se toman en **4:3 apaisado** (1440×1080) y se recortan a los
   dos huecos del template (`print.slots` en `config.json`, medidos del
   borde dorado).
-- El arte del template va encima como PNG transparente:
-  `assets/template-overlay.png.b64` (2400×3733, 300 DPI). El círculo del
-  medallón lleva fondo blanco opaco para que el "15 años" se lea sobre
-  la foto. El archivo es base64 (texto) porque el push al repo no admite
-  binarios; la cabina lo decodifica al arrancar. El PNG original está en
-  `assets/template-overlay.png` (local, no se publica).
+- El arte del template va encima como WebP transparente:
+  `assets/template-overlay.webp.b64` (2400×3733, 300 DPI, calidad 90).
+  El círculo del medallón lleva fondo blanco opaco para que el "15
+  años" se lea sobre la foto. El archivo es base64 (texto) porque el
+  push al repo no admite binarios (el PNG de 4.3 MB no cabía en el push);
+  la cabina lo decodifica al arrancar. Los originales locales son
+  `assets/template-overlay.png` (PNG) y `assets/template-overlay.webp`.
 - El preview de la cámara muestra el recorte 4:3 exacto que sale en la
   foto, así que lo que se ve es lo que sale.
 - La composición final es 2400×3733. Se imprime en **4×6** (el Shortcut
