@@ -230,10 +230,19 @@ function releaseWakeLock() {
   wakeLock = null;
 }
 
+/* Flash blanco de 0.5 s al capturar: indica que la foto se tomó y hace
+   de flash. No afecta la foto: la captura lee el video, no la pantalla. */
+function flash() {
+  const f = $('#flash');
+  f.hidden = false;
+  setTimeout(() => { f.hidden = true; }, 500);
+}
+
 /* Captura un cuadro en el aspecto exacto del hueco de la plantilla
    (640x1080), con el mismo recorte "cover" del preview y espejado,
    para que la foto impresa sea lo que el invitado vio. */
 function captureSlot() {
+  flash();
   const v = $('#video-main');
   const w = Math.round(CFG.print.slotWidth * RENDER.scale);
   const h = Math.round(CFG.print.slotHeight * RENDER.scale);

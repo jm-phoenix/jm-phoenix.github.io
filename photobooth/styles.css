@@ -126,6 +126,15 @@ body {
 .shutter[hidden] { display: none; }
 .btn-whatsapp { background: #25D366; border-color: #25D366; color: #fff; }
 
+/* Flash blanco al capturar: indica que la foto se tomó y hace de flash */
+.flash {
+  position: fixed; inset: 0;
+  background: #fff;
+  z-index: 50;
+  pointer-events: none;
+}
+.flash[hidden] { display: none; }
+
 /* Pantalla de resultado */
 #screen-result h2 {
   font-family: Georgia, "Times New Roman", serif;
