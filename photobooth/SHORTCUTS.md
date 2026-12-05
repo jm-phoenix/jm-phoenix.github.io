@@ -137,13 +137,17 @@ El invitado escanea un QR y abre la cabina **en su propio teléfono**:
   montaje con el share sheet del teléfono o con descarga directa del PNG.
   **No hay Shortcuts ni impresión** — la Epson está en el Wi-Fi Direct
   del iPad, no al alcance del teléfono del invitado.
-- Botón **Enviar a Sara por WhatsApp**: descarga la foto y abre el chat
-  de WhatsApp con el número `+1 (787) 922-1276` ya puesto (wa.me, sin
-  añadir a contactos); el invitado adjunta la foto a mano. WhatsApp no
-  permite adjuntarla desde la página. **Alta calidad:** al elegir la foto
-  en WhatsApp, tocar **HD** en la barra superior. No mandar como
-  Documento: en iOS ofrece escanear o subir de Archivos, no de Fotos, y
-  confunde.
+- Botón **Enviar a Sara por WhatsApp**: copia el montaje al
+  **portapapeles** y abre el chat de WhatsApp con el número
+  `+1 (787) 922-1276` ya puesto (wa.me, sin añadir a contactos); el
+  mensaje le dice al invitado que **pegue la foto en el chat**. La
+  descarga no sirve para esto: en iOS Safari descarga a Archivos, no al
+  carrete, y en WhatsApp la foto no aparece en la galería para
+  adjuntarla. WhatsApp no permite adjuntarla desde la página. **Alta
+  calidad:** al pegar la foto, tocar **HD** en la barra superior. No
+  mandar como Documento: en iOS ofrece escanear o subir de Archivos, no
+  de Fotos, y confunde. Si el portapapeles falla, cae al respaldo:
+  descarga el PNG y el mensaje cambia para que la adjunte desde Archivos.
 - **El teléfono del invitado necesita internet** (datos o Wi-Fi del
   salón): la página se sirve desde git.inriris.com. La cabina del iPad
   sigue siendo offline.

@@ -10,9 +10,10 @@
    teléfono, porque la página se sirve desde git.inriris.com. El flujo
    invitado es tipo selfie: sin pantalla de preview ni cuenta regresiva,
    directo a la cámara con un obturador abajo y la página dice si es la
-   foto 1 o la 2. El botón "Enviar a Sara por WhatsApp" descarga la foto
-   y abre el chat con el número ya puesto (wa.me); la foto la adjunta el
-   invitado a mano, tocando HD arriba para que llegue en alta calidad. */
+   foto 1 o la 2. El botón "Enviar a Sara por WhatsApp" copia el montaje
+   al portapapeles y abre el chat con el número ya puesto (wa.me); el
+   invitado pega la foto en el chat y toca HD arriba para alta calidad
+   (la descarga no sirve: en iOS va a Archivos, no al carrete). */
 
 const $ = (s) => document.querySelector(s);
 const GUEST = new URLSearchParams(location.search).get('guest') === '1';
@@ -48,7 +49,9 @@ const DEFAULTS = {
     guestPhoto1: 'Foto 1 de 2 — toca el botón para tomarte la foto',
     guestPhoto1Done: 'Foto 2 de 2 — ¡una más!',
     guestWhatsappButton: 'Enviar a Sara por WhatsApp',
-    guestWhatsappHint: 'Al elegir la foto en WhatsApp, toca HD en la parte de arriba para que llegue en alta calidad'
+    guestWhatsappHint: 'Pega la foto en el chat y toca HD en la parte de arriba para que llegue en alta calidad',
+    guestWhatsappMessage: '¡Hola! Te envío mi foto del quinceañero de Sara Sofía. Pégala aquí, ya está copiada en tu portapapeles 📸',
+    guestWhatsappMessageFallback: '¡Hola! Te envío mi foto del quinceañero de Sara Sofía. La descargué a tu teléfono, adjúntala desde tus archivos 📸'
   }
 };
 
@@ -552,24 +555,35 @@ async function shareGuest() {
   returnTimer();
 }
 
-/* Botón "Enviar a Sara por WhatsApp" (solo modo invitado): descarga el
-   montaje al teléfono y abre el chat de WhatsApp con el número ya puesto
-   (wa.me no necesita que el número esté en contactos) y un mensaje listo.
-   WhatsApp no permite adjuntar la foto desde la página: el invitado la
-   adjunta a mano desde el carrete. En iOS, mandar como Documento confunde
-   (ofrece escanear o subir de Archivos, no de Fotos): mejor que al elegir
-   la foto toque HD en la barra superior para que llegue en alta calidad. */
-function shareToSara() {
+/* Botón "Enviar a Sara por WhatsApp" (solo modo invitado): copia el
+   montaje al PORTAPAPELES y abre el chat de WhatsApp con el número ya
+   puesto (wa.me no necesita que el número esté en contactos) y un mensaje
+   que le dice al invitado que PEGUE la foto. La descarga no sirve para
+   esto: en iOS Safari descarga a Archivos, no al carrete, y en WhatsApp
+   la foto no aparece en la galería para adjuntarla. Al pegar, la foto
+   entra como foto normal: el invitado toca HD arriba para alta calidad.
+   WhatsApp no permite adjuntarla desde la página. Si el portapapeles
+   falla (permiso o navegador viejo), cae al respaldo: descarga el PNG y
+   el mensaje cambia para que la adjunte desde Archivos. */
+async function shareToSara() {
   clearResetTimer();
   if (!compositeBlob) return;
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(compositeBlob);
-  a.download = 'sara-sofia-xv.png';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  let copied = false;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': compositeBlob })]);
+    copied = true;
+  } catch (e) { /* cae al respaldo: descarga */ }
+  if (!copied) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(compositeBlob);
+    a.download = 'sara-sofia-xv.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
   const num = (CFG.guest && CFG.guest.whatsappNumber) || '17879221276';
-  const text = encodeURIComponent('¡Hola! Te envío mi foto del quinceañero de Sara Sofía 📸');
+  const msg = copied ? CFG.texts.guestWhatsappMessage : CFG.texts.guestWhatsappMessageFallback;
+  const text = encodeURIComponent(msg || '¡Hola! Te envío mi foto del quinceañero de Sara Sofía 📸');
   const url = 'https://wa.me/' + num + '?text=' + text;
   const w = window.open(url, '_blank');
   if (!w) window.location.href = url;
