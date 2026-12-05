@@ -18,6 +18,27 @@ y abre el Shortcut por URL — ese sí pide los dos avisos de iOS.
 > Si cambias un nombre, cambia también `shortcuts` en `config.json` y
 > vuelve a publicar.
 
+## Template (vertical 4×6, fotos 4:3)
+
+El montaje ya no es horizontal con las fotos al lado y el texto en el
+centro: es **vertical 4×6** con el template de Sara Sofía (flores,
+medallón "15 años", texto "Recuerdos del quinceañero / Sara Sofía /
+Maldonado Igartúa / 1 de mayo de 2027").
+
+- Las fotos se toman en **4:3 apaisado** (1440×1080) y se recortan a los
+  dos huecos del template (`print.slots` en `config.json`, medidos del
+  borde dorado).
+- El arte del template va encima como PNG transparente:
+  `assets/template-overlay.png.b64` (2400×3733, 300 DPI). El círculo del
+  medallón lleva fondo blanco opaco para que el "15 años" se lea sobre
+  la foto. El archivo es base64 (texto) porque el push al repo no admite
+  binarios; la cabina lo decodifica al arrancar. El PNG original está en
+  `assets/template-overlay.png` (local, no se publica).
+- El preview de la cámara muestra el recorte 4:3 exacto que sale en la
+  foto, así que lo que se ve es lo que sale.
+- La composición final es 2400×3733. Se imprime en **4×6** (el Shortcut
+  "Imprimir PB" ya pide ese tamaño) y la resolución sobra para 8×10.
+
 ## Antes de crearlos
 
 1. En el iPad, crea en **Fotos** el álbum **Sara Sofía XV** (Fotos → Álbumes → +).
@@ -151,9 +172,9 @@ El invitado escanea un QR y abre la cabina **en su propio teléfono**:
 - **El teléfono del invitado necesita internet** (datos o Wi-Fi del
   salón): la página se sirve desde git.inriris.com. La cabina del iPad
   sigue siendo offline.
-- El montaje es el mismo 4×6 con flores. Los textos y el número de
-  WhatsApp del modo invitado están en `config.json` (`guest.*`,
-  `texts.guest*`).
+- El montaje es el mismo vertical 4×6 con el template (fotos 4:3,
+  medallón y flores encima). Los textos y el número de WhatsApp del
+  modo invitado están en `config.json` (`guest.*`, `texts.guest*`).
 
 Prueba antes de la fiesta: abre el QR en tu propio teléfono (con datos),
 tómate las dos fotos con el obturador y verifica que el montaje se guarda

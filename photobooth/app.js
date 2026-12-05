@@ -1,6 +1,9 @@
 'use strict';
 /* PhotoBooth · Sara Sofía XV
-   Cabina desatendida: PWA offline, cámara frontal, montaje 4x6.
+   Cabina desatendida: PWA offline, cámara frontal, montaje vertical 4x6
+   con el template nuevo: las fotos se toman en 4:3 apaisado y se
+   recortan a los dos huecos del template; el arte del template
+   (medallón, flores, marco, texto) va encima como PNG transparente.
    Guardado e impresión vía Apple Shortcuts (el montaje viaja por el
    portapapeles: el Shortcut lo guarda en Fotos y/o lo imprime).
    Regla de oro: NINGÚN camino descarta la foto — los tres botones guardan.
@@ -19,7 +22,7 @@ const $ = (s) => document.querySelector(s);
 const GUEST = new URLSearchParams(location.search).get('guest') === '1';
 
 const DEFAULTS = {
-  event: { name: 'Sara Sofía', subtitle: 'Mis Quince Años', date: 'Abril 2027', monogram: 'XV' },
+  event: { name: 'Sara Sofía', subtitle: 'Mis Quince Años', date: '1 de mayo de 2027', monogram: 'XV' },
   palette: { deep: '#465A43', sage: '#808867', blush: '#DACDAC', gold: '#A08E6A', ink: '#2E332E', paper: '#FBF7F1', rose: '#D1968C', peach: '#EFD9C9' },
   audio: {
     ambient: 'assets/audio/01-ambiente.mp3', ambientIntervalSeconds: 30,
@@ -29,12 +32,19 @@ const DEFAULTS = {
   },
   camera: { facingMode: 'user', width: 1920, height: 1080 },
   guest: { whatsappNumber: '17879221276' },
-  print: { width: 1800, height: 1200, margin: 40, slotWidth: 640, slotHeight: 1080, slotY: 60, renderWidth: 4096, flowers: true },
+  print: {
+    width: 2400, height: 3733, renderWidth: 2400,
+    captureWidth: 1440, captureHeight: 1080, // foto 4:3 apaisada
+    overlay: 'assets/template-overlay.png.b64',
+    slots: [ // huecos del template, medidos del borde dorado
+      { x: 292, y: 262, w: 1808, h: 1298 },
+      { x: 292, y: 1562, w: 1808, h: 1194 }
+    ]
+  },
   shortcuts: { savePrint: 'Imprimir PB', saveOnly: 'Compartir PB' },
-  template: { logo: null },
   timing: { countdownSeconds: 5.6, poseSeconds: 4, transitionSeconds: 3, autoResetSeconds: 90, returnDelaySeconds: 5 },
   texts: {
-    attractTitle: 'Sara Sofía', attractSubtitle: 'Mis Quince Años · Abril 2027',
+    attractTitle: 'Sara Sofía', attractSubtitle: 'Mis Quince Años · 1 de mayo de 2027',
     attractButton: 'Continuar', attractHint: 'Toca el botón y sonríe',
     capturing: 'Mírense en la pantalla…', secondReady: 'Prepárate para la segunda',
     previewWelcome: '¡Bienvenidos a la cabina! Mírense en la pantalla, acomódense y cuando estén listos toquen Toma tus fotos.',
@@ -57,7 +67,7 @@ const DEFAULTS = {
 
 let CFG = DEFAULTS;
 let stream = null;
-let photo1 = null; // canvas 640x1080
+let photo1 = null; // canvas 1440x1080 (4:3)
 let photo2 = null;
 let compositeBlob = null;
 let pendingReturn = false; // esperando el regreso tras abrir un Shortcut (plan B)
@@ -238,14 +248,14 @@ function flash() {
   setTimeout(() => { f.hidden = true; }, 500);
 }
 
-/* Captura un cuadro en el aspecto exacto del hueco de la plantilla
-   (640x1080), con el mismo recorte "cover" del preview y espejado,
-   para que la foto impresa sea lo que el invitado vio. */
+/* Captura un cuadro 4:3 apaisado (1440x1080), con el mismo recorte
+   "cover" centrado del preview y espejado, para que la foto impresa
+   sea lo que el invitado vio. En la composición se recorta a cada hueco. */
 function captureSlot() {
   flash();
   const v = $('#video-main');
-  const w = Math.round(CFG.print.slotWidth * RENDER.scale);
-  const h = Math.round(CFG.print.slotHeight * RENDER.scale);
+  const w = CFG.print.captureWidth || 1440;
+  const h = CFG.print.captureHeight || 1080;
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const ctx = c.getContext('2d');
@@ -372,21 +382,9 @@ async function startSession() {
 }
 
 /* ---------- montaje 4x6 ---------- */
-function fitFont(ctx, text, maxWidth, basePx, family) {
-  let px = basePx;
-  ctx.font = 'italic 600 ' + px + 'px ' + family;
-  const step = Math.max(2, basePx * 0.04);
-  while (px > 20 && ctx.measureText(text).width > maxWidth) {
-    px -= step;
-    ctx.font = 'italic 600 ' + px + 'px ' + family;
-  }
-  return px;
-}
-
-/* Resolución de render: la composición sale a 4096×2730 (el techo del
-   canvas en iOS: ~16.7 MP y 4096 px de lado). A 300 DPI eso es 13.6"×9.1",
-   suficiente para imprimir más grande que 4x6. Si el iPad no lo aguanta,
-   se baja solo a 1800×1200. */
+/* Resolución de render: la composición sale a 2400×3733 (el tamaño del
+   template; el techo del canvas en iOS es ~16.7 MP y 4096 px de lado).
+   A 300 DPI eso es 8"×12.4", suficiente para imprimir 4x6 y 8x10. */
 let RENDER = { width: 1800, height: 1200, scale: 1 };
 
 function canvasSizeSupported(w, h) {
@@ -402,7 +400,7 @@ function canvasSizeSupported(w, h) {
 }
 
 function computeRender() {
-  const targetW = CFG.print.renderWidth || 4096;
+  const targetW = CFG.print.renderWidth || 2400;
   const targetH = Math.round(targetW * CFG.print.height / CFG.print.width);
   const ok = canvasSizeSupported(targetW, targetH);
   const W = ok ? targetW : CFG.print.width;
@@ -410,102 +408,60 @@ function computeRender() {
   RENDER = { width: W, height: H, scale: W / CFG.print.width };
 }
 
-/* Borde de flores alrededor del marco de la composición: guirnalda
-   dibujada en canvas (sin imágenes externas, funciona offline), con los
-   colores de la paleta — rosa y melocotón para los pétalos, salvia para
-   las hojas. Se apaga con print.flowers = false. */
-function drawFlowerBorder(x, S) {
-  const P = CFG.print, pal = CFG.palette;
-  const W = P.width, H = P.height;
-  const petalColors = [pal.rose || '#D1968C', pal.peach || '#EFD9C9', pal.gold, pal.paper];
-  const r = 34, step = 150;
-  let i = 0;
-  const flower = (cx, cy, rr) => {
-    const pc = petalColors[i % petalColors.length];
-    const cc = (i % 2 === 0) ? pal.gold : pal.deep;
-    i++;
-    // hojas
-    x.fillStyle = pal.sage;
-    for (const a of [Math.PI * 0.25, Math.PI * 0.75]) {
-      x.beginPath();
-      x.ellipse(S(cx + Math.cos(a) * rr * 0.9), S(cy + Math.sin(a) * rr * 0.9), S(rr * 0.42), S(rr * 0.2), a, 0, Math.PI * 2);
-      x.fill();
-    }
-    // pétalos (6 por flor)
-    x.fillStyle = pc;
-    for (let p = 0; p < 6; p++) {
-      const a = (p / 6) * Math.PI * 2;
-      x.beginPath();
-      x.ellipse(S(cx + Math.cos(a) * rr * 0.55), S(cy + Math.sin(a) * rr * 0.55), S(rr * 0.45), S(rr * 0.28), a, 0, Math.PI * 2);
-      x.fill();
-    }
-    // centro
-    x.fillStyle = cc;
-    x.beginPath();
-    x.arc(S(cx), S(cy), S(rr * 0.3), 0, Math.PI * 2);
-    x.fill();
-  };
-  // esquinas (más grandes)
-  flower(r * 1.25, r * 1.25, r * 1.25);
-  flower(W - r * 1.25, r * 1.25, r * 1.25);
-  flower(r * 1.25, H - r * 1.25, r * 1.25);
-  flower(W - r * 1.25, H - r * 1.25, r * 1.25);
-  // bordes superior e inferior
-  for (let cx = step; cx < W - step * 0.5; cx += step) {
-    flower(cx, r, r);
-    flower(cx, H - r, r);
-  }
-  // bordes laterales
-  for (let cy = step; cy < H - step * 0.5; cy += step) {
-    flower(r, cy, r);
-    flower(W - r, cy, r);
-  }
+/* ---------- montaje vertical 4x6 con el template nuevo ---------- */
+/* Fondo blanco, las dos fotos 4:3 recortadas a sus huecos y el arte del
+   template (medallón, flores, marco, texto) encima como PNG
+   transparente. El overlay se precarga al arrancar; si no cargó, la
+   composición sale sin él (las fotos solas, mejor que nada). */
+/* El overlay es un PNG transparente de 2400×3733. Como el push al repo
+   no admite archivos binarios, vive como texto base64
+   (assets/template-overlay.png.b64): se descarga, se decodifica y se
+   convierte en imagen. */
+let overlayImg = null;
+async function preloadOverlay() {
+  const url = (CFG.print && CFG.print.overlay) || 'assets/template-overlay.png.b64';
+  try {
+    const res = await fetch(url);
+    const b64 = (await res.text()).trim();
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blob = new Blob([bytes], { type: 'image/png' });
+    const img = new Image();
+    img.onload = () => { overlayImg = img; };
+    img.onerror = () => { overlayImg = null; };
+    img.src = URL.createObjectURL(blob);
+  } catch (e) { overlayImg = null; }
+}
+
+/* Recorta la foto 4:3 al aspecto del hueco, centrada. */
+function drawCover(x, photo, slot) {
+  const pw = photo.width, ph = photo.height;
+  const scale = Math.max(slot.w / pw, slot.h / ph);
+  const sw = slot.w / scale, sh = slot.h / scale;
+  const sx = (pw - sw) / 2, sy = (ph - sh) / 2;
+  x.drawImage(photo, sx, sy, sw, sh, slot.x, slot.y, slot.w, slot.h);
 }
 
 function compose() {
-  const P = CFG.print, pal = CFG.palette;
+  const P = CFG.print;
   const W = RENDER.width, H = RENDER.height, s = RENDER.scale;
-  const S = (v) => v * s;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const x = c.getContext('2d');
-  const serif = 'Georgia, "Times New Roman", serif';
-
-  x.fillStyle = pal.blush;
+  const S = (v) => v * s;
+  x.fillStyle = '#fff';
   x.fillRect(0, 0, W, H);
-
-  const y = S(P.slotY), sw = S(P.slotWidth), sh = S(P.slotHeight), m = S(P.margin);
-  x.drawImage(photo1, m, y, sw, sh);
-  x.drawImage(photo2, W - m - sw, y, sw, sh);
-  x.strokeStyle = pal.gold;
-  x.lineWidth = S(4);
-  x.strokeRect(m, y, sw, sh);
-  x.strokeRect(W - m - sw, y, sw, sh);
-
-  const bx = m + sw;
-  const bw = W - 2 * m - 2 * sw;
-  x.fillStyle = pal.deep;
-  x.fillRect(bx, y, bw, sh);
-  x.strokeStyle = pal.gold;
-  x.lineWidth = S(3);
-  x.strokeRect(bx + S(8), y + S(8), bw - S(16), sh - S(16));
-
-  const cx = bx + bw / 2;
-  x.textAlign = 'center';
-  x.textBaseline = 'middle';
-  x.fillStyle = pal.gold;
-  fitFont(x, CFG.event.monogram, bw - S(60), S(92), serif);
-  x.fillText(CFG.event.monogram, cx, y + S(210));
-  x.fillStyle = pal.paper;
-  fitFont(x, CFG.event.name, bw - S(40), S(64), serif);
-  x.fillText(CFG.event.name, cx, y + S(390));
-  x.font = S(40) + 'px ' + serif;
-  x.fillText(CFG.event.subtitle, cx, y + S(490));
-  x.fillStyle = pal.gold;
-  x.font = S(36) + 'px ' + serif;
-  x.fillText(CFG.event.date, cx, y + S(570));
-  x.fillRect(cx - S(90), y + S(650), S(180), S(3));
-  if (P.flowers !== false) drawFlowerBorder(x, S);
+  const slots = P.slots || [];
+  if (photo1 && slots[0]) {
+    const sl = slots[0];
+    drawCover(x, photo1, { x: S(sl.x), y: S(sl.y), w: S(sl.w), h: S(sl.h) });
+  }
+  if (photo2 && slots[1]) {
+    const sl = slots[1];
+    drawCover(x, photo2, { x: S(sl.x), y: S(sl.y), w: S(sl.w), h: S(sl.h) });
+  }
+  if (overlayImg) x.drawImage(overlayImg, 0, 0, W, H);
   return c;
 }
 
@@ -686,6 +642,7 @@ window.addEventListener('load', async () => {
   } catch (e) { CFG = DEFAULTS; }
   computeRender();
   preloadAudio();
+  preloadOverlay();
   applyTexts();
   showAttract();
   if ('serviceWorker' in navigator) {
