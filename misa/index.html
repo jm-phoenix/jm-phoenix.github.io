@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, viewport-fit=cover">
 <meta name="description" content="Misa Dominica — lecturas de la misa dominical y festiva de Puerto Rico, con seguimiento por voz.">
 <meta name="theme-color" content="#4a3728">
 <title>Misa Dominica — Lecturas y seguimiento por voz</title>
@@ -14,7 +14,6 @@
     <h1>Misa Dominica</h1>
     <p class="tagline">Lecturas de la misa · Puerto Rico</p>
   </div>
-  <button id="btn-a11y" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="a11y-panel">Accesibilidad</button>
 </header>
 
 <section id="a11y-panel" class="a11y-panel" hidden aria-label="Opciones de accesibilidad">
@@ -49,6 +48,7 @@
   <button id="nav-prev" class="btn" type="button">‹ Anterior</button>
   <button id="nav-today" class="btn btn-primary" type="button">Hoy</button>
   <button id="nav-next" class="btn" type="button">Siguiente ›</button>
+  <button id="btn-a11y" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="a11y-panel">Accesibilidad</button>
 </nav>
 
 <main id="app" aria-live="polite">
@@ -58,6 +58,7 @@
     <p id="cel-meta" class="cel-meta"></p>
     <p id="cel-note" class="cel-note" hidden></p>
   </section>
+  <div id="jump-nav" class="jump-nav" role="navigation" aria-label="Saltar a la lectura" hidden></div>
   <div id="readings"></div>
   <section id="fallback" class="fallback" hidden></section>
 </main>

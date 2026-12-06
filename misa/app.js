@@ -138,6 +138,7 @@
 
     var box = $('readings');
     box.innerHTML = '';
+    buildJumpNav(null);
     var fb = $('fallback');
     fb.hidden = true;
     fb.innerHTML = '';
@@ -152,6 +153,7 @@
       var cel = cdata.celebrations[m.key];
       if (!cel) { renderFallback(m, fb); updateNav(); return; }
       cel.readings.forEach(function (r, i) { box.appendChild(renderReading(r, i, cel.readings)); });
+      buildJumpNav(cel.readings);
       updateNav();
     }).catch(function () {
       renderFallback(m, fb);
@@ -191,8 +193,19 @@
     var card = el('section', 'reading');
     card.id = 'reading-' + index;
     var labels = { first: 'Primera lectura', psalm: 'Salmo responsorial', second: 'Segunda lectura', gospel: 'Evangelio', acclamation: 'Aclamación' };
-    card.appendChild(el('h3', null, labels[r.type] || 'Lectura'));
-    card.appendChild(el('p', 'citation', r.citation || ''));
+    var head = el('div', 'reading-head');
+    var titles = el('div', 'reading-titles');
+    titles.appendChild(el('h3', null, labels[r.type] || 'Lectura'));
+    titles.appendChild(el('p', 'citation', r.citation || ''));
+    head.appendChild(titles);
+    var btn = null;
+    if (r.type !== 'psalm') {
+      btn = el('button', 'btn btn-primary', 'Seguir con la voz');
+      btn.type = 'button';
+      btn.onclick = function () { startVoice(card, r, btn); };
+      head.appendChild(btn);
+    }
+    card.appendChild(head);
     var body = el('div', 'reading-body');
     r.text.split(/\n+/).forEach(function (para) {
       if (para.trim()) body.appendChild(el('p', null, para.trim()));
@@ -209,19 +222,65 @@
       card.appendChild(el('p', 'psalm-note', 'El salmo se proclama sin seguimiento de voz.'));
     } else {
       var controls = el('div', 'voice-controls');
-      var btn = el('button', 'btn btn-primary', 'Seguir con la voz');
-      btn.type = 'button';
-      btn.onclick = function () { startVoice(card, r, btn); };
-      controls.appendChild(btn);
       var status = el('span', 'voice-status', '');
       controls.appendChild(status);
       var prog = el('div', 'progress');
       prog.appendChild(el('span', null, ''));
       controls.appendChild(prog);
       card.appendChild(controls);
-      card._voice = { btn: btn, status: status, prog: prog.firstChild, body: body, reading: r, index: index, all: all };
+      card._voice = { btn: btn, status: status, prog: prog.firstChild, controls: controls, body: body, reading: r, index: index, all: all };
     }
     return card;
+  }
+
+  // Botones de salto a cada lectura, con la lectura visible marcada.
+  var jumpObserver = null;
+  function buildJumpNav(readings) {
+    var nav = $('jump-nav');
+    nav.innerHTML = '';
+    if (jumpObserver) { jumpObserver.disconnect(); jumpObserver = null; }
+    if (!readings || !readings.length) { nav.hidden = true; return; }
+    var labels = { first: '1ª lectura', psalm: 'Salmo', second: '2ª lectura', gospel: 'Evangelio', acclamation: 'Aclamación' };
+    var chips = [];
+    readings.forEach(function (r, i) {
+      var chip = el('button', 'chip', labels[r.type] || 'Lectura');
+      chip.type = 'button';
+      chip.addEventListener('click', function () {
+        closeA11yPanel();
+        var target = $('reading-' + i);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveChip(i);
+      });
+      nav.appendChild(chip);
+      chips.push(chip);
+    });
+    nav.hidden = false;
+    if ('IntersectionObserver' in window) {
+      jumpObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            var idx = +en.target.id.replace('reading-', '');
+            setActiveChip(idx);
+          }
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      readings.forEach(function (r, i) {
+        var card = $('reading-' + i);
+        if (card) jumpObserver.observe(card);
+      });
+    }
+    function setActiveChip(idx) {
+      chips.forEach(function (c, i) { c.classList.toggle('active', i === idx); });
+    }
+    nav._setActiveChip = setActiveChip;
+  }
+
+  function closeA11yPanel() {
+    var p = $('a11y-panel');
+    if (p && !p.hidden) {
+      p.hidden = true;
+      $('btn-a11y').setAttribute('aria-expanded', 'false');
+    }
   }
 
   // ---------- seguimiento por voz ----------
@@ -279,7 +338,7 @@
         var nextBtn = el('button', 'btn', 'Siguiente lectura');
         nextBtn.type = 'button';
         nextBtn.addEventListener('click', function () { gotoNextReading(card); });
-        v.btn.parentNode.appendChild(nextBtn);
+        v.controls.appendChild(nextBtn);
         voice.nextBtn = nextBtn;
       }
     };
@@ -335,7 +394,7 @@
         var next = $('reading-' + i);
         if (next) {
           next.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          var b = next.querySelector('.voice-controls .btn-primary');
+          var b = next.querySelector('.reading-head .btn-primary');
           if (b) b.click();
         }
         return;

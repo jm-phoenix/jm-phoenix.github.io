@@ -100,10 +100,30 @@ button { font: inherit; }
 .a11y-note { margin: .5rem 0 0; color: var(--muted); font-size: .85rem; }
 
 .mass-nav {
-  max-width: var(--maxw); margin: 0 auto; padding: .75rem 1rem;
-  display: flex; gap: .5rem; justify-content: space-between;
+  max-width: var(--maxw); margin: 0 auto; padding: .5rem 1rem;
+  display: flex; gap: .4rem; justify-content: space-between;
 }
-.mass-nav .btn { flex: 1; }
+.mass-nav .btn { flex: 1; min-height: 40px; padding: .3rem .5rem; font-size: .92rem; }
+.mass-nav #btn-a11y { flex: 0 1 auto; white-space: nowrap; }
+@media (max-width: 400px) {
+  .mass-nav .btn { font-size: .85rem; padding: .3rem .4rem; }
+}
+
+/* Botones de salto a cada lectura (fijos al subir). */
+.jump-nav {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; gap: .4rem; flex-wrap: wrap;
+  padding: .5rem 0; margin: 0 -1rem; padding-left: 1rem; padding-right: 1rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.jump-nav .chip {
+  min-height: 40px; padding: .3rem .7rem;
+  border: 2px solid var(--accent); border-radius: 999px;
+  background: var(--surface); color: var(--accent);
+  font-size: .9rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.jump-nav .chip.active { background: var(--accent); color: var(--accent-ink); }
 
 main { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem 2rem; }
 
@@ -113,7 +133,10 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem 2rem; }
 .cel-meta { margin: .25rem 0 0; color: var(--muted); }
 .cel-note { margin: .75rem 0 0; padding: .75rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 
-.reading { margin-top: 1.5rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.reading { margin-top: 1.5rem; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); scroll-margin-top: 4.5rem; }
+.reading-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.reading-head .reading-titles { min-width: 0; }
+.reading-head .btn { flex: 0 0 auto; white-space: nowrap; min-height: 40px; padding: .35rem .7rem; font-size: .92rem; }
 .reading h3 { margin: 0; font-size: 1rem; text-transform: uppercase; letter-spacing: .04em; color: var(--accent); }
 .reading .citation { margin: .15rem 0 .75rem; color: var(--muted); font-weight: 700; }
 .reading p { margin: 0 0 .75rem; }
