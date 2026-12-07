@@ -36,13 +36,15 @@ const DEFAULTS = {
     width: 2400, height: 3733, renderWidth: 2400,
     captureWidth: 1440, captureHeight: 1080, // foto 4:3 apaisada
     overlay: 'assets/template-overlay.webp.b64',
-    slots: [ // huecos del template, medidos del borde dorado
-      { x: 292, y: 262, w: 1808, h: 1298 },
+    slots: [ // huecos del template, medidos del borde dorado; el marco
+      // superior termina en y=1502 (el hueco anterior, h=1298, se salía
+      // del marco y la foto de arriba se veía en el espacio entre fotos)
+      { x: 292, y: 262, w: 1808, h: 1240 },
       { x: 292, y: 1562, w: 1808, h: 1194 }
     ]
   },
   shortcuts: { savePrint: 'Imprimir PB', saveOnly: 'Compartir PB' },
-  timing: { countdownSeconds: 5.6, poseSeconds: 4, transitionSeconds: 3, autoResetSeconds: 90, returnDelaySeconds: 5 },
+  timing: { countdownSeconds: 5.6, poseSeconds: 4, transitionSeconds: 3, autoResetSeconds: 90, returnDelaySeconds: 5, flashWarmupMs: 500 },
   texts: {
     attractTitle: 'Sara Sofía', attractSubtitle: 'Mis Quince Años · 1 de mayo de 2027',
     attractButton: 'Continuar', attractHint: 'Toca el botón y sonríe',
@@ -240,19 +242,21 @@ function releaseWakeLock() {
   wakeLock = null;
 }
 
-/* Flash blanco de 0.5 s al capturar: indica que la foto se tomó y hace
-   de flash. No afecta la foto: la captura lee el video, no la pantalla. */
-function flash() {
-  const f = $('#flash');
-  f.hidden = false;
-  setTimeout(() => { f.hidden = true; }, 500);
+/* Flash blanco: se enciende ANTES de capturar y se espera a que la
+   cámara se adapte a la luz y enfoque; luego se captura y se apaga.
+   Antes se capturaba al mismo instante de encenderlo y en un cuarto
+   oscuro la foto salía oscura: la cámara no había visto la luz. */
+async function flashWarmup() {
+  $('#flash').hidden = false;
+  await sleep(CFG.timing.flashWarmupMs || 500);
 }
+function flashOff() { $('#flash').hidden = true; }
 
 /* Captura un cuadro 4:3 apaisado (1440x1080), con el mismo recorte
    "cover" centrado del preview y espejado, para que la foto impresa
    sea lo que el invitado vio. En la composición se recorta a cada hueco. */
-function captureSlot() {
-  flash();
+async function captureSlot() {
+  await flashWarmup();
   const v = $('#video-main');
   const w = CFG.print.captureWidth || 1440;
   const h = CFG.print.captureHeight || 1080;
@@ -268,6 +272,7 @@ function captureSlot() {
   ctx.scale(-1, 1);
   ctx.drawImage(v, sx, sy, sw, sh, 0, 0, w, h);
   ctx.restore();
+  flashOff();
   return c;
 }
 
@@ -340,13 +345,13 @@ async function showGuestCamera() {
 async function guestShutter() {
   clearResetTimer();
   if (!photo1) {
-    photo1 = captureSlot();
+    photo1 = await captureSlot();
     setStatus(CFG.texts.guestPhoto1Done);
     armResetTimer();
     return;
   }
   if (!photo2) {
-    photo2 = captureSlot();
+    photo2 = await captureSlot();
     $('#btn-shutter').hidden = true;
     showResult();
     playAudio('final');
@@ -371,11 +376,11 @@ async function startSession() {
   requestWakeLock();
   await Promise.all([playAudio('intro'), sleep((CFG.timing.poseSeconds || 4) * 1000)]);
   await runCountdown();
-  photo1 = captureSlot();
+  photo1 = await captureSlot();
   setStatus(CFG.texts.secondReady);
   await Promise.all([playAudio('transition'), sleep((CFG.timing.transitionSeconds || 3) * 1000)]);
   await runCountdown();
-  photo2 = captureSlot();
+  photo2 = await captureSlot();
   showResult();
   playAudio('final');
   armResetTimer();

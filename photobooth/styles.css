@@ -74,6 +74,7 @@ body {
    Nada fuera del cuadro se ve, así nadie cree que saldrá en la foto final. */
 .stage {
   position: relative;
+  container-type: inline-size; /* el tamaño del texto de la cuenta regresiva se escala con el ANCHO del marco (cqw), no con el viewport: así «¡Sonríe!» cabe siempre completo */
   /* El ANCHO manda y el alto sale del aspecto: así el recuadro siempre
      tiene la proporción exacta de la foto (4:3) y el preview muestra
      lo mismo que sale en la composición. Antes se fijaba el alto y, en
@@ -102,6 +103,12 @@ body {
   display: grid;
   place-items: center;
   font-size: 23.4vmin;
+  /* El texto se escala con el ancho del marco: «¡Sonríe!» mide ~4.55em
+     de ancho, así que 20cqw lo deja en ~91% del marco y cabe siempre
+     completo; los números quedan lo más grandes posible sin romperlo.
+     (Si el navegador no entiende cqw, vale la línea anterior.) */
+  font-size: min(23.4vmin, 20cqw);
+  white-space: nowrap;
   font-weight: 800;
   color: #fff;
   text-shadow: 0 4px 32px rgba(0, 0, 0, .55);
@@ -126,7 +133,8 @@ body {
 .shutter[hidden] { display: none; }
 .btn-whatsapp { background: #25D366; border-color: #25D366; color: #fff; }
 
-/* Flash blanco al capturar: indica que la foto se tomó y hace de flash */
+/* Flash blanco: se enciende ANTES de capturar para iluminar la escena;
+   la cámara se adapta a la luz y enfoca, luego se captura y se apaga */
 .flash {
   position: fixed; inset: 0;
   background: #fff;
