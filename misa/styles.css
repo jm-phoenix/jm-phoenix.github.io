@@ -142,6 +142,15 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 1rem 2rem; }
 .reading p { margin: 0 0 .75rem; }
 .reading p:last-child { margin-bottom: 0; }
 .response { margin-top: .75rem; font-weight: 700; }
+/* Cinta del responso: fija bajo los botones de salto mientras se lee el salmo;
+   se va con su tarjeta al llegar a la siguiente lectura. Solo existe si el
+   salmo trae `response` en los datos; sin responso no se muestra. */
+.psalm-response {
+  position: sticky; top: 3.6rem; z-index: 4;
+  margin: .25rem 0 .75rem; padding: .55rem .75rem;
+  background: var(--accent); color: var(--accent-ink);
+  border-radius: var(--radius); font-weight: 700; line-height: 1.35;
+}
 .psalm-note, .voice-note { margin: .75rem 0 0; padding: .6rem .75rem; background: var(--read-bg); border-radius: 8px; font-size: .92rem; }
 
 .voice-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .75rem; }

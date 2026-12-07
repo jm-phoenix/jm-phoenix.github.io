@@ -1,7 +1,7 @@
 // Misa Dominica — service worker, cache-first.
 // REGLA: cada cambio de código debe subir CACHE (v1 -> v2 -> v3...), si no
 // el navegador sirve la versión vieja para siempre.
-var CACHE = 'misa-dominica-v3';
+var CACHE = 'misa-dominica-v4';
 var PRECACHE = [
   './',
   'index.html',

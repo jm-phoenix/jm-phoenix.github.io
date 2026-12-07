@@ -206,6 +206,11 @@
       head.appendChild(btn);
     }
     card.appendChild(head);
+    if (r.type === 'psalm' && r.response) {
+      var ribbon = el('div', 'psalm-response', 'R. ' + r.response);
+      ribbon.setAttribute('aria-label', 'Responso: ' + r.response);
+      card.appendChild(ribbon);
+    }
     var body = el('div', 'reading-body');
     r.text.split(/\n+/).forEach(function (para) {
       if (para.trim()) body.appendChild(el('p', null, para.trim()));

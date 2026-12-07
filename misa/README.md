@@ -19,6 +19,13 @@ sin internet tras la primera carga (service worker).
 - Accesibilidad (base WCAG 2.1 AA): tamaño de letra, alto contraste, letra
   para dislexia (OpenDyslexic, OFL), más espacio entre líneas, reducir
   movimiento. Los ajustes se guardan en el dispositivo.
+- Cinta del responso: si el salmo trae el campo `response` en los datos,
+  se muestra en una cinta fija bajo el título «Salmo responsorial»,
+  visible durante todo el salmo y que se va sola al llegar a la siguiente
+  lectura. Sin `response` no se muestra nunca vacía. Solo 8 de los 234
+  salmos traen el responso en la fuente de la diócesis (los demás se
+  rellenan desde el misal, sin inventar texto); el script que los extrajo
+  es `fill_responses.py`.
 
 ## Datos
 
