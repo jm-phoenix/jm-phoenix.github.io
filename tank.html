@@ -45,11 +45,52 @@
 </div>
 <script>
 // El hash contiene payload Base64URL + CRC32. Base64URL oculta la lectura casual, no cifra datos.
+// Payload nuevo (optimizado): {v:1, p:<planta>, t:<índice tanque>, q:<índice químico>}
+// Payload antiguo (compatibilidad): {v:1, plant, model, capacity, usableHeightIn,
+//   gallonsPerIn, gallonsPerCm, chemical, density}
 (()=>{
  const $=id=>document.getElementById(id);let config=null,unit='in',lastCalc=null,saveLock=false;
+ // ==== Bases de datos embebidas. DEBEN coincidir en orden con snyder_tank_calculator. ====
+ const TANK_DATABASE = [
+  {model:"5700102N--", capacity:120, diameterIn:34, dwHeightIn:41.7, drawing:"D002235"},
+  {model:"5710102N--", capacity:150, diameterIn:34, dwHeightIn:52.2, drawing:"D002233"},
+  {model:"5990502N--", capacity:250, diameterIn:34, dwHeightIn:74.4, drawing:"D009252"},
+  {model:"5740102N--", capacity:275, diameterIn:47, dwHeightIn:48.2, drawing:"D002230"},
+  {model:"5760102N--", capacity:360, diameterIn:53, dwHeightIn:48.2, drawing:"D002229"},
+  {model:"5990702N--", capacity:405, diameterIn:48, dwHeightIn:63.8, drawing:"D009889"},
+  {model:"5780102N--", capacity:500, diameterIn:53, dwHeightIn:70.4, drawing:"D002228"},
+  {model:"5990902N--", capacity:750, diameterIn:73, dwHeightIn:55.0, drawing:"D011642"},
+  {model:"5990102N--", capacity:1000, diameterIn:81, dwHeightIn:55.0, drawing:"D007082"},
+  {model:"5990302N--", capacity:1500, diameterIn:93, dwHeightIn:62.8, drawing:"D009225"}
+ ];
+ const CHEMICAL_DATABASE = [
+  {name:"Sodium Hypochlorite 12%", density:9.738},
+  {name:"GPAC 2000", density:10},
+  {name:"Sodium Bisulfite", density:11},
+  {name:"GC850", density:11.18},
+  {name:"GFLOC 2123", density:9},
+  {name:"GC40P", density:8.5},
+  {name:"GC40", density:8.5},
+  {name:"GC90", density:8.5},
+  {name:"GC92", density:8.5},
+  {name:"GC35", density:9.2}
+ ];
+ const USABLE_HEIGHT_OFFSET_IN = 2.4;
  const round05=n=>Math.round((n+Number.EPSILON)/.05)*.05;
  const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
  function crc32(bytes){let crc=0xFFFFFFFF;for(const byte of bytes){crc^=byte;for(let k=0;k<8;k++)crc=(crc>>>1)^((crc&1)?0xEDB88320:0)}return ((crc^0xFFFFFFFF)>>>0).toString(16).padStart(8,'0').toUpperCase()}
+ // Convierte el payload corto {v,p,t,q} al formato interno completo.
+ function expandShortPayload(short){
+  if(!short||short.v!==1)throw Error('Versión de payload no soportada');
+  if(typeof short.p!=='string'||!short.p.trim())throw Error('Planta vacía');
+  if(!Number.isInteger(short.t)||short.t<0||short.t>=TANK_DATABASE.length)throw Error('Índice de tanque inválido');
+  if(!Number.isInteger(short.q)||short.q<0||short.q>=CHEMICAL_DATABASE.length)throw Error('Índice de químico inválido');
+  const tank=TANK_DATABASE[short.t],chem=CHEMICAL_DATABASE[short.q];
+  const usableHeightIn=tank.dwHeightIn-USABLE_HEIGHT_OFFSET_IN;
+  const gallonsPerIn=tank.capacity/usableHeightIn;
+  return {v:1,plant:short.p,model:tank.model,capacity:tank.capacity,usableHeightIn,
+   gallonsPerIn,gallonsPerCm:gallonsPerIn/2.54,chemical:chem.name,density:chem.density};
+ }
  function decodeHash(){
   try{
    const parts=location.hash.slice(1).split('.');
@@ -58,8 +99,20 @@
    const binary=atob(token),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
    if(crc32(bytes)!==parts[1].toUpperCase())throw Error('Checksum no coincide');
    const parsed=JSON.parse(new TextDecoder().decode(bytes));
-   return {config:parsed,error:null};
-  }catch(e){return {config:null,error:e.message==='Checksum no coincide'?'El enlace fue modificado o está dañado (checksum incorrecto). Solicite un QR nuevo.':'El enlace de configuración es inválido o está dañado. Solicite un QR nuevo.'}}
+   // Detectar payload corto vs largo
+   let full;
+   if(typeof parsed.t==='number'||typeof parsed.q==='number'||(parsed.model===undefined&&parsed.capacity===undefined)){
+    full=expandShortPayload(parsed);
+   }else{
+    full=parsed; // payload antiguo, se valida abajo
+   }
+   return {config:full,error:null};
+  }catch(e){
+   const msg=e.message==='Checksum no coincide'
+    ?'El enlace fue modificado o está dañado (checksum incorrecto). Solicite un QR nuevo.'
+    :(e.message||'El enlace de configuración es inválido o está dañado. Solicite un QR nuevo.');
+   return {config:null,error:msg};
+  }
  }
  function valid(c){return c&&c.v===1&&typeof c.plant==='string'&&c.plant.trim().length>0&&typeof c.model==='string'&&Number(c.capacity)>0&&Number(c.usableHeightIn)>0&&Number(c.gallonsPerIn)>0&&Number(c.density)>0&&typeof c.chemical==='string'}
  function key(){return 'phoenixTankReading:v1:'+[config.plant,config.model,config.chemical].map(x=>String(x).toLowerCase()).join('|')}
