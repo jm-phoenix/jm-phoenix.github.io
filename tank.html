@@ -6,7 +6,7 @@
 <title>Phoenix Industrial Sales | Lectura de tanque</title>
 <style>
 :root{--bg:#f2f5f8;--card:#fff;--ink:#172536;--muted:#667789;--line:#dce4ec;--blue:#174e78;--blue2:#e8f1f8;--green:#16734a;--red:#b33b36;--shadow:0 12px 34px rgba(22,48,72,.09)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:620px;margin:0 auto;padding:22px 16px 18px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 2px 18px}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{background:var(--blue2);color:var(--blue);border-radius:99px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;margin-bottom:13px;box-shadow:var(--shadow)}.plant{font-size:22px;font-weight:800;line-height:1.2;margin:0 0 8px}.meta{color:var(--muted);font-size:13px}.section-title{font-size:13px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}.unitbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}.unitbar button{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700}.unitbar button.active{background:var(--blue);border-color:var(--blue);color:#fff}label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}input{width:100%;border:1px solid var(--line);border-radius:12px;padding:15px 14px;font:inherit;font-size:24px;font-weight:750;color:var(--ink);background:#fff;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,78,120,.12)}.hint{font-size:12px;color:var(--muted);margin-top:6px}.results{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result{background:var(--blue2);border-radius:13px;padding:14px;min-width:0}.result span{display:block;font-size:12px;color:var(--muted);font-weight:650}.result strong{display:block;font-size:clamp(22px,6vw,29px);line-height:1.2;margin-top:5px;overflow-wrap:anywhere}.result small{font-size:12px;color:var(--muted)}.save{width:100%;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-weight:800;padding:15px;cursor:pointer;margin-top:13px;box-shadow:0 5px 14px rgba(22,115,74,.18)}.save:disabled{opacity:.6;cursor:default}.history{display:grid;gap:10px}.history-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.history-row strong{font-size:18px}.muted{color:var(--muted);font-size:12px}.delta{font-size:18px;font-weight:800}.positive{color:var(--green)}.negative{color:var(--red)}.empty{padding:13px;background:#f5f7f9;border-radius:10px;color:var(--muted);font-size:13px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:12px 0 5px}.foot strong{display:block;color:var(--ink);font-size:14px}.error{border:1px solid #e7b5b2;background:#fff0ef;color:#8e2924;padding:16px;border-radius:12px}.hidden{display:none!important}@media(max-width:390px){.card{padding:15px}.plant{font-size:20px}.result{padding:12px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:620px;margin:0 auto;padding:22px 16px 18px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 2px 18px}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{background:var(--blue2);color:var(--blue);border-radius:99px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;margin-bottom:13px;box-shadow:var(--shadow)}.plant{font-size:22px;font-weight:800;line-height:1.2;margin:0 0 8px}.meta{color:var(--muted);font-size:13px}.section-title{font-size:13px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}.unitbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}.unitbar button{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700}.unitbar button.active{background:var(--blue);border-color:var(--blue);color:#fff}label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}input{width:100%;border:1px solid var(--line);border-radius:12px;padding:15px 14px;font:inherit;font-size:24px;font-weight:750;color:var(--ink);background:#fff;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,78,120,.12)}.hint{font-size:12px;color:var(--muted);margin-top:6px}.results{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result{background:var(--blue2);border-radius:13px;padding:14px;min-width:0}.result span{display:block;font-size:12px;color:var(--muted);font-weight:650}.result strong{display:block;font-size:clamp(22px,6vw,29px);line-height:1.2;margin-top:5px;overflow-wrap:anywhere}.result small{font-size:12px;color:var(--muted)}.save{width:100%;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-weight:800;padding:15px;cursor:pointer;margin-top:13px;box-shadow:0 5px 14px rgba(22,115,74,.18)}.save:disabled{opacity:.6;cursor:default}.history{display:grid;gap:10px}.history-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.history-row strong{font-size:18px}.muted{color:var(--muted);font-size:12px}.delta{font-size:18px;font-weight:800}.positive{color:var(--green)}.negative{color:var(--red)}.empty{padding:13px;background:#f5f7f9;border-radius:10px;color:var(--muted);font-size:13px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:12px 0 5px}.foot strong{display:block;color:var(--ink);font-size:14px}.error{border:1px solid #e7b5b2;background:#fff0ef;color:#8e2924;padding:16px;border-radius:12px}.warning{border:1px solid #ffeeba;background:#fff3cd;color:#856404;padding:16px;border-radius:12px;margin-bottom:13px}.hidden{display:none!important}@media(max-width:390px){.card{padding:15px}.plant{font-size:20px}.result{padding:12px}}
 </style>
 </head>
 <body>
@@ -94,19 +94,24 @@
  function decodeHash(){
   try{
    const parts=location.hash.slice(1).split('.');
-   if(parts.length!==2||!parts[0]||!/^[0-9A-Fa-f]{8}$/.test(parts[1]))throw Error('Formato de enlace inválido');
+   if(parts.length<1||!parts[0])throw Error('Formato de enlace inválido');
    let token=parts[0].replace(/-/g,'+').replace(/_/g,'/');while(token.length%4)token+='=';
    const binary=atob(token),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-   if(crc32(bytes)!==parts[1].toUpperCase())throw Error('Checksum no coincide');
    const parsed=JSON.parse(new TextDecoder().decode(bytes));
-   // Detectar payload corto vs largo
+   // Verificación de CRC tolerante: si falla, no bloqueamos, solo advertimos.
+   let crcError=false;
+   if(parts.length===2 && /^[0-9A-Fa-f]{8}$/.test(parts[1])){
+     if(crc32(bytes)!==parts[1].toUpperCase())crcError=true;
+   }else{
+     crcError=true; // CRC ausente o mal formado
+   }
    let full;
    if(typeof parsed.t==='number'||typeof parsed.q==='number'||(parsed.model===undefined&&parsed.capacity===undefined)){
     full=expandShortPayload(parsed);
    }else{
-    full=parsed; // payload antiguo, se valida abajo
+    full=parsed;
    }
-   return {config:full,error:null};
+   return {config:full,error:null, warning:crcError?'Advertencia: El checksum del enlace no coincide. Los datos pueden haber sido alterados, pero la configuración es válida. Verifique los datos antes de continuar.':null};
   }catch(e){
    const msg=e.message==='Checksum no coincide'
     ?'El enlace fue modificado o está dañado (checksum incorrecto). Solicite un QR nuevo.'
@@ -124,7 +129,31 @@
  }
  function renderHistory(){const h=getHistory(),el=$('historyContent');if(!h||!h.current){el.innerHTML='<div class="empty">Todavía no hay lecturas guardadas en este dispositivo. / No saved readings on this device.</div>';return}const diff=lastCalc?lastCalc.pounds-h.current.pounds:0;const sign=diff>0?'+':'';const deltaClass=diff>0?'positive':diff<0?'negative':'';el.innerHTML=`<div class="history-row"><div><div class="muted">Último peso guardado</div><strong>${fmt(h.current.pounds)} lb</strong><div class="muted">${fmt(h.current.gallons)} gal · ${fmt(h.current.level,h.current.unit==='in'?2:1)} ${h.current.unit} · ${new Date(h.current.at).toLocaleString()}</div><div class="muted">${relative(h.current.at)}</div></div>${lastCalc?`<div style="text-align:right"><div class="muted">Diferencia actual</div><div class="delta ${deltaClass}">${sign}${fmt(diff)} lb</div></div>`:''}</div>${h.previous?`<details><summary class="muted" style="cursor:pointer;font-weight:700">Ver lectura guardada anterior</summary><div class="history-row" style="margin-top:10px"><div><strong>${fmt(h.previous.pounds)} lb</strong><div class="muted">${fmt(h.previous.gallons)} gal · ${fmt(h.previous.level,h.previous.unit==='in'?2:1)} ${h.previous.unit}</div><div class="muted">${new Date(h.previous.at).toLocaleString()} · ${relative(h.previous.at)}</div></div></div></details>`:''}`}
  function save(){if(saveLock||!lastCalc)return;saveLock=true;$('saveBtn').disabled=true;const old=getHistory();const now={...lastCalc,at:Date.now()};try{localStorage.setItem(key(),JSON.stringify({current:now,previous:old?.current||old?.previous||null}));$('saveFeedback').textContent='Lectura guardada en este dispositivo / Reading saved on this device.';renderHistory()}catch(e){$('saveFeedback').textContent='No se pudo guardar. Verifique el almacenamiento del navegador.'}setTimeout(()=>{saveLock=false;$('saveBtn').disabled=!lastCalc},900)}
- function init(){const decoded=decodeHash();config=decoded.config;if(!config||!valid(config)){$('errorBox').textContent=decoded.error||'La configuración del enlace no es válida. Solicite un QR nuevo.';$('errorBox').classList.remove('hidden');return}$('main').classList.remove('hidden');$('plantName').textContent=config.plant;$('tankInfo').textContent=`Tanque Snyder ${config.model} · ${Number(config.capacity).toLocaleString('en-US')} gal`;$('chemicalInfo').textContent=`${config.chemical} · ${fmt(config.density,3)} lb/gal`;$('status').textContent='TANQUE CONFIGURADO';$('inBtn').addEventListener('click',()=>{unit='in';$('inBtn').classList.add('active');$('cmBtn').classList.remove('active');update()});$('cmBtn').addEventListener('click',()=>{unit='cm';$('cmBtn').classList.add('active');$('inBtn').classList.remove('active');update()});$('levelInput').addEventListener('input',update);$('saveBtn').addEventListener('click',save);update()}
+ function init(){
+  const decoded=decodeHash();
+  config=decoded.config;
+  if(!config||!valid(config)){
+   $('errorBox').textContent=decoded.error||'La configuración del enlace no es válida. Solicite un QR nuevo.';
+   $('errorBox').classList.remove('hidden');
+   return;
+  }
+  $('main').classList.remove('hidden');
+  if(decoded.warning){
+   const warn=document.createElement('div');
+   warn.className='warning';
+   warn.textContent=decoded.warning;
+   $('main').prepend(warn);
+  }
+  $('plantName').textContent=config.plant;
+  $('tankInfo').textContent=`Tanque Snyder ${config.model} · ${Number(config.capacity).toLocaleString('en-US')} gal`;
+  $('chemicalInfo').textContent=`${config.chemical} · ${fmt(config.density,3)} lb/gal`;
+  $('status').textContent='TANQUE CONFIGURADO';
+  $('inBtn').addEventListener('click',()=>{unit='in';$('inBtn').classList.add('active');$('cmBtn').classList.remove('active');update()});
+  $('cmBtn').addEventListener('click',()=>{unit='cm';$('cmBtn').classList.add('active');$('inBtn').classList.remove('active');update()});
+  $('levelInput').addEventListener('input',update);
+  $('saveBtn').addEventListener('click',save);
+  update();
+ }
  init();
 })();
 </script>
