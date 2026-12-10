@@ -461,17 +461,15 @@ async function preloadMedallion() {
   img.src = url;
 }
 
-/* Flores del template en los bordes de todas las páginas: el mismo
-   ramo a la izquierda y a la derecha, volteado arriba como guirnalda. */
+/* Flores de borde: una franja arriba y otra abajo, a lo ancho de la
+   página (los PNG que mandó Jorge, con el blanco quitado). */
 async function preloadFlowers() {
-  const [izq, der] = await Promise.all([
-    loadB64Image('assets/flores-izq.webp.b64'),
-    loadB64Image('assets/flores-der.webp.b64')
+  const [arriba, abajo] = await Promise.all([
+    loadB64Image('assets/flores-arriba.webp.b64'),
+    loadB64Image('assets/flores-abajo.webp.b64')
   ]);
-  document.querySelectorAll('.flower').forEach((el) => {
-    const url = el.dataset.flower === 'izq' ? izq : der;
-    if (url) el.src = url;
-  });
+  if (arriba) $('#flower-top').src = arriba;
+  if (abajo) $('#flower-bottom').src = abajo;
 }
 
 /* ---------- montaje 4x6 ---------- */

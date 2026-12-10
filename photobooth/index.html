@@ -18,14 +18,10 @@
     <!-- Flash blanco al capturar: indica que la foto se tomó y hace de flash -->
     <div id="flash" class="flash" hidden></div>
 
-    <!-- Flores del template como adorno en los bordes de todas las páginas:
-         solo decoración, no interfieren (sin toques, detrás del contenido) -->
-    <div class="page-flowers" aria-hidden="true">
-      <img class="flower flower-tl" data-flower="izq" alt="" />
-      <img class="flower flower-tr" data-flower="der" alt="" />
-      <img class="flower flower-bl" data-flower="izq" alt="" />
-      <img class="flower flower-br" data-flower="der" alt="" />
-    </div>
+    <!-- Flores de borde: una franja arriba y otra abajo, a lo ancho de
+         la página, en el fondo detrás del contenido (sin toques) -->
+    <img class="flower-strip flower-top" id="flower-top" alt="" aria-hidden="true" />
+    <img class="flower-strip flower-bottom" id="flower-bottom" alt="" aria-hidden="true" />
 
     <!-- Pantalla de inicio / atrayente -->
     <section id="screen-attract" class="screen active">

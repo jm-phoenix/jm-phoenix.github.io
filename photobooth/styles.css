@@ -50,6 +50,9 @@ body {
 .btn-big { font-size: 1.6rem; padding: 1.25rem 2.5rem; min-height: 84px; border-radius: 20px; }
 .btn-ghost { border-color: rgba(251, 247, 241, .45); color: var(--blush); }
 
+/* Pantalla de inicio */
+.attract-inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+
 /* Medallón del 15 del template en la pantalla de inicio: reemplaza el
    "XV" de texto (si la imagen no carga, queda el XV). */
 .medallion {
@@ -59,20 +62,12 @@ body {
 }
 .medallion[hidden] { display: none; }
 
-/* Flores del template como adorno en los bordes de todas las páginas:
-   fijas en las esquinas, detrás del contenido y sin recibir toques,
-   para que nunca tapen ni estorben un botón. Las de arriba van
-   volteadas, como guirnalda colgando. */
-.page-flowers { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-.page-flowers .flower {
-  position: absolute;
-  width: min(30vw, 130px);
-  height: auto;
-}
-.flower-tl { top: 0; left: 0; transform: scaleY(-1); }
-.flower-tr { top: 0; right: 0; transform: scaleY(-1); }
-.flower-bl { bottom: 0; left: 0; }
-.flower-br { bottom: 0; right: 0; }
+/* Flores de borde: dos franjas a lo ancho de la página, una arriba y
+   otra abajo, en el fondo detrás del contenido y sin recibir toques,
+   para que nunca tapen ni estorben un botón. */
+.flower-strip { position: fixed; left: 0; width: 100%; height: auto; pointer-events: none; z-index: 0; }
+.flower-top { top: 0; }
+.flower-bottom { bottom: 0; }
 .monogram {
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
