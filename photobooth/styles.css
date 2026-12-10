@@ -27,6 +27,8 @@ body {
   height: 100%;
   min-height: 100%;
   padding: calc(env(safe-area-inset-top, 0px) + 1rem) 1rem calc(env(safe-area-inset-bottom, 0px) + 1rem);
+  position: relative;
+  z-index: 1; /* por encima de las flores de adorno, que van detrás */
 }
 .screen.active { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.25rem; }
 
@@ -48,8 +50,29 @@ body {
 .btn-big { font-size: 1.6rem; padding: 1.25rem 2.5rem; min-height: 84px; border-radius: 20px; }
 .btn-ghost { border-color: rgba(251, 247, 241, .45); color: var(--blush); }
 
-/* Pantalla de inicio */
-.attract-inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+/* Medallón del 15 del template en la pantalla de inicio: reemplaza el
+   "XV" de texto (si la imagen no carga, queda el XV). */
+.medallion {
+  width: min(46vw, 190px);
+  height: auto;
+  display: block;
+}
+.medallion[hidden] { display: none; }
+
+/* Flores del template como adorno en los bordes de todas las páginas:
+   fijas en las esquinas, detrás del contenido y sin recibir toques,
+   para que nunca tapen ni estorben un botón. Las de arriba van
+   volteadas, como guirnalda colgando. */
+.page-flowers { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.page-flowers .flower {
+  position: absolute;
+  width: min(30vw, 130px);
+  height: auto;
+}
+.flower-tl { top: 0; left: 0; transform: scaleY(-1); }
+.flower-tr { top: 0; right: 0; transform: scaleY(-1); }
+.flower-bl { bottom: 0; left: 0; }
+.flower-br { bottom: 0; right: 0; }
 .monogram {
   font-family: Georgia, "Times New Roman", serif;
   font-style: italic;
@@ -81,7 +104,7 @@ body {
      pantallas angostas, el ancho se recortaba: el recuadro quedaba más
      estrecho que la foto, el preview hacía zoom y la composición mostraba
      partes que no se veían en el preview. */
-  width: min(92vw, 68vh);
+  width: var(--stage-w, min(92vw, 68vh));
   aspect-ratio: 4 / 3;
   background: #111;
   border: 3px solid var(--gold);

@@ -1,7 +1,7 @@
 /* PhotoBooth · Sara Sofía XV — service worker: la cabina funciona sin internet.
    Con Wi-Fi Direct el iPad pierde internet, así que todo (página, audios,
    plantilla) queda cacheado en la primera instalación. */
-const CACHE = 'photobooth-v21'; // SUBIR en cada cambio de código, si no el iPad sirve la versión vieja
+const CACHE = 'photobooth-v22'; // SUBIR en cada cambio de código, si no el iPad sirve la versión vieja
 const ASSETS = [
   './',
   'index.html',
@@ -10,6 +10,9 @@ const ASSETS = [
   'config.json',
   'manifest.json',
   'assets/template-overlay.webp.b64',
+  'assets/medallon-15.webp.b64',
+  'assets/flores-izq.webp.b64',
+  'assets/flores-der.webp.b64',
   'assets/audio/01-ambiente.mp3',
   'assets/audio/02-intro.mp3',
   'assets/audio/03-countdown.mp3',

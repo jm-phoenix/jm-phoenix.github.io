@@ -18,10 +18,20 @@
     <!-- Flash blanco al capturar: indica que la foto se tomó y hace de flash -->
     <div id="flash" class="flash" hidden></div>
 
+    <!-- Flores del template como adorno en los bordes de todas las páginas:
+         solo decoración, no interfieren (sin toques, detrás del contenido) -->
+    <div class="page-flowers" aria-hidden="true">
+      <img class="flower flower-tl" data-flower="izq" alt="" />
+      <img class="flower flower-tr" data-flower="der" alt="" />
+      <img class="flower flower-bl" data-flower="izq" alt="" />
+      <img class="flower flower-br" data-flower="der" alt="" />
+    </div>
+
     <!-- Pantalla de inicio / atrayente -->
     <section id="screen-attract" class="screen active">
       <div class="attract-inner">
-        <p class="monogram">XV</p>
+        <img id="attract-medallion" class="medallion" alt="15 años" hidden />
+        <p class="monogram" id="attract-monogram">XV</p>
         <h1 id="attract-title">Sara Sofía</h1>
         <p class="subtitle" id="attract-subtitle">Mis Quince Años · Abril 2027</p>
         <button id="btn-start" class="btn btn-primary btn-big">Continuar</button>

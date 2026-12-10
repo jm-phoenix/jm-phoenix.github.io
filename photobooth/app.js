@@ -209,6 +209,34 @@ function stopAmbientLoop() {
 }
 
 /* ---------- cámara ---------- */
+/* El marco del preview se mide con el viewport REAL (visualViewport):
+   en iOS, tras volver de Compartir/Imprimir, el vh de CSS puede quedar
+   desactualizado y el marco salía más estrecho que la foto: el video se
+   veía con zoom out y barras negras a los lados. Se re-mide al mostrar
+   la cámara, al volver a la página y al cambiar el tamaño. */
+function fitStage() {
+  const vv = window.visualViewport;
+  const w = vv ? vv.width : window.innerWidth;
+  const h = vv ? vv.height : window.innerHeight;
+  if (!w || !h) return;
+  const px = Math.max(120, Math.floor(Math.min(w * 0.92, h * 0.68)));
+  document.documentElement.style.setProperty('--stage-w', px + 'px');
+}
+
+/* Al volver de Compartir, Imprimir o de otra app, iOS puede dejar el
+   video desincronizado del stream: se vuelve a enganchar el video al
+   stream y se reanuda si se pausó. Sin stream (inicio/resultado) no
+   hace nada. */
+function resyncVideo() {
+  if (!stream) return;
+  for (const id of ['#video-main', '#video-preview']) {
+    const v = $(id);
+    if (!v) continue;
+    if (v.srcObject !== stream) v.srcObject = stream;
+    if (v.paused) v.play().catch(() => {});
+  }
+}
+
 async function ensureCamera() {
   if (stream) return stream;
   stream = await navigator.mediaDevices.getUserMedia({
@@ -223,6 +251,16 @@ async function ensureCamera() {
     const v = $(id);
     v.srcObject = stream;
     try { await v.play(); } catch (e) { /* reintento en el siguiente frame */ }
+  }
+  /* Esperar a que el video tenga dimensiones reales antes de pintarlo:
+     si se muestra antes de loadedmetadata, iOS lo pinta con el tamaño
+     por defecto y se ve con zoom out y barras negras. */
+  const pv = $('#video-preview');
+  if (pv && pv.videoWidth === 0) {
+    await Promise.race([
+      new Promise((res) => pv.addEventListener('loadedmetadata', res, { once: true })),
+      sleep(1500)
+    ]);
   }
   return stream;
 }
@@ -307,15 +345,19 @@ async function runCountdown() {
 async function showPreview() {
   clearResetTimer();
   $('#preview-welcome').textContent = CFG.texts.previewWelcome;
-  showScreen('preview');
   try {
+    /* La cámara se abre ANTES de mostrar la pantalla: así el video ya
+       tiene dimensiones reales cuando pinta y no sale con zoom out. */
     await ensureCamera();
   } catch (e) {
+    showScreen('preview');
     $('#preview-welcome').textContent = 'No pude abrir la cámara. Revisa el permiso y toca de nuevo.';
     await sleep(2500);
     showAttract();
     return;
   }
+  showScreen('preview');
+  fitStage();
   requestWakeLock();
   armResetTimer();
 }
@@ -327,17 +369,19 @@ async function showPreview() {
 async function showGuestCamera() {
   clearResetTimer();
   photo1 = null; photo2 = null;
-  showScreen('camera');
-  setStatus(CFG.texts.guestPhoto1);
-  $('#btn-shutter').hidden = false;
   try {
     await ensureCamera();
   } catch (e) {
+    showScreen('camera');
     setStatus('No pude abrir la cámara. Revisa el permiso y toca de nuevo.');
     await sleep(2500);
     showAttract();
     return;
   }
+  showScreen('camera');
+  setStatus(CFG.texts.guestPhoto1);
+  $('#btn-shutter').hidden = false;
+  fitStage();
   requestWakeLock();
   armResetTimer();
 }
@@ -363,16 +407,18 @@ async function guestShutter() {
 async function startSession() {
   clearResetTimer();
   stopAmbientLoop();
-  showScreen('camera');
-  setStatus(CFG.texts.capturing);
   try {
     await ensureCamera();
   } catch (e) {
+    showScreen('camera');
     setStatus('No pude abrir la cámara. Revisa el permiso y toca de nuevo.');
     await sleep(2500);
     showAttract();
     return;
   }
+  showScreen('camera');
+  setStatus(CFG.texts.capturing);
+  fitStage();
   requestWakeLock();
   await Promise.all([playAudio('intro'), sleep((CFG.timing.poseSeconds || 4) * 1000)]);
   await runCountdown();
@@ -384,6 +430,48 @@ async function startSession() {
   showResult();
   playAudio('final');
   armResetTimer();
+}
+
+/* Los adornos (medallón, flores) viven como base64 igual que el overlay:
+   el push al repo no admite binarios. Devuelve la URL del blob o null. */
+async function loadB64Image(url) {
+  try {
+    const res = await fetch(url);
+    const b64 = (await res.text()).trim();
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const blob = new Blob([bytes], { type: 'image/webp' });
+    return URL.createObjectURL(blob);
+  } catch (e) { return null; }
+}
+
+/* Medallón del 15 del template en la pantalla de inicio: reemplaza el
+   "XV" de texto. Si no carga, queda el XV. */
+async function preloadMedallion() {
+  const url = await loadB64Image('assets/medallon-15.webp.b64');
+  if (!url) return;
+  const img = new Image();
+  img.onload = () => {
+    const el = $('#attract-medallion');
+    el.src = url;
+    el.hidden = false;
+    $('#attract-monogram').hidden = true;
+  };
+  img.src = url;
+}
+
+/* Flores del template en los bordes de todas las páginas: el mismo
+   ramo a la izquierda y a la derecha, volteado arriba como guirnalda. */
+async function preloadFlowers() {
+  const [izq, der] = await Promise.all([
+    loadB64Image('assets/flores-izq.webp.b64'),
+    loadB64Image('assets/flores-der.webp.b64')
+  ]);
+  document.querySelectorAll('.flower').forEach((el) => {
+    const url = el.dataset.flower === 'izq' ? izq : der;
+    if (url) el.src = url;
+  });
 }
 
 /* ---------- montaje 4x6 ---------- */
@@ -595,7 +683,20 @@ document.addEventListener('visibilitychange', () => {
     pendingReturn = false;
     showAttract();
   }
+  if (!document.hidden) {
+    /* Al volver a la página (de Compartir, Imprimir o de otra app) el
+       viewport y el video pueden quedar desincronizados: se re-mide el
+       marco —dos veces, por si el viewport se asienta con retraso— y se
+       re-engancha el video al stream. */
+    fitStage();
+    setTimeout(fitStage, 300);
+    setTimeout(fitStage, 900);
+    resyncVideo();
+  }
 });
+window.addEventListener('pageshow', () => { fitStage(); resyncVideo(); });
+window.addEventListener('resize', fitStage);
+window.addEventListener('orientationchange', () => setTimeout(fitStage, 350));
 
 /* ---------- reseteo y arranque ---------- */
 function armResetTimer() {
@@ -649,6 +750,9 @@ window.addEventListener('load', async () => {
   computeRender();
   preloadAudio();
   preloadOverlay();
+  preloadMedallion();
+  preloadFlowers();
+  fitStage();
   applyTexts();
   showAttract();
   if ('serviceWorker' in navigator) {
