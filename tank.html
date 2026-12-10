@@ -6,7 +6,7 @@
 <title>Phoenix Industrial Sales | Lectura de tanque</title>
 <style>
 :root{--bg:#f2f5f8;--card:#fff;--ink:#172536;--muted:#667789;--line:#dce4ec;--blue:#174e78;--blue2:#e8f1f8;--green:#16734a;--red:#b33b36;--shadow:0 12px 34px rgba(22,48,72,.09)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:620px;margin:0 auto;padding:22px 16px 18px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 2px 18px}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{background:var(--blue2);color:var(--blue);border-radius:99px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;margin-bottom:13px;box-shadow:var(--shadow)}.plant{font-size:22px;font-weight:800;line-height:1.2;margin:0 0 8px}.meta{color:var(--muted);font-size:13px}.section-title{font-size:13px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}.unitbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}.unitbar button{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700}.unitbar button.active{background:var(--blue);border-color:var(--blue);color:#fff}label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}input{width:100%;border:1px solid var(--line);border-radius:12px;padding:15px 14px;font:inherit;font-size:24px;font-weight:750;color:var(--ink);background:#fff;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,78,120,.12)}.hint{font-size:12px;color:var(--muted);margin-top:6px}.results{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result{background:var(--blue2);border-radius:13px;padding:14px;min-width:0}.result span{display:block;font-size:12px;color:var(--muted);font-weight:650}.result strong{display:block;font-size:clamp(22px,6vw,29px);line-height:1.2;margin-top:5px;overflow-wrap:anywhere}.result small{font-size:12px;color:var(--muted)}.save{width:100%;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-weight:800;padding:15px;cursor:pointer;margin-top:13px;box-shadow:0 5px 14px rgba(22,115,74,.18)}.save:disabled{opacity:.6;cursor:default}.history{display:grid;gap:10px}.history-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.history-row strong{font-size:18px}.muted{color:var(--muted);font-size:12px}.delta{font-size:18px;font-weight:800}.positive{color:var(--green)}.negative{color:var(--red)}.empty{padding:13px;background:#f5f7f9;border-radius:10px;color:var(--muted);font-size:13px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:12px 0 5px}.foot strong{display:block;color:var(--ink);font-size:14px}.error{border:1px solid #e7b5b2;background:#fff0ef;color:#8e2924;padding:16px;border-radius:12px}.warning{border:1px solid #ffeeba;background:#fff3cd;color:#856404;padding:16px;border-radius:12px;margin-bottom:13px}.hidden{display:none!important}@media(max-width:390px){.card{padding:15px}.plant{font-size:20px}.result{padding:12px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.wrap{max-width:620px;margin:0 auto;padding:22px 16px 18px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 2px 18px}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{background:var(--blue2);color:var(--blue);border-radius:99px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:19px;margin-bottom:13px;box-shadow:var(--shadow)}.plant{font-size:22px;font-weight:800;line-height:1.2;margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{color:var(--muted);font-size:13px}.section-title{font-size:13px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px}.unitbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:13px}.unitbar button{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-weight:700}.unitbar button.active{background:var(--blue);border-color:var(--blue);color:#fff}label{display:block;font-weight:700;font-size:13px;margin-bottom:7px}input{width:100%;border:1px solid var(--line);border-radius:12px;padding:15px 14px;font:inherit;font-size:24px;font-weight:750;color:var(--ink);background:#fff;outline:none}input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,78,120,.12)}.hint{font-size:12px;color:var(--muted);margin-top:6px}.results{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result{background:var(--blue2);border-radius:13px;padding:14px;min-width:0}.result span{display:block;font-size:12px;color:var(--muted);font-weight:650}.result strong{display:block;font-size:clamp(22px,6vw,29px);line-height:1.2;margin-top:5px;overflow-wrap:anywhere}.result small{font-size:12px;color:var(--muted)}.save{width:100%;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-weight:800;padding:15px;cursor:pointer;margin-top:13px;box-shadow:0 5px 14px rgba(22,115,74,.18)}.save:disabled{opacity:.6;cursor:default}.history{display:grid;gap:10px}.history-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.history-row strong{font-size:18px}.muted{color:var(--muted);font-size:12px}.delta{font-size:18px;font-weight:800}.positive{color:var(--green)}.negative{color:var(--red)}.empty{padding:13px;background:#f5f7f9;border-radius:10px;color:var(--muted);font-size:13px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:12px 0 5px}.foot strong{display:block;color:var(--ink);font-size:14px}.error{border:1px solid #e7b5b2;background:#fff0ef;color:#8e2924;padding:16px;border-radius:12px}.hidden{display:none!important}@media(max-width:390px){.card{padding:15px}.plant{font-size:20px}.result{padding:12px}}
 </style>
 </head>
 <body>
@@ -18,6 +18,7 @@
    <h2 class="plant" id="plantName">—</h2>
    <div class="meta" id="tankInfo">—</div>
    <div class="meta" id="chemicalInfo" style="margin-top:4px">—</div>
+   <div class="meta" id="constInfo" style="margin-top:4px">—</div>
   </section>
   <section class="card">
    <p class="section-title">Lectura de regla / Tank stick reading</p>
@@ -40,120 +41,72 @@
    <div id="historyContent" class="history"><div class="empty">Todavía no hay lecturas guardadas en este dispositivo.</div></div>
   </section>
  </main>
- <div id="errorBox" class="error hidden">No se encontró la configuración del tanque en este enlace. Escanee nuevamente el QR del reporte o solicite un enlace actualizado.</div>
+ <div id="errorBox" class="error hidden">No se encontró la configuración del tanque en este enlace. Escanee nuevamente el QR del reporte o solicite un enlace actualizado. / Tank configuration not found.</div>
  <footer class="foot"><strong>Phoenix Industrial Sales</strong>787-720-3322</footer>
 </div>
 <script>
-// El hash contiene payload Base64URL + CRC32. Base64URL oculta la lectura casual, no cifra datos.
-// Payload nuevo (optimizado): {v:1, p:<planta>, t:<índice tanque>, q:<índice químico>}
-// Payload antiguo (compatibilidad): {v:1, plant, model, capacity, usableHeightIn,
-//   gallonsPerIn, gallonsPerCm, chemical, density}
+// El enlace del QR es texto plano:  #<ID tanque>,<ID químico>,<Nombre_corto_planta>
+//   ej.  https://git.inriris.com/tank.html#D002235,C03,P.F._Rio_Grande_de_Arecibo
+// El ID del tanque (D######) y del químico (C##) se buscan en los índices de abajo, que contienen
+// las constantes fijas (gal/in, gal/cm, lb/gal). El nombre de planta va al final para poder recortarse.
 (()=>{
  const $=id=>document.getElementById(id);let config=null,unit='in',lastCalc=null,saveLock=false;
- // ==== Bases de datos embebidas. DEBEN coincidir en orden con snyder_tank_calculator. ====
- const TANK_DATABASE = [
-  {model:"5700102N--", capacity:120, diameterIn:34, dwHeightIn:41.7, drawing:"D002235"},
-  {model:"5710102N--", capacity:150, diameterIn:34, dwHeightIn:52.2, drawing:"D002233"},
-  {model:"5990502N--", capacity:250, diameterIn:34, dwHeightIn:74.4, drawing:"D009252"},
-  {model:"5740102N--", capacity:275, diameterIn:47, dwHeightIn:48.2, drawing:"D002230"},
-  {model:"5760102N--", capacity:360, diameterIn:53, dwHeightIn:48.2, drawing:"D002229"},
-  {model:"5990702N--", capacity:405, diameterIn:48, dwHeightIn:63.8, drawing:"D009889"},
-  {model:"5780102N--", capacity:500, diameterIn:53, dwHeightIn:70.4, drawing:"D002228"},
-  {model:"5990902N--", capacity:750, diameterIn:73, dwHeightIn:55.0, drawing:"D011642"},
-  {model:"5990102N--", capacity:1000, diameterIn:81, dwHeightIn:55.0, drawing:"D007082"},
-  {model:"5990302N--", capacity:1500, diameterIn:93, dwHeightIn:62.8, drawing:"D009225"}
- ];
- const CHEMICAL_DATABASE = [
-  {name:"Sodium Hypochlorite 12%", density:9.738},
-  {name:"GPAC 2000", density:10},
-  {name:"Sodium Bisulfite", density:11},
-  {name:"GC850", density:11.18},
-  {name:"GFLOC 2123", density:9},
-  {name:"GC40P", density:8.5},
-  {name:"GC40", density:8.5},
-  {name:"GC90", density:8.5},
-  {name:"GC92", density:8.5},
-  {name:"GC35", density:9.2}
- ];
- const USABLE_HEIGHT_OFFSET_IN = 2.4;
+ // ==== ÍNDICES FIJOS. Generados desde snyder_tank_calculator (TANK_DATABASE / CHEMICAL_DATABASE). ====
+ // NUNCA reutilices ni cambies un ID ya impreso en un QR. Para añadir un tanque/químico, agrega una línea nueva.
+ // galPerIn = capacidad / altura útil (DW Height - 2.4 in);  galPerCm = galPerIn / 2.54
+const TANK_INDEX = {
+   D002235: {model:"5700102N--", capacity:120, usableHeightIn:39.3, galPerIn:3.0534351145038165, galPerCm:1.2021398088597703},
+   D002233: {model:"5710102N--", capacity:150, usableHeightIn:49.8, galPerIn:3.012048192771084, galPerCm:1.185845745185466},
+   D009252: {model:"5990502N--", capacity:250, usableHeightIn:72, galPerIn:3.4722222222222223, galPerCm:1.3670166229221348},
+   D002230: {model:"5740102N--", capacity:275, usableHeightIn:45.8, galPerIn:6.004366812227073, galPerCm:2.363923941821682},
+   D002229: {model:"5760102N--", capacity:360, usableHeightIn:45.8, galPerIn:7.860262008733624, galPerCm:3.0945913420211117},
+   D009889: {model:"5990702N--", capacity:405, usableHeightIn:61.4, galPerIn:6.596091205211726, galPerCm:2.596886301264459},
+   D002228: {model:"5780102N--", capacity:500, usableHeightIn:68, galPerIn:7.352941176470588, galPerCm:2.894858730893932},
+   D011642: {model:"5990902N--", capacity:750, usableHeightIn:52.6, galPerIn:14.258555133079847, galPerCm:5.6136043831023015},
+   D007082: {model:"5990102N--", capacity:1000, usableHeightIn:52.6, galPerIn:19.011406844106464, galPerCm:7.484805844136403},
+   D009225: {model:"5990302N--", capacity:1500, usableHeightIn:60.4, galPerIn:24.834437086092716, galPerCm:9.777337435469573}
+ };
+ const CHEMICAL_INDEX = {
+   C01: {name:"Sodium Hypochlorite 12%", density:9.738},
+   C02: {name:"GPAC 2000", density:10},
+   C03: {name:"Sodium Bisulfite", density:11},
+   C04: {name:"GC850", density:11.18},
+   C05: {name:"GFLOC 2123", density:9},
+   C06: {name:"GC40P", density:8.5},
+   C07: {name:"GC40", density:8.5},
+   C08: {name:"GC90", density:8.5},
+   C09: {name:"GC92", density:8.5},
+   C10: {name:"GC35", density:9.2}
+ };
  const round05=n=>Math.round((n+Number.EPSILON)/.05)*.05;
  const fmt=(n,d=2)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
- function crc32(bytes){let crc=0xFFFFFFFF;for(const byte of bytes){crc^=byte;for(let k=0;k<8;k++)crc=(crc>>>1)^((crc&1)?0xEDB88320:0)}return ((crc^0xFFFFFFFF)>>>0).toString(16).padStart(8,'0').toUpperCase()}
- // Convierte el payload corto {v,p,t,q} al formato interno completo.
- function expandShortPayload(short){
-  if(!short||short.v!==1)throw Error('Versión de payload no soportada');
-  if(typeof short.p!=='string'||!short.p.trim())throw Error('Planta vacía');
-  if(!Number.isInteger(short.t)||short.t<0||short.t>=TANK_DATABASE.length)throw Error('Índice de tanque inválido');
-  if(!Number.isInteger(short.q)||short.q<0||short.q>=CHEMICAL_DATABASE.length)throw Error('Índice de químico inválido');
-  const tank=TANK_DATABASE[short.t],chem=CHEMICAL_DATABASE[short.q];
-  const usableHeightIn=tank.dwHeightIn-USABLE_HEIGHT_OFFSET_IN;
-  const gallonsPerIn=tank.capacity/usableHeightIn;
-  return {v:1,plant:short.p,model:tank.model,capacity:tank.capacity,usableHeightIn,
-   gallonsPerIn,gallonsPerCm:gallonsPerIn/2.54,chemical:chem.name,density:chem.density};
- }
+ // Lee #D002235,C03,Nombre_Planta  (el nombre puede faltar)
  function decodeHash(){
   try{
-   const parts=location.hash.slice(1).split('.');
-   if(parts.length<1||!parts[0])throw Error('Formato de enlace inválido');
-   let token=parts[0].replace(/-/g,'+').replace(/_/g,'/');while(token.length%4)token+='=';
-   const binary=atob(token),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-   const parsed=JSON.parse(new TextDecoder().decode(bytes));
-   // Verificación de CRC tolerante: si falla, no bloqueamos, solo advertimos.
-   let crcError=false;
-   if(parts.length===2 && /^[0-9A-Fa-f]{8}$/.test(parts[1])){
-     if(crc32(bytes)!==parts[1].toUpperCase())crcError=true;
-   }else{
-     crcError=true; // CRC ausente o mal formado
-   }
-   let full;
-   if(typeof parsed.t==='number'||typeof parsed.q==='number'||(parsed.model===undefined&&parsed.capacity===undefined)){
-    full=expandShortPayload(parsed);
-   }else{
-    full=parsed;
-   }
-   return {config:full,error:null, warning:crcError?'Advertencia: El checksum del enlace no coincide. Los datos pueden haber sido alterados, pero la configuración es válida. Verifique los datos antes de continuar.':null};
-  }catch(e){
-   const msg=e.message==='Checksum no coincide'
-    ?'El enlace fue modificado o está dañado (checksum incorrecto). Solicite un QR nuevo.'
-    :(e.message||'El enlace de configuración es inválido o está dañado. Solicite un QR nuevo.');
-   return {config:null,error:msg};
-  }
+   let raw=location.hash.slice(1);try{raw=decodeURIComponent(raw)}catch(_){}
+   const m=/^([A-Za-z]\d{6}),([A-Za-z]\d{2,3})(?:,(.*))?$/.exec(raw.trim());
+   if(!m)throw Error('Formato de enlace inválido. Se esperaba #D000000,C00,Planta / Invalid link format.');
+   const tankId=m[1].toUpperCase(),chemId=m[2].toUpperCase();
+   const tank=TANK_INDEX[tankId],chem=CHEMICAL_INDEX[chemId];
+   if(!tank)throw Error('ID de tanque no encontrado: '+tankId+' / Tank ID not found.');
+   if(!chem)throw Error('ID de químico no encontrado: '+chemId+' / Chemical ID not found.');
+   const plant=(m[3]||'').replace(/_/g,' ').replace(/\s+/g,' ').trim();
+   return {config:{v:1,plant:plant||'Planta no especificada / Plant not specified',tankId,chemId,model:tank.model,capacity:tank.capacity,
+    usableHeightIn:tank.usableHeightIn,gallonsPerIn:tank.galPerIn,gallonsPerCm:tank.galPerCm,chemical:chem.name,density:chem.density},error:null};
+  }catch(e){return {config:null,error:e.message||'El enlace de configuración es inválido. Solicite un QR nuevo.'}}
  }
- function valid(c){return c&&c.v===1&&typeof c.plant==='string'&&c.plant.trim().length>0&&typeof c.model==='string'&&Number(c.capacity)>0&&Number(c.usableHeightIn)>0&&Number(c.gallonsPerIn)>0&&Number(c.density)>0&&typeof c.chemical==='string'}
- function key(){return 'phoenixTankReading:v1:'+[config.plant,config.model,config.chemical].map(x=>String(x).toLowerCase()).join('|')}
+ function valid(c){return c&&c.v===1&&typeof c.plant==='string'&&c.plant.trim().length>0&&typeof c.model==='string'&&Number(c.capacity)>0&&Number(c.usableHeightIn)>0&&Number(c.gallonsPerIn)>0&&Number(c.gallonsPerCm)>0&&Number(c.density)>0&&typeof c.chemical==='string'}
+ function key(){return 'phoenixTankReading:v2:'+[config.plant,config.tankId,config.chemId].map(x=>String(x).toLowerCase()).join('|')}
  function getHistory(){try{return JSON.parse(localStorage.getItem(key())||'null')}catch(e){return null}}
  function relative(ms){const sec=Math.max(0,Math.floor((Date.now()-ms)/1000));if(sec<60)return 'hace unos segundos';if(sec<3600)return `hace ${Math.floor(sec/60)} min`;if(sec<86400)return `hace ${Math.floor(sec/3600)} h`;if(sec<604800)return `hace ${Math.floor(sec/86400)} días`;return new Date(ms).toLocaleString()}
  function update(){const raw=$('levelInput').value;const value=raw===''?NaN:Number(raw);const max=unit==='in'?config.usableHeightIn:config.usableHeightIn*2.54;const step=unit==='in'?.25:.5;$('levelInput').step=String(step);$('levelInput').max=String(max);$('levelLabel').textContent=unit==='in'?'Nivel medido (in) / Measured level (in)':'Nivel medido (cm) / Measured level (cm)';$('rangeHint').textContent=(unit==='in'?'Incrementos de ¼ in':'Incrementos de 0.5 cm')+' · Máximo útil: '+fmt(max,unit==='in'?2:1)+' '+unit;
   if(!Number.isFinite(value)||value<0||value>max+1e-8){$('gallons').textContent='—';$('pounds').textContent='—';$('saveBtn').disabled=true;lastCalc=null;renderHistory();return}
-  const inches=unit==='in'?value:value/2.54;const gallons=round05(inches*config.gallonsPerIn);const pounds=round05(gallons*config.density);lastCalc={level:value,unit,gallons,pounds,at:Date.now()};$('gallons').textContent=fmt(gallons);$('pounds').textContent=fmt(pounds);$('saveBtn').disabled=false;renderHistory();
+  const gallons=round05(unit==='in'?value*config.gallonsPerIn:value*config.gallonsPerCm);const pounds=round05(gallons*config.density);lastCalc={level:value,unit,gallons,pounds,at:Date.now()};$('gallons').textContent=fmt(gallons);$('pounds').textContent=fmt(pounds);$('saveBtn').disabled=false;renderHistory();
  }
  function renderHistory(){const h=getHistory(),el=$('historyContent');if(!h||!h.current){el.innerHTML='<div class="empty">Todavía no hay lecturas guardadas en este dispositivo. / No saved readings on this device.</div>';return}const diff=lastCalc?lastCalc.pounds-h.current.pounds:0;const sign=diff>0?'+':'';const deltaClass=diff>0?'positive':diff<0?'negative':'';el.innerHTML=`<div class="history-row"><div><div class="muted">Último peso guardado</div><strong>${fmt(h.current.pounds)} lb</strong><div class="muted">${fmt(h.current.gallons)} gal · ${fmt(h.current.level,h.current.unit==='in'?2:1)} ${h.current.unit} · ${new Date(h.current.at).toLocaleString()}</div><div class="muted">${relative(h.current.at)}</div></div>${lastCalc?`<div style="text-align:right"><div class="muted">Diferencia actual</div><div class="delta ${deltaClass}">${sign}${fmt(diff)} lb</div></div>`:''}</div>${h.previous?`<details><summary class="muted" style="cursor:pointer;font-weight:700">Ver lectura guardada anterior</summary><div class="history-row" style="margin-top:10px"><div><strong>${fmt(h.previous.pounds)} lb</strong><div class="muted">${fmt(h.previous.gallons)} gal · ${fmt(h.previous.level,h.previous.unit==='in'?2:1)} ${h.previous.unit}</div><div class="muted">${new Date(h.previous.at).toLocaleString()} · ${relative(h.previous.at)}</div></div></div></details>`:''}`}
  function save(){if(saveLock||!lastCalc)return;saveLock=true;$('saveBtn').disabled=true;const old=getHistory();const now={...lastCalc,at:Date.now()};try{localStorage.setItem(key(),JSON.stringify({current:now,previous:old?.current||old?.previous||null}));$('saveFeedback').textContent='Lectura guardada en este dispositivo / Reading saved on this device.';renderHistory()}catch(e){$('saveFeedback').textContent='No se pudo guardar. Verifique el almacenamiento del navegador.'}setTimeout(()=>{saveLock=false;$('saveBtn').disabled=!lastCalc},900)}
- function init(){
-  const decoded=decodeHash();
-  config=decoded.config;
-  if(!config||!valid(config)){
-   $('errorBox').textContent=decoded.error||'La configuración del enlace no es válida. Solicite un QR nuevo.';
-   $('errorBox').classList.remove('hidden');
-   return;
-  }
-  $('main').classList.remove('hidden');
-  if(decoded.warning){
-   const warn=document.createElement('div');
-   warn.className='warning';
-   warn.textContent=decoded.warning;
-   $('main').prepend(warn);
-  }
-  $('plantName').textContent=config.plant;
-  $('tankInfo').textContent=`Tanque Snyder ${config.model} · ${Number(config.capacity).toLocaleString('en-US')} gal`;
-  $('chemicalInfo').textContent=`${config.chemical} · ${fmt(config.density,3)} lb/gal`;
-  $('status').textContent='TANQUE CONFIGURADO';
-  $('inBtn').addEventListener('click',()=>{unit='in';$('inBtn').classList.add('active');$('cmBtn').classList.remove('active');update()});
-  $('cmBtn').addEventListener('click',()=>{unit='cm';$('cmBtn').classList.add('active');$('inBtn').classList.remove('active');update()});
-  $('levelInput').addEventListener('input',update);
-  $('saveBtn').addEventListener('click',save);
-  update();
- }
+ function init(){const decoded=decodeHash();config=decoded.config;if(!config||!valid(config)){$('errorBox').textContent=decoded.error||'La configuración del enlace no es válida. Solicite un QR nuevo.';$('errorBox').classList.remove('hidden');return}$('main').classList.remove('hidden');$('plantName').textContent=config.plant;$('plantName').title=config.plant;document.title='Phoenix | '+config.plant;$('tankInfo').textContent=`Tanque Snyder ${config.model} · ${Number(config.capacity).toLocaleString('en-US')} gal · ${config.tankId}`;$('chemicalInfo').textContent=`${config.chemical} (${config.chemId}) · ${fmt(config.density,3)} lb/gal`;$('constInfo').textContent=`${fmt(config.gallonsPerIn,4)} gal/in · ${fmt(config.gallonsPerCm,4)} gal/cm · ${fmt(config.density,3)} lb/gal`;$('status').textContent='TANQUE CONFIGURADO';$('inBtn').addEventListener('click',()=>{unit='in';$('inBtn').classList.add('active');$('cmBtn').classList.remove('active');update()});$('cmBtn').addEventListener('click',()=>{unit='cm';$('cmBtn').classList.add('active');$('inBtn').classList.remove('active');update()});$('levelInput').addEventListener('input',update);$('saveBtn').addEventListener('click',save);update()}
+ window.addEventListener('hashchange',()=>location.reload());
  init();
 })();
 </script>
