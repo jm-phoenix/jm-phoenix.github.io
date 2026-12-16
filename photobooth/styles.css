@@ -66,6 +66,7 @@ body {
    otra abajo, en el fondo detrás del contenido y sin recibir toques,
    para que nunca tapen ni estorben un botón. */
 .flower-strip { position: fixed; left: 0; width: 100%; height: auto; pointer-events: none; z-index: 0; }
+body.on-result .flower-strip { display: none; } /* en el fotomontaje las flores se tragan el contenido */
 .flower-top { top: 0; }
 .flower-bottom { bottom: 0; }
 .monogram {

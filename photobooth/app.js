@@ -19,7 +19,9 @@
    (la descarga no sirve: en iOS va a Archivos, no al carrete). */
 
 const $ = (s) => document.querySelector(s);
-const GUEST = new URLSearchParams(location.search).get('guest') === '1';
+const PARAMS = new URLSearchParams(location.search);
+// Modo selfie (?selfie); ?guest=1 queda como alias por el QR del letrero.
+const GUEST = PARAMS.has('selfie') || PARAMS.get('guest') === '1';
 
 const DEFAULTS = {
   event: { name: 'Sara Sofía', subtitle: 'Mis Quince Años', date: '1 de mayo de 2027', monogram: 'XV' },
@@ -31,7 +33,7 @@ const DEFAULTS = {
     gain: { ambient: 1.46, countdown: 1.6, final: 1.84, intro: 1, transition: 1.58 }
   },
   camera: { facingMode: 'user', width: 1920, height: 1080 },
-  guest: { whatsappNumber: '17879221276' },
+  guest: { whatsappNumber: '17879221276', cloudName: 'p5gbisfr', uploadPreset: 'photobooth-selfie' },
   print: {
     width: 2400, height: 3733, renderWidth: 2400,
     captureWidth: 1440, captureHeight: 1080, // foto 4:3 apaisada
@@ -54,8 +56,8 @@ const DEFAULTS = {
     resultTitle: '¡Quedó brutal!',
     resultHint: 'Toca Continuar y elige Imprimir PB o Compartir PB',
     btnContinue: 'Continuar',
-    guestAttractHint: 'Modo invitado · tu foto se guarda en tu teléfono',
-    guestResultHint: 'Guarda tu foto o envíasela a Sara por WhatsApp',
+    guestAttractHint: 'Modo selfie · tu foto se guarda en tu teléfono y en el álbum de Sara',
+    guestResultHint: 'Tu foto ya quedó en el álbum de Sara · guárdala también o envíasela por WhatsApp',
     guestSaveButton: 'Guardar foto',
     guestSaved: '¡Listo!',
     guestPhoto1: 'Foto 1 de 2 — toca el botón para tomarte la foto',
@@ -88,6 +90,8 @@ const screens = {
 
 function showScreen(name) {
   for (const [key, el] of Object.entries(screens)) el.classList.toggle('active', key === name);
+  // Las flores del borde se esconden en el fotomontaje: se tragan el contenido.
+  document.body.classList.toggle('on-result', name === 'result');
   state = name;
 }
 
@@ -557,8 +561,34 @@ function compose() {
   return c;
 }
 
+/* Modo selfie: el montaje sube solo a Cloudinary (preset sin firmar,
+   carpeta solo-escritura) para que la foto del invitado no se pierda
+   aunque no la guarde ni la mande por WhatsApp. Silencioso, con un
+   reintento; si falla, el flujo del invitado no se entera. */
+let uploadedFor = null;
+function uploadSelfie(canvas) {
+  if (!GUEST || uploadedFor === canvas) return;
+  uploadedFor = canvas;
+  const g = CFG.guest || {};
+  if (!g.cloudName || !g.uploadPreset) return;
+  canvas.toBlob((jpg) => {
+    if (!jpg) return;
+    const send = (tries) => {
+      const fd = new FormData();
+      fd.append('file', jpg, 'sara-sofia-xv.jpg');
+      fd.append('upload_preset', g.uploadPreset);
+      fetch('https://api.cloudinary.com/v1_1/' + g.cloudName + '/image/upload',
+            { method: 'POST', body: fd })
+        .then((r) => { if (!r.ok) throw new Error(r.status); })
+        .catch(() => { if (tries > 0) setTimeout(() => send(tries - 1), 5000); });
+    };
+    send(1);
+  }, 'image/jpeg', 0.92);
+}
+
 function showResult() {
   const c = compose();
+  uploadSelfie(c);
   $('#btn-continue').disabled = true;
   c.toBlob((blob) => {
     compositeBlob = blob;
