@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compara — Precio por unidad</title>
+<meta name="description" content="Compara precios por unidad en la tienda. El más barato gana.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e9e4a">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --text:#17211a; --muted:#5d6a60;
+  --border:#d8ded9; --accent:#1e9e4a; --accent-soft:rgba(30,158,74,.10);
+}
+:root[data-theme="dark"]{
+  --bg:#101511; --surface:#1a211c; --text:#eef3ef; --muted:#9fb0a3;
+  --border:#2e3a31; --accent:#2fbf63; --accent-soft:rgba(47,191,99,.14);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 8px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+h1{margin:2px 0 2px;font-size:24px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+.toggles{display:flex;gap:6px;flex-shrink:0}
+.toggles button{border:1px solid var(--border);background:var(--surface);color:var(--text);
+  border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.card{border:2px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px;
+  background:var(--surface);position:relative;transition:border-color .2s,background .2s}
+.card.win{border-color:var(--accent);background:var(--accent-soft)}
+.badge{display:none;position:absolute;top:-11px;right:14px;background:var(--accent);color:#fff;
+  font-size:12px;font-weight:700;padding:3px 11px;border-radius:999px;letter-spacing:.4px}
+.card.win .badge{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+input,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);color:var(--text);font-size:16px}
+.f{flex:1;min-width:76px}
+.name{margin-bottom:9px}
+.result{margin-top:11px;font-size:15px;min-height:22px}
+.result b{font-size:20px}
+.diff{color:var(--muted);font-size:13px}
+.card.win .diff{color:var(--accent);font-weight:600}
+.del{position:absolute;top:8px;left:10px;border:0;background:none;color:var(--muted);
+  font-size:18px;cursor:pointer;padding:2px 6px}
+.add{width:100%;padding:14px;border:2px dashed var(--border);border-radius:16px;background:none;
+  color:var(--text);font-size:16px;cursor:pointer}
+.note{font-size:13px;color:var(--muted);margin-top:12px;text-align:center;min-height:18px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 26px}
+footer .heart{color:#d6455a}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="t-title"></h1>
+      <div class="sub" id="t-sub"></div>
+    </div>
+    <div class="toggles">
+      <button id="lang-btn" type="button" aria-label="Language / Idioma"></button>
+      <button id="theme-btn" type="button" aria-label="Theme / Tema"></button>
+    </div>
+  </header>
+  <div id="cards"></div>
+  <button class="add" id="add" type="button"></button>
+  <div class="note" id="note"></div>
+  <footer id="t-footer"></footer>
+</div>
+<script>
+const UNITS={
+  volume:{mL:1,L:1000,'fl oz':29.5735,gal:3785.41,cup:236.588},
+  weight:{g:1,kg:1000,oz:28.3495,lb:453.592},
+  count:{unit:1,dozen:12}
+};
+const BASE={volume:['L',1000],weight:['lb',453.592],count:['unit',1]};
+const T={
+  es:{title:'Precio por unidad',
+      sub:'Para ofertas tipo «2 por $5»: pon cuántos paquetes, el tamaño de cada uno y el precio total. El más barato se pinta de verde.',
+      product:'Producto',optional:'(opcional)',placeholder:'Ej. Atún en lata',
+      price:'Precio total $',packs:'# paquetes',size:'Tamaño c/u',unit:'Unidad',
+      add:'+ Añadir producto',badge:'MÁS BARATO',per:'por',total:'en total',
+      cheapest:'★ el más barato',more:'más caro',
+      hint:'Pon precio, paquetes y tamaño…',
+      mixed:'Ojo: estás mezclando volumen con peso o cantidad — eso no se puede comparar. Deja todos en la misma familia.',
+      footer:'Hecho con <span class="heart">♥</span> por Inriris',
+      dims:{volume:'Volumen',weight:'Peso',count:'Cantidad'},
+      units:{cup:'taza',unit:'unidad',dozen:'docena',gal:'gal'}},
+  en:{title:'Unit price',
+      sub:'For deals like “2 for $5”: enter how many packs, the size of each, and the total price. The cheapest turns green.',
+      product:'Product',optional:'(optional)',placeholder:'E.g. Canned tuna',
+      price:'Total price $',packs:'# of packs',size:'Size each',unit:'Unit',
+      add:'+ Add product',badge:'CHEAPEST',per:'per',total:'total',
+      cheapest:'★ the cheapest',more:'more expensive',
+      hint:'Enter price, packs and size…',
+      mixed:'Careful: you are mixing volume with weight or count — those cannot be compared. Keep them all in the same family.',
+      footer:'Made with <span class="heart">♥</span> by Inriris',
+      dims:{volume:'Volume',weight:'Weight',count:'Count'},
+      units:{cup:'cup',unit:'unit',dozen:'dozen',gal:'gal'}}
+};
+// Siempre carga en sistema: idioma y tema salen del sistema en cada carga.
+let lang=(navigator.language||'es').toLowerCase().startsWith('en')?'en':'es';
+const sysDark=window.matchMedia('(prefers-color-scheme: dark)');
+let theme=sysDark.matches?'dark':'light';
+sysDark.addEventListener('change',e=>{theme=e.matches?'dark':'light';applyTheme();});
+
+let items=[
+  {name:'',price:'',packs:'1',qty:'',unit:'oz'},
+  {name:'',price:'',packs:'1',qty:'',unit:'oz'}
+];
+function dimOf(u){for(const d in UNITS)if(u in UNITS[d])return d;}
+function unitLabel(u){return T[lang].units[u]||u;}
+function unitOptions(sel){
+  let h='';
+  for(const d in UNITS){h+='<optgroup label="'+T[lang].dims[d]+'">';
+    for(const u in UNITS[d])h+='<option value="'+u+'"'+(u===sel?' selected':'')+'>'+unitLabel(u)+'</option>';
+    h+='</optgroup>';}
+  return h;
+}
+function num(v){return parseFloat(String(v).replace(',','.'));}
+function applyTheme(){
+  document.documentElement.dataset.theme=theme;
+  document.getElementById('theme-btn').textContent=theme==='dark'?'☀️':'🌙';
+}
+function applyLang(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.title='Compara — '+t.title;
+  document.getElementById('t-title').textContent=t.title;
+  document.getElementById('t-sub').textContent=t.sub;
+  document.getElementById('add').textContent=t.add;
+  document.getElementById('t-footer').innerHTML=t.footer;
+  document.getElementById('lang-btn').textContent=lang==='es'?'EN':'ES';
+  build();update();
+}
+function build(){
+  const t=T[lang],c=document.getElementById('cards');c.innerHTML='';
+  items.forEach((it,i)=>{
+    const div=document.createElement('div');div.className='card';div.id='card'+i;
+    div.innerHTML='<span class="badge">'+t.badge+'</span>'+
+      (items.length>2?'<button class="del" data-del="'+i+'" aria-label="✕">✕</button>':'')+
+      '<div class="name"><label>'+t.product+' '+(i+1)+' '+t.optional+'</label>'+
+      '<input data-i="'+i+'" data-k="name" value="'+it.name.replace(/"/g,'&quot;')+'" placeholder="'+t.placeholder+'"></div>'+
+      '<div class="row">'+
+      '<div class="f"><label>'+t.price+'</label><input data-i="'+i+'" data-k="price" inputmode="decimal" value="'+it.price+'" placeholder="0.00"></div>'+
+      '<div class="f"><label>'+t.packs+'</label><input data-i="'+i+'" data-k="packs" inputmode="decimal" value="'+it.packs+'"></div>'+
+      '<div class="f"><label>'+t.size+'</label><input data-i="'+i+'" data-k="qty" inputmode="decimal" value="'+it.qty+'" placeholder="0"></div>'+
+      '<div class="f"><label>'+t.unit+'</label><select data-i="'+i+'" data-k="unit">'+unitOptions(it.unit)+'</select></div>'+
+      '</div><div class="result" id="res'+i+'"></div>';
+    c.appendChild(div);
+  });
+  c.querySelectorAll('input,select').forEach(el=>{
+    el.addEventListener('input',e=>{
+      items[+e.target.dataset.i][e.target.dataset.k]=e.target.value;
+      update();
+    });
+  });
+  c.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    items.splice(+b.dataset.del,1);build();update();
+  });
+}
+function update(){
+  const t=T[lang];
+  const calc=items.map(it=>{
+    const p=num(it.price),n=num(it.packs),q=num(it.qty);
+    if(!(p>0&&n>0&&q>0))return null;
+    const d=dimOf(it.unit),total=n*q;
+    return{dim:d,total,perBase:p/(total*UNITS[d][it.unit])*BASE[d][1]};
+  });
+  const dims=[...new Set(calc.filter(Boolean).map(x=>x.dim))];
+  let best=-1,bestVal=Infinity;
+  if(dims.length===1)calc.forEach((x,i)=>{
+    if(x&&x.perBase<bestVal){bestVal=x.perBase;best=i;}
+  });
+  items.forEach((it,i)=>{
+    document.getElementById('card'+i).classList.toggle('win',i===best);
+    const r=document.getElementById('res'+i);
+    if(!calc[i]){r.innerHTML='<span class="diff">'+t.hint+'</span>';return;}
+    const d=calc[i].dim;
+    let h='<b>$'+calc[i].perBase.toFixed(2)+'</b> '+t.per+' '+unitLabel(BASE[d][0])+
+      ' <span class="diff">('+(+calc[i].total.toFixed(2))+' '+unitLabel(it.unit)+' '+t.total+')</span>';
+    if(dims.length===1&&calc.filter(Boolean).length>1){
+      if(i===best)h+='<br><span class="diff">'+t.cheapest+'</span>';
+      else h+='<br><span class="diff">+'+(((calc[i].perBase-bestVal)/bestVal)*100).toFixed(1)+'% '+t.more+'</span>';
+    }
+    r.innerHTML=h;
+  });
+  document.getElementById('note').textContent=dims.length>1?t.mixed:'';
+}
+document.getElementById('add').onclick=()=>{
+  items.push({name:'',price:'',packs:'1',qty:'',unit:'oz'});build();update();
+};
+document.getElementById('lang-btn').onclick=()=>{lang=lang==='es'?'en':'es';applyLang();};
+document.getElementById('theme-btn').onclick=()=>{
+  theme=theme==='dark'?'light':'dark';applyTheme();
+};
+applyTheme();applyLang();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
