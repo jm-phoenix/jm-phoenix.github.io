@@ -139,7 +139,7 @@
     <span><b>Lunes:</b> uniformados, ropa lista domingo</span>
     <span><b>25 dic:</b> Navidad</span>
   </div>
-  <div class="hintbar">Flechas: moverse · OK: abrir persona · En el modal, OK marca hecho y ← cierra · Rotación: Home 60 s y demás 15 s · En los bordes: ↑ tiempo · ← vencidos · → por vencer · ↓ mañana · cualquier tecla regresa a Home</div>
+  <div class="hintbar">Flechas: moverse · OK: abrir persona · En el modal, OK marca hecho y ← cierra · Rotación: Home 60 s y demás 15 s · En los bordes: ↑ tiempo · ← vencidos · → por vencer · ↓ mañana · cualquier tecla regresa a Home · <span id="wakeState">🔆 pantalla despierta: activando…</span></div>
 
   <div class="modal-wrap" id="modalWrap">
     <div class="modal">
@@ -212,6 +212,9 @@
     <div class="imgday">🕯️🌿⭐</div>
     <div class="sbody" style="text-align:center"><div class="small">19 de diciembre · Tercera antífona de la O · Faltan 6 días para Navidad</div></div>
   </div>
+  <video id="keepAwake" muted loop playsinline preload="auto"
+    style="position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:.05;z-index:1;pointer-events:none"
+    src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMxbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlt0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHTbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABfm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAT5zdGJsAAAAvnN0c2QAAAAAAAAAAQAAAK5hdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2Mi4yOC4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAANGF2Y0MBZAAK/+EAF2dkAAqs2V7ARAAAAwAEAAADAAg8SJZYAQAGaOvjyyLA/fj4AAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAtEAAAAAAAAABhzdHRzAAAAAAAAAAEAAAACAABAAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAACAAAAAQAAABxzdHN6AAAAAAAAAAAAAAACAAACxQAAAAwAAAAUc3RjbwAAAAAAAAABAAADYQAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjIuMTIuMTAyAAAACGZyZWUAAALZbWRhdAAAAq0GBf//qdxF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjQgcjMxMDggMzFlMTlmOSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjMgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0xIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDM6MHgxMTMgbWU9aGV4IHN1Ym1lPTcgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MSBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTEgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9LTIgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0yIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAEGWIhAAW//730z/MsuyaJYEAAAAIQZohbEFf/vA="></video>
   <div class="toast" id="toast">🔔 Mensaje para Rosa Isabel, favor de ver la pantalla</div>
 
 <script>
@@ -629,6 +632,30 @@ function buildRadar() {
     });
 }
 fillTiempo(); // calienta la barra superior con el clima real
+
+// ===== Mantener la pantalla despierta: video en loop + Wake Lock =====
+let wakeLock = null;
+function keepAwake() {
+  const v = document.getElementById('keepAwake');
+  const estado = [];
+  if (v && v.paused) v.play().catch(() => {});
+  if (v && !v.paused) estado.push('video');
+  if ('wakeLock' in navigator && !wakeLock) {
+    navigator.wakeLock.request('screen')
+      .then(wl => { wakeLock = wl; wl.addEventListener('release', () => { wakeLock = null; }); })
+      .catch(() => {});
+  }
+  if (wakeLock) estado.push('wake lock');
+  const el = document.getElementById('wakeState');
+  if (el) el.textContent = estado.length
+    ? '🔆 pantalla despierta (' + estado.join(' + ') + ')'
+    : '🔆 pantalla despierta: activando…';
+}
+keepAwake();
+setInterval(keepAwake, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAwake(); });
+document.addEventListener('keydown', keepAwake);
+document.addEventListener('click', keepAwake);
 </script>
 </body>
 </html>
