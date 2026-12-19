@@ -139,14 +139,14 @@
     <span><b>Lunes:</b> uniformados, ropa lista domingo</span>
     <span><b>25 dic:</b> Navidad</span>
   </div>
-  <div class="hintbar">Flechas: moverse · OK: abrir persona · En el modal, OK marca hecho y ← cierra · Rotación: Home 60 s y demás 15 s · En los bordes: ↑ tiempo · ← vencidos · → por vencer · ↓ mañana · cualquier tecla regresa a Home · <span id="wakeState">🔆 pantalla despierta: activando…</span></div>
+  <div class="hintbar">Flechas: moverse · OK: abrir persona · En el modal, OK marca hecho y ◀ cierra · Rotación: Home 60 s y demás 15 s · En los bordes: ↑ tiempo · ← vencidos · → por vencer · ↓ mañana · cualquier tecla regresa a Home · <span id="wakeState">🔆 pantalla despierta: activando…</span></div>
 
   <div class="modal-wrap" id="modalWrap">
     <div class="modal">
       <h2 id="mTitle">—</h2>
       <div class="sub" id="mSub">—</div>
       <div id="mRows"></div>
-      <div class="hint">OK = marcar hecho / desmarcar &nbsp;·&nbsp; ← = cerrar</div>
+      <div class="hint">OK = marcar hecho / desmarcar &nbsp;·&nbsp; ◀ = cerrar</div>
     </div>
   </div>
 
@@ -177,7 +177,7 @@
       </div>
     </div>
     <div class="homepod-bar">🏠 HomePod cocina: <b>74°F</b> · humedad <b>52%</b>
-      <span class="small">(valores de ejemplo en el demo; el dato real entra al conectar Casa/HomeKit)</span></div>
+      <span class="small">(valores de ejemplo; el dato real entra en la versión Firebase vía Shortcut)</span></div>
   </div>
   <div class="screen" id="scr-verso">
     <div class="shead">🕯️ Verso del día · O Radix Iesse</div>
@@ -609,8 +609,17 @@ function buildRadar() {
         const l = (x - x0) * 256, t = (y - y0) * 256;
         html += '<img src="https://tile.openstreetmap.org/' + z + '/' + x + '/' + y +
           '.png" style="left:' + l + 'px;top:' + t + 'px">';
-        html += '<img src="https://tilecache.rainviewer.com' + frame + '/256/' + z + '/' + x + '/' + y +
-          '/2/1_1.png" style="left:' + l + 'px;top:' + t + 'px;opacity:.75">';
+      }
+      // RainViewer no sirve radar más allá de zoom 7 ("Zoom Level Not Supported"):
+      // se pide en z7 y se escala x8 sobre la base nítida
+      const rz = 7, escala = Math.pow(2, z - rz);
+      const rx0 = Math.floor(lon2x(-66.38, rz)), rx1 = Math.floor(lon2x(-65.32, rz));
+      const ry0 = Math.floor(lat2y(18.62, rz)), ry1 = Math.floor(lat2y(17.98, rz));
+      for (let x = rx0; x <= rx1; x++) for (let y = ry0; y <= ry1; y++) {
+        const l = (x * escala - x0) * 256, t = (y * escala - y0) * 256;
+        html += '<img src="https://tilecache.rainviewer.com' + frame + '/256/' + rz + '/' + x + '/' + y +
+          '/2/1_1.png" style="left:' + l + 'px;top:' + t + 'px;width:' + (256 * escala) +
+          'px;height:' + (256 * escala) + 'px;opacity:.75">';
       }
       [['Dorado', 18.46, -66.27], ['San Juan', 18.47, -66.11], ['Vieques', 18.13, -65.44]].forEach(c => {
         const l = (lon2x(c[2], z) - x0) * 256, t = (lat2y(c[1], z) - y0) * 256;
