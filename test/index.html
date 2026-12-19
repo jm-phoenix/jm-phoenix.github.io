@@ -101,6 +101,9 @@
   .screen .sbody { flex: 1; padding: 1vh 3vw 3vh; font-size: 3.4vh; line-height: 1.45; overflow: hidden; }
   .screen.red { background: radial-gradient(100vw 60vh at 50% 0%, rgba(239,68,68,.35), transparent), #1a0b0b; }
   .screen.red .shead { color: #fca5a5; }
+  .screen.amber { background: radial-gradient(100vw 60vh at 50% 0%, rgba(234,179,8,.30), transparent), #171204; }
+  .screen.amber .shead { color: #fde68a; }
+  .bigtemp { font-size: 13vh; font-weight: 800; line-height: 1.05; }
   .screen .row2 { background: rgba(255,255,255,.06); border-radius: 1.4vh; padding: 1.6vh 2vw; margin-bottom: 1.4vh; }
   .screen .small { font-size: 2.6vh; color: #9fb3d1; }
   .screen img.radar { height: 100%; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; border-radius: 1.6vh; }
@@ -113,7 +116,7 @@
     <span>🏔️ Familia Maldonado</span>
     <span id="clock">—</span>
     <span class="alert" id="topAlert">⚠ Vigilia hoy 6:00 p.m.</span>
-    <span>San Juan 84°F ☀️</span>
+    <span id="topWeather">San Juan —°F</span>
     <span class="demo">DEMO</span>
   </div>
 
@@ -125,7 +128,7 @@
     <span><b>Lunes:</b> uniformados, ropa lista domingo</span>
     <span><b>25 dic:</b> Navidad</span>
   </div>
-  <div class="hintbar">Flechas: moverse · OK: abrir persona · Back: cerrar · En el modal, OK marca hecho · Rotación: Home 60 s y demás 30 s · cualquier tecla regresa a Home</div>
+  <div class="hintbar">Flechas: moverse · OK: abrir persona · Back: cerrar · En el modal, OK marca hecho · Rotación: Home 60 s y demás 15 s · En los bordes: ↑ tiempo · ← vencidos · → por vencer · ↓ mañana · cualquier tecla regresa a Home</div>
 
   <div class="modal-wrap" id="modalWrap">
     <div class="modal">
@@ -148,6 +151,14 @@
   <div class="screen red" id="scr-vencidos">
     <div class="shead">⏰ Vencidos</div>
     <div class="sbody" id="vencidosBody"></div>
+  </div>
+  <div class="screen amber" id="scr-porvencer">
+    <div class="shead">⏳ Por vencer</div>
+    <div class="sbody" id="porVencerBody"></div>
+  </div>
+  <div class="screen" id="scr-tiempo">
+    <div class="shead">🌤️ El tiempo · San Juan</div>
+    <div class="sbody" id="tiempoBody"><div class="row2">Cargando el tiempo…</div></div>
   </div>
   <div class="screen" id="scr-verso">
     <div class="shead">🕯️ Verso del día · O Radix Iesse</div>
@@ -229,6 +240,7 @@ const PEOPLE = [
 
 const grid = document.getElementById('grid');
 let sel = 0, modalOpen = false, modalRow = 0;
+let navHold = false, justReturned = false;
 const COLS = 5;
 
 let showStars = true;
@@ -336,6 +348,11 @@ document.addEventListener('keydown', (e) => {
     } else return;
     e.preventDefault(); renderModal(); render(); return;
   }
+  if (justReturned) { justReturned = false; navHold = false; e.preventDefault(); return; }
+  if (k === 'ArrowUp' && sel < COLS) { e.preventDefault(); openNavScreen('tiempo'); return; }
+  if (k === 'ArrowDown' && sel >= COLS) { e.preventDefault(); openNavScreen('manana'); return; }
+  if (k === 'ArrowLeft' && sel % COLS === 0) { e.preventDefault(); openNavScreen('vencidos'); return; }
+  if (k === 'ArrowRight' && sel % COLS === COLS - 1) { e.preventDefault(); openNavScreen('porvencer'); return; }
   if (k === 'ArrowRight') sel = Math.min(9, sel + 1);
   else if (k === 'ArrowLeft') sel = Math.max(0, sel - 1);
   else if (k === 'ArrowDown') sel = Math.min(9, sel + COLS);
@@ -412,7 +429,7 @@ render();
 
 // ===== Rotación de pantallas: Home 60 s, demás 30 s, Prioridad intercalada =====
 const SCREENS = ['vencidos','verso','radar','manana','reco','imagen'];
-const TONES = { prioridad:[880,880], vencidos:[392,330], verso:[523,659,784], radar:[440,554], manana:[659,784], reco:[587,880], imagen:[784,988] };
+const TONES = { prioridad:[880,880], vencidos:[392,330], verso:[523,659,784], radar:[440,554], manana:[659,784], reco:[587,880], imagen:[784,988], tiempo:[659,880], porvencer:[554,440] };
 let rotPos = 0, rotStage = 'afterHome', rotTimer = null, pausedUntil = 0, currentScreen = 'home';
 function tone(freqs) {
   try {
@@ -448,11 +465,11 @@ function fillVencidos() {
     rows.length ? rows.join('') : '<div class="row2">✓ Nada vencido. ¡Bien hecho, familia!</div>';
 }
 function nextScreen() {
-  if (Date.now() < pausedUntil || modalOpen) { rotTimer = setTimeout(nextScreen, 5000); return; }
+  if (Date.now() < pausedUntil || modalOpen || navHold) { rotTimer = setTimeout(nextScreen, 5000); return; }
   if (rotStage === 'afterHome' && audioOn) { // Home -> Prioridad -> Home -> pantalla
     showScreen('prioridad');
     rotStage = 'homeAfterPrioridad';
-    rotTimer = setTimeout(nextScreen, 30000);
+    rotTimer = setTimeout(nextScreen, 15000);
   } else if (rotStage === 'homeAfterPrioridad' || rotStage === 'homeAfterScreen') {
     showScreen('home');
     rotStage = rotStage === 'homeAfterPrioridad' ? 'screen' : 'afterHome';
@@ -463,15 +480,92 @@ function nextScreen() {
     if (name === 'vencidos') fillVencidos();
     showScreen(name);
     rotStage = 'homeAfterScreen';
-    rotTimer = setTimeout(nextScreen, 30000);
+    rotTimer = setTimeout(nextScreen, 15000);
   }
 }
 rotTimer = setTimeout(nextScreen, 60000); // primera vuelta: Home 60 s
 // Cualquier tecla: regresa a Home y pausa la rotación 1 minuto
 document.addEventListener('keydown', () => {
-  if (currentScreen !== 'home') showScreen('home');
+  if (currentScreen !== 'home') { showScreen('home'); justReturned = true; }
   pausedUntil = Date.now() + 60000;
 }, true);
+
+// ===== Pantallas abiertas a mano desde los bordes de Home =====
+function openNavScreen(name) {
+  navHold = true;
+  if (name === 'vencidos') fillVencidos();
+  if (name === 'porvencer') fillPorVencer();
+  if (name === 'tiempo') fillTiempo();
+  showScreen(name);
+}
+function fillPorVencer() {
+  const rows = [];
+  PEOPLE.forEach(p => p.tasks.forEach(t => {
+    if (t.state === 'soon' && !t.done)
+      rows.push('<div class="row2"><b>' + (p.punished && p.full ? p.full : p.name) + ':</b> ' + t.t +
+        ' <span class="small">(' + t.when + ')</span></div>');
+  }));
+  document.getElementById('porVencerBody').innerHTML =
+    rows.length ? rows.join('') : '<div class="row2">✓ Nada por vencer. ¡Bien hecho, familia!</div>';
+}
+// El tiempo real de San Juan (Open-Meteo, sin llave); si no hay red, aviso honesto
+let tiempoCache = null, tiempoAt = 0;
+const WCODE = {0:'Despejado ☀️',1:'Mayormente despejado 🌤️',2:'Parcialmente nublado ⛅',3:'Nublado ☁️',
+  45:'Neblina 🌫️',48:'Neblina 🌫️',51:'Llovizna 🌦️',53:'Llovizna 🌦️',55:'Llovizna 🌦️',
+  61:'Lluvia 🌧️',63:'Lluvia 🌧️',65:'Lluvia fuerte 🌧️',80:'Aguaceros 🌦️',81:'Aguaceros 🌦️',
+  82:'Aguaceros fuertes ⛈️',95:'Tormenta ⛈️',96:'Tormenta ⛈️',99:'Tormenta ⛈️'};
+function renderTiempo(d) {
+  const c = d.current;
+  document.getElementById('topWeather').textContent =
+    'San Juan ' + Math.round(c.temperature_2m) + '°F ' + (WCODE[c.weather_code] || '').split(' ').pop();
+  const nowH = new Date().getHours();
+  let horas = '';
+  for (let i = nowH; i < Math.min(nowH + 6, 24); i++) {
+    const h12 = (i % 12 || 12) + (i < 12 ? ' a.m.' : ' p.m.');
+    horas += '<div class="row2">' + h12 + ' · ' + Math.round(d.hourly.temperature_2m[i]) +
+      '°F · lluvia ' + (d.hourly.precipitation_probability[i] ?? 0) + '%</div>';
+  }
+  document.getElementById('tiempoBody').innerHTML =
+    '<div class="bigtemp">' + Math.round(c.temperature_2m) + '°F</div>' +
+    '<div class="row2">' + (WCODE[c.weather_code] || '—') + ' · se siente ' + Math.round(c.apparent_temperature) +
+    '°F · humedad ' + c.relative_humidity_2m + '% · viento ' + Math.round(c.wind_speed_10m) + ' mph</div>' + horas;
+}
+function fillTiempo() {
+  if (tiempoCache && Date.now() - tiempoAt < 600000) { renderTiempo(tiempoCache); return; }
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=18.4655&longitude=-66.1057' +
+    '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
+    '&hourly=temperature_2m,precipitation_probability&temperature_unit=fahrenheit&wind_speed_unit=mph' +
+    '&timezone=America%2FPuerto_Rico&forecast_days=1')
+    .then(r => r.json())
+    .then(d => {
+      if (!d.current) throw new Error('sin datos');
+      tiempoCache = d; tiempoAt = Date.now(); renderTiempo(d);
+    })
+    .catch(() => fetch('https://wttr.in/San_Juan,Puerto_Rico?format=j1')
+      .then(r => r.json()).then(renderTiempoWttr)
+      .catch(() => {
+        document.getElementById('tiempoBody').innerHTML =
+          '<div class="row2">No pude traer el tiempo ahora mismo. El radar (en la rotación) sigue en vivo.</div>';
+      }));
+}
+function renderTiempoWttr(d) {
+  const c = d.current_condition[0];
+  document.getElementById('topWeather').textContent = 'San Juan ' + c.temp_F + '°F 🌤️';
+  const nowH = new Date().getHours();
+  let horas = '';
+  d.weather[0].hourly.forEach(h => {
+    const hh = parseInt(h.time, 10) / 100;
+    if (hh >= nowH && hh < nowH + 7) {
+      const h12 = (hh % 12 || 12) + (hh < 12 ? ' a.m.' : ' p.m.');
+      horas += '<div class="row2">' + h12 + ' · ' + h.tempF + '°F · lluvia ' + h.chanceofrain + '%</div>';
+    }
+  });
+  document.getElementById('tiempoBody').innerHTML =
+    '<div class="bigtemp">' + c.temp_F + '°F</div>' +
+    '<div class="row2">' + c.weatherDesc[0].value.trim() + ' · se siente ' + c.FeelsLikeF +
+    '°F · humedad ' + c.humidity + '% · viento ' + c.windspeedMiles + ' mph</div>' + horas;
+}
+fillTiempo(); // calienta la barra superior con el clima real
 </script>
 </body>
 </html>
