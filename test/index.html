@@ -43,6 +43,11 @@
   .task.done { opacity: .45; }
   .task.done .t { text-decoration: line-through; }
   .more { font-size: 2vh; color: #9fb3d1; }
+  .scrollbox { flex: 1; overflow: hidden; position: relative; min-height: 0;
+    -webkit-mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
+            mask-image: linear-gradient(transparent, black 12%, black 88%, transparent); }
+  .scrolltrack { display: flex; flex-direction: column; gap: .8vh; animation: scrollup linear infinite; }
+  @keyframes scrollup { from { transform: translateY(0); } to { transform: translateY(-50%); } }
   .stars { font-size: 2.8vh; letter-spacing: .3vw; color: #facc15; min-height: 3.4vh; }
   .stars .off { color: #3a4a6b; }
   .stars.red { color: #ef4444; }
@@ -128,7 +133,15 @@ const PEOPLE = [
     { t: "Ropa de misa de los pequeños", when: "Hoy 5:00 p.m.", state: "soon" } ] },
   { name: "Rosa", full: "Rosa Isabel", age: 20, bday: [7,4], stars: 4, tasks: [
     { t: "Mensaje de Papá: ver la pantalla", when: "Ahora", state: "late" },
-    { t: "Ayudar con la cena", when: "Hoy 6:00 p.m.", state: "ok" } ] },
+    { t: "Ayudar con la cena", when: "Hoy 6:00 p.m.", state: "ok" },
+    { t: "Lavar los platos", when: "Hoy 7:00 p.m.", state: "ok" },
+    { t: "Doblar la ropa", when: "Hoy 7:30 p.m.", state: "soon" },
+    { t: "Preparar bultos de los pequeños", when: "Hoy 8:00 p.m.", state: "ok" },
+    { t: "Revisar tarea de Alexandra", when: "Hoy 8:30 p.m.", state: "ok" },
+    { t: "Sacar el reciclaje", when: "Mañana 7:00 a.m.", state: "ok" },
+    { t: "Comprar leche de coco", when: "Mañana", state: "ok" },
+    { t: "Llamar a abuela", when: "Mañana 4:00 p.m.", state: "ok" },
+    { t: "Ordenar el clóset", when: "Domingo", state: "ok" } ] },
   { name: "Jorge", full: "Jorge Luis", age: 18, bday: [5,23], stars: 3, punished: true, tasks: [
     { t: "Sacar la basura", when: "Venció 10:00 a.m.", state: "late" },
     { t: "Estudiar para el examen", when: "Hoy 7:00 p.m.", state: "ok" } ] },
@@ -183,16 +196,23 @@ function render() {
   PEOPLE.forEach((p, i) => {
     const c = document.createElement('div');
     c.className = 'cell' + (i === sel && !modalOpen ? ' sel' : '');
-    const first = p.tasks.find(t => !t.done) || p.tasks[0];
-    const pending = p.tasks.filter(t => !t.done).length;
+    const pendingTasks = p.tasks.filter(t => !t.done);
+    const list = pendingTasks.length ? pendingTasks : p.tasks;
+    const item = t => '<div class="task ' + t.state + (t.done ? ' done' : '') + '">' +
+      '<span class="t">' + t.t + '</span><span class="when">' + t.when + '</span></div>';
+    let body;
+    if (list.length > 2) {
+      const dur = Math.max(12, list.length * 4);
+      body = '<div class="scrollbox"><div class="scrolltrack" style="animation-duration:' + dur + 's">' +
+        list.map(item).join('') + list.map(item).join('') + '</div></div>';
+    } else {
+      body = list.map(item).join('');
+    }
     c.innerHTML =
       '<h3><span class="dot ' + worstState(p) + '"></span>' + (p.punished && p.full ? p.full : p.name) + '</h3>' +
       '<div class="stars' + (p.punished ? ' red' : '') + '">' + starLine(p) + '</div>' +
-      bdayLine(p) +
-      '<div class="task ' + first.state + (first.done ? ' done' : '') + '">' +
-      '<span class="t">' + first.t + '</span><span class="when">' + first.when + '</span></div>' +
-      '<div class="more">' + (pending > 1 ? '+' + (pending - 1) + ' más · OK para ver todo' :
-        pending === 1 ? 'OK para ver detalle' : '✓ Todo hecho') + '</div>';
+      bdayLine(p) + body +
+      '<div class="more">' + (pendingTasks.length ? pendingTasks.length + ' pendiente(s) · OK para ver todo' : '✓ Todo hecho') + '</div>';
     c.onclick = () => { sel = i; openModal(); };
     grid.appendChild(c);
   });
