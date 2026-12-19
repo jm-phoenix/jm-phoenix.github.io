@@ -90,6 +90,20 @@
   }
   .toast.open { display: block; }
   .hintbar { padding: .8vh 2vw; font-size: 2vh; color: #7d90b3; background: #0d1626; }
+
+  /* Pantallas de rotación */
+  .screen { position: fixed; inset: 0; display: none; flex-direction: column; z-index: 5;
+    background: radial-gradient(120vw 60vh at 80% -10%, rgba(56,189,248,.14), transparent), #0b1220; }
+  .screen.open { display: flex; }
+  .screen .shead { padding: 2.4vh 3vw; font-size: 4.4vh; font-weight: 800; }
+  .screen .sbody { flex: 1; padding: 1vh 3vw 3vh; font-size: 3.4vh; line-height: 1.45; overflow: hidden; }
+  .screen.red { background: radial-gradient(100vw 60vh at 50% 0%, rgba(239,68,68,.35), transparent), #1a0b0b; }
+  .screen.red .shead { color: #fca5a5; }
+  .screen .row2 { background: rgba(255,255,255,.06); border-radius: 1.4vh; padding: 1.6vh 2vw; margin-bottom: 1.4vh; }
+  .screen .small { font-size: 2.6vh; color: #9fb3d1; }
+  .screen img.radar { height: 100%; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; border-radius: 1.6vh; }
+  .verse { font-size: 5vh; line-height: 1.35; font-style: italic; }
+  .imgday { flex:1; display:flex; align-items:center; justify-content:center; font-size: 22vh; }
 </style>
 </head>
 <body>
@@ -109,7 +123,7 @@
     <span><b>Lunes:</b> uniformados, ropa lista domingo</span>
     <span><b>25 dic:</b> Navidad</span>
   </div>
-  <div class="hintbar">Flechas: moverse · OK: abrir persona · Back: cerrar · En el modal, OK marca hecho · El aviso de voz suena cada 90 s hasta que Rosa Isabel abra su casilla</div>
+  <div class="hintbar">Flechas: moverse · OK: abrir persona · Back: cerrar · En el modal, OK marca hecho · Rotación: Home 60 s y demás 30 s · cualquier tecla regresa a Home</div>
 
   <div class="modal-wrap" id="modalWrap">
     <div class="modal">
@@ -120,6 +134,52 @@
     </div>
   </div>
 
+  
+  <div class="screen red" id="scr-prioridad">
+    <div class="shead">🔔 Prioridad</div>
+    <div class="sbody">
+      <div class="row2"><b>Rosa:</b> mensaje de Papá esperando — favor de ver la pantalla.</div>
+      <div class="row2"><b>Enrique:</b> siesta a la 1:00 p.m.</div>
+      <div class="small">El aviso de voz suena 5 segundos después de entrar esta pantalla, y se repite en cada vuelta hasta el feedback.</div>
+    </div>
+  </div>
+  <div class="screen red" id="scr-vencidos">
+    <div class="shead">⏰ Vencidos</div>
+    <div class="sbody" id="vencidosBody"></div>
+  </div>
+  <div class="screen" id="scr-verso">
+    <div class="shead">🕯️ Verso del día · O Radix Iesse</div>
+    <div class="sbody"><div class="verse">«Raíz de Jesé, que te alzas como estandarte de los pueblos: ven a liberarnos, no tardes ya».</div>
+    <div class="small" style="margin-top:3vh">Antífona de la O de hoy, 19 de diciembre · Vigilia del IV Domingo de Adviento hoy 6:00 p.m.</div></div>
+  </div>
+  <div class="screen" id="scr-radar">
+    <div class="shead">🌧️ Radar Doppler · Puerto Rico</div>
+    <div class="sbody" style="text-align:center">
+      <img class="radar" src="https://radar.weather.gov/ridge/standard/TJUA_loop.gif" alt="Radar de San Juan">
+      <div class="small">Radar NWS San Juan (TJUA) en vivo · En la versión real, Yuki avisa si hay lluvia llegando a San Juan en la próxima hora.</div>
+    </div>
+  </div>
+  <div class="screen" id="scr-manana">
+    <div class="shead">🌅 Para mañana · dejar listo hoy</div>
+    <div class="sbody">
+      <div class="row2">⛪ Ropa de misa de los pequeños</div>
+      <div class="row2">🎒 Bultos y uniformes del lunes</div>
+      <div class="row2">🥛 Leche de coco en la nevera</div>
+      <div class="row2">📖 Lecturas del IV Domingo de Adviento</div>
+    </div>
+  </div>
+  <div class="screen" id="scr-reco">
+    <div class="shead">🏔️ Recomendaciones de Yuki</div>
+    <div class="sbody">
+      <div class="row2">Sábado en familia: vigilia a las 6:00 p.m., cena temprano y antífona O Radix Iesse en latín antes de dormir.</div>
+      <div class="row2">Si el radar se limpia, una vuelta corta por el barrio con Enrique y René antes de la siesta.</div>
+    </div>
+  </div>
+  <div class="screen" id="scr-imagen">
+    <div class="shead">🎄 Imagen del día</div>
+    <div class="imgday">🕯️🌿⭐</div>
+    <div class="sbody" style="text-align:center"><div class="small">19 de diciembre · Tercera antífona de la O · Faltan 6 días para Navidad</div></div>
+  </div>
   <div class="toast" id="toast">🔔 Mensaje para Rosa Isabel, favor de ver la pantalla</div>
 
 <script>
@@ -309,7 +369,7 @@ function beep() {
 }
 function startAudioAlert() {
   speakAlert();
-  audioTimer = setInterval(() => { if (audioOn) speakAlert(); }, 90000);
+  /* repetición: en cada entrada de la pantalla Prioridad */
 }
 function stopAudioAlert(feedback) {
   if (!audioOn) return;
@@ -334,6 +394,65 @@ document.addEventListener('click', kickAudio);
 setTimeout(kickAudio, 5000);
 
 render();
+
+// ===== Rotación de pantallas: Home 60 s, demás 30 s, Prioridad intercalada =====
+const ROTATION = ['prioridad','vencidos','prioridad','verso','prioridad','radar','prioridad','manana','prioridad','reco','prioridad','imagen'];
+const TONES = { prioridad:[880,880], vencidos:[392,330], verso:[523,659,784], radar:[440,554], manana:[659,784], reco:[587,880], imagen:[784,988] };
+let rotIdx = -1, rotTimer = null, pausedUntil = 0, currentScreen = 'home';
+function tone(freqs) {
+  try {
+    const ctx = beep.ctx || (beep.ctx = new (window.AudioContext || window.webkitAudioContext)());
+    freqs.forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
+      const t0 = ctx.currentTime + i * 0.22;
+      g.gain.setValueAtTime(0.14, t0);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.28);
+      o.start(t0); o.stop(t0 + 0.3);
+    });
+  } catch (err) {}
+}
+function showScreen(name) {
+  currentScreen = name;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('open'));
+  if (name !== 'home') {
+    const el = document.getElementById('scr-' + name);
+    if (el) el.classList.add('open');
+    if (audioStarted) tone(TONES[name] || [660]);
+    if (name === 'prioridad' && audioOn) setTimeout(() => { if (currentScreen === 'prioridad') speakAlert(); }, 5000);
+  }
+}
+function fillVencidos() {
+  const rows = [];
+  PEOPLE.forEach(p => p.tasks.forEach(t => {
+    if (t.state === 'late' && !t.done)
+      rows.push('<div class="row2"><b>' + (p.punished && p.full ? p.full : p.name) + ':</b> ' + t.t +
+        ' <span class="small">(' + t.when + ')</span></div>');
+  }));
+  document.getElementById('vencidosBody').innerHTML =
+    rows.length ? rows.join('') : '<div class="row2">✓ Nada vencido. ¡Bien hecho, familia!</div>';
+}
+function nextScreen() {
+  if (Date.now() < pausedUntil || modalOpen) { rotTimer = setTimeout(nextScreen, 5000); return; }
+  rotIdx++;
+  if (rotIdx >= ROTATION.length * 2) rotIdx = 0;
+  if (rotIdx % 2 === 0) { // Home entre cada pantalla
+    showScreen('home');
+    rotTimer = setTimeout(nextScreen, 60000);
+  } else {
+    const name = ROTATION[(rotIdx - 1) / 2];
+    if (name === 'prioridad' && !audioOn) { nextScreen(); return; } // sin prioridad, se salta
+    if (name === 'vencidos') fillVencidos();
+    showScreen(name);
+    rotTimer = setTimeout(nextScreen, 30000);
+  }
+}
+rotTimer = setTimeout(nextScreen, 60000); // primera vuelta: Home 60 s
+// Cualquier tecla: regresa a Home y pausa la rotación 1 minuto
+document.addEventListener('keydown', () => {
+  if (currentScreen !== 'home') showScreen('home');
+  pausedUntil = Date.now() + 60000;
+}, true);
 </script>
 </body>
 </html>
