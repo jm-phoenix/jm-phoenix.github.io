@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tablero Familiar — DEMO</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(120vw 60vh at 80% -10%, rgba(56,189,248,.14), transparent),
+                radial-gradient(90vw 50vh at 10% 10%, rgba(167,139,250,.12), transparent), #0b1220;
+    color: #eef2f7; display: flex; flex-direction: column;
+  }
+  /* Barra superior */
+  .bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 2vw;
+    padding: 1.6vh 2vw; background: linear-gradient(90deg, #14532d, #166534);
+    font-size: 2.6vh; font-weight: 700; white-space: nowrap;
+  }
+  .bar .alert { background: #f59e0b; color: #111; padding: .3vh 1.4vw; border-radius: 999px; font-size: 2.2vh; }
+  .bar .demo { background: #dc2626; color: #fff; padding: .3vh 1vw; border-radius: 999px; font-size: 2vh; }
+  /* Grid 5x2 */
+  .grid {
+    flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr;
+    gap: 1.4vh 1vw; padding: 1.6vh 1.4vw; min-height: 0;
+  }
+  .cell {
+    background: #16233c; border: .45vh solid #26365a; border-radius: 1.6vh;
+    padding: 1.4vh 1vw; display: flex; flex-direction: column; gap: .8vh; overflow: hidden;
+  }
+  .cell.sel { border-color: #facc15; box-shadow: 0 0 0 .5vh rgba(250,204,21,.35); background: #1b2c4d; }
+  .cell h3 { font-size: 3vh; line-height: 1.1; }
+  .cell .age { font-size: 2vh; color: #9fb3d1; font-weight: 400; }
+  .dot { display: inline-block; width: 1.6vh; height: 1.6vh; border-radius: 50%; margin-right: .6vw; vertical-align: baseline; }
+  .g { background: #22c55e; } .y { background: #eab308; } .r { background: #ef4444; }
+  .task { font-size: 2.3vh; background: #1e2f4f; border-radius: 1vh; padding: .7vh .8vw; line-height: 1.25; }
+  .task .when { display: block; font-size: 1.9vh; color: #9fb3d1; }
+  .task.soon { border-left: .7vh solid #eab308; }
+  .task.late { border-left: .7vh solid #ef4444; }
+  .task.done { opacity: .45; }
+  .task.done .t { text-decoration: line-through; }
+  .more { font-size: 2vh; color: #9fb3d1; }
+  /* Footer anticipatorio */
+  .foot {
+    padding: 1.5vh 2vw; background: #111c30; font-size: 2.5vh;
+    display: flex; gap: 3vw; white-space: nowrap; overflow: hidden;
+  }
+  .foot b { color: #facc15; }
+  /* Modal */
+  .modal-wrap {
+    position: fixed; inset: 0; background: rgba(3,7,17,.82); display: none;
+    align-items: center; justify-content: center; z-index: 10;
+  }
+  .modal-wrap.open { display: flex; }
+  .modal {
+    background: #16233c; border: .45vh solid #facc15; border-radius: 2vh;
+    width: 72vw; max-height: 86vh; padding: 3.4vh 3.4vw; overflow: hidden;
+  }
+  .modal h2 { font-size: 4.6vh; margin-bottom: 1vh; }
+  .modal .sub { font-size: 2.6vh; color: #9fb3d1; margin-bottom: 2.4vh; }
+  .modal .row {
+    font-size: 2.9vh; background: #1e2f4f; border-radius: 1.2vh;
+    padding: 1.4vh 1.4vw; margin-bottom: 1.2vh; line-height: 1.35;
+  }
+  .modal .row .when { color: #9fb3d1; font-size: 2.4vh; }
+  .modal .row.late { border-left: .8vh solid #ef4444; }
+  .modal .row.soon { border-left: .8vh solid #eab308; }
+  .modal .row.done { opacity: .5; }
+  .modal .row.done .t { text-decoration: line-through; }
+  .modal .row.selrow { outline: .45vh solid #facc15; }
+  .modal .hint { font-size: 2.4vh; color: #facc15; margin-top: 2vh; }
+  /* Aviso de audio */
+  .toast {
+    position: fixed; left: 50%; bottom: 12vh; transform: translateX(-50%);
+    background: #7c2d12; border: .4vh solid #f59e0b; color: #fff; border-radius: 1.6vh;
+    padding: 2vh 3vw; font-size: 3.4vh; font-weight: 700; display: none; z-index: 20; text-align: center;
+  }
+  .toast.open { display: block; }
+  .hintbar { padding: .8vh 2vw; font-size: 2vh; color: #7d90b3; background: #0d1626; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <span>🏔️ Familia Maldonado</span>
+    <span id="clock">—</span>
+    <span class="alert" id="topAlert">⚠ Vigilia hoy 6:00 p.m.</span>
+    <span>San Juan 84°F ☀️</span>
+    <span class="demo">DEMO</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="foot">
+    <span><b>Mañana:</b> IV Domingo de Adviento</span>
+    <span><b>Hoy:</b> ropa de misa lista</span>
+    <span><b>Lunes:</b> uniformados, ropa lista domingo</span>
+    <span><b>25 dic:</b> Navidad</span>
+  </div>
+  <div class="hintbar">Flechas: moverse · OK: abrir persona · Back: cerrar · En el modal, OK marca hecho · El aviso de voz suena cada 90 s hasta que Rosa Isabel abra su casilla</div>
+
+  <div class="modal-wrap" id="modalWrap">
+    <div class="modal">
+      <h2 id="mTitle">—</h2>
+      <div class="sub" id="mSub">—</div>
+      <div id="mRows"></div>
+      <div class="hint">OK = marcar hecho / desmarcar &nbsp;·&nbsp; Back = cerrar</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">🔔 Mensaje para Rosa Isabel, favor de ver la pantalla</div>
+
+<script>
+// ===== Datos DEMO (sin fechas de nacimiento; solo nombres y tareas de ejemplo) =====
+const PEOPLE = [
+  { name: "Papá",        role: "Jorge",       tasks: [
+    { t: "Revisar presión de gomas de la RAV4", when: "Hoy 4:00 p.m.", state: "soon" },
+    { t: "Confirmar ensayo del PhotoBooth", when: "Mañana", state: "ok" } ] },
+  { name: "Mamá",        role: "Rosa Idalia", tasks: [
+    { t: "Lista de compras de Navidad", when: "Hoy", state: "ok" },
+    { t: "Ropa de misa de los pequeños", when: "Hoy 5:00 p.m.", state: "soon" } ] },
+  { name: "Rosa Isabel", role: "Hija mayor",  tasks: [
+    { t: "Mensaje de Papá: ver la pantalla", when: "Ahora", state: "late" },
+    { t: "Ayudar con la cena", when: "Hoy 6:00 p.m.", state: "ok" } ] },
+  { name: "Jorge Luis",  role: "Hijo",        tasks: [
+    { t: "Sacar la basura", when: "Venció 10:00 a.m.", state: "late" },
+    { t: "Estudiar para el examen", when: "Hoy 7:00 p.m.", state: "ok" } ] },
+  { name: "María Amalia", role: "Hija",       tasks: [
+    { t: "Practicar piano 20 min", when: "Hoy 5:30 p.m.", state: "soon" },
+    { t: "Ordenar su cuarto", when: "Mañana", state: "ok" } ] },
+  { name: "Sara Sofía",  role: "Hija",        tasks: [
+    { t: "Probarse el traje del quinceañero", when: "Sábado", state: "ok" },
+    { t: "Tarea de historia", when: "Venció ayer", state: "late" } ] },
+  { name: "Gabriela",    role: "Hija",        tasks: [
+    { t: "Clase en casa: matemáticas", when: "Hoy 2:00 p.m.", state: "soon" },
+    { t: "Leer 20 minutos", when: "Hoy", state: "ok" } ] },
+  { name: "Alexandra",   role: "Hija",        tasks: [
+    { t: "Mochila preparada para el lunes", when: "Domingo", state: "ok" },
+    { t: "Recoger los juguetes", when: "Hoy 4:30 p.m.", state: "soon" } ] },
+  { name: "René",        role: "Hijo",        tasks: [
+    { t: "Uniforme listo para el lunes", when: "Domingo", state: "ok" },
+    { t: "Lavarse los dientes", when: "Hoy 8:00 p.m.", state: "ok" } ] },
+  { name: "Enrique",     role: "Hijo menor",  tasks: [
+    { t: "Siesta", when: "Hoy 1:00 p.m.", state: "soon" },
+    { t: "Guardar los bloques", when: "Hoy", state: "ok" } ] },
+];
+
+const grid = document.getElementById('grid');
+let sel = 0, modalOpen = false, modalRow = 0;
+const COLS = 5;
+
+function worstState(p) {
+  if (p.tasks.some(t => t.state === 'late' && !t.done)) return 'r';
+  if (p.tasks.some(t => t.state === 'soon' && !t.done)) return 'y';
+  return 'g';
+}
+function render() {
+  grid.innerHTML = '';
+  PEOPLE.forEach((p, i) => {
+    const c = document.createElement('div');
+    c.className = 'cell' + (i === sel && !modalOpen ? ' sel' : '');
+    const first = p.tasks.find(t => !t.done) || p.tasks[0];
+    const pending = p.tasks.filter(t => !t.done).length;
+    c.innerHTML =
+      '<h3><span class="dot ' + worstState(p) + '"></span>' + p.name +
+      ' <span class="age">' + p.role + '</span></h3>' +
+      '<div class="task ' + first.state + (first.done ? ' done' : '') + '">' +
+      '<span class="t">' + first.t + '</span><span class="when">' + first.when + '</span></div>' +
+      '<div class="more">' + (pending > 1 ? '+' + (pending - 1) + ' más · OK para ver todo' :
+        pending === 1 ? 'OK para ver detalle' : '✓ Todo hecho') + '</div>';
+    c.onclick = () => { sel = i; openModal(); };
+    grid.appendChild(c);
+  });
+}
+
+// ===== Modal =====
+const wrap = document.getElementById('modalWrap');
+function openModal() {
+  modalOpen = true; modalRow = 0;
+  if (PEOPLE[sel].name === 'Rosa Isabel') stopAudioAlert(true);
+  renderModal(); wrap.classList.add('open'); render();
+  history.pushState({ modal: true }, '');
+}
+function closeModal(fromBack) {
+  if (!modalOpen) return;
+  modalOpen = false; wrap.classList.remove('open'); render();
+  if (!fromBack && history.state && history.state.modal) history.back();
+}
+function renderModal() {
+  const p = PEOPLE[sel];
+  document.getElementById('mTitle').textContent = p.name;
+  document.getElementById('mSub').textContent = p.role + ' · ' +
+    p.tasks.filter(t => !t.done).length + ' pendiente(s) de ' + p.tasks.length;
+  document.getElementById('mRows').innerHTML = p.tasks.map((t, i) =>
+    '<div class="row ' + t.state + (t.done ? ' done' : '') + (i === modalRow ? ' selrow' : '') + '">' +
+    '<span class="t">' + (t.done ? '✓ ' : '') + t.t + '</span><br>' +
+    '<span class="when">' + t.when +
+    (t.state === 'late' && !t.done ? ' · ¡vencida!' : t.state === 'soon' && !t.done ? ' · por vencer' : '') +
+    '</span></div>').join('');
+}
+window.addEventListener('popstate', () => closeModal(true)); // Back del Fire TV
+
+// ===== Control remoto (flechas / OK / Back) =====
+document.addEventListener('keydown', (e) => {
+  const k = e.key, code = e.keyCode;
+  const isBack = k === 'Escape' || k === 'Backspace' || k === 'GoBack' || k === 'BrowserBack' || code === 4 || code === 461;
+  if (isBack) { e.preventDefault(); if (modalOpen) closeModal(false); return; }
+  if (modalOpen) {
+    const n = PEOPLE[sel].tasks.length;
+    if (k === 'ArrowDown') modalRow = Math.min(n - 1, modalRow + 1);
+    else if (k === 'ArrowUp') modalRow = Math.max(0, modalRow - 1);
+    else if (k === 'Enter' || code === 13) {
+      const t = PEOPLE[sel].tasks[modalRow];
+      t.done = !t.done;
+      if (PEOPLE[sel].name === 'Rosa Isabel') stopAudioAlert(true);
+    } else return;
+    e.preventDefault(); renderModal(); render(); return;
+  }
+  if (k === 'ArrowRight') sel = Math.min(9, sel + 1);
+  else if (k === 'ArrowLeft') sel = Math.max(0, sel - 1);
+  else if (k === 'ArrowDown') sel = Math.min(9, sel + COLS);
+  else if (k === 'ArrowUp') sel = Math.max(0, sel - COLS);
+  else if (k === 'Enter' || code === 13) { e.preventDefault(); openModal(); return; }
+  else return;
+  e.preventDefault(); render();
+});
+
+// ===== Reloj =====
+function tick() {
+  const d = new Date();
+  const dias = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  let h = d.getHours(), m = ('0' + d.getMinutes()).slice(-2);
+  const ap = h >= 12 ? 'p.m.' : 'a.m.'; h = h % 12 || 12;
+  document.getElementById('clock').textContent =
+    dias[d.getDay()] + ' ' + d.getDate() + ' ' + meses[d.getMonth()] + ' · ' + h + ':' + m + ' ' + ap;
+}
+setInterval(tick, 1000); tick();
+
+// ===== Alerta de audio cada 90 s hasta feedback =====
+const toast = document.getElementById('toast');
+let audioTimer = null, audioOn = true;
+function speakAlert() {
+  toast.classList.add('open');
+  setTimeout(() => toast.classList.remove('open'), 8000);
+  try {
+    const u = new SpeechSynthesisUtterance('Mensaje para Rosa Isabel, favor de ver la pantalla.');
+    u.lang = 'es-PR'; u.rate = 0.95;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (err) { /* Silk sin voz: queda el aviso visual */ }
+  beep();
+}
+function beep() {
+  try {
+    const ctx = beep.ctx || (beep.ctx = new (window.AudioContext || window.webkitAudioContext)());
+    [0, 0.35].forEach(off => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.18, ctx.currentTime + off);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + off + 0.3);
+      o.start(ctx.currentTime + off); o.stop(ctx.currentTime + off + 0.32);
+    });
+  } catch (err) {}
+}
+function startAudioAlert() {
+  speakAlert();
+  audioTimer = setInterval(() => { if (audioOn) speakAlert(); }, 90000);
+}
+function stopAudioAlert(feedback) {
+  if (!audioOn) return;
+  audioOn = false;
+  if (audioTimer) clearInterval(audioTimer);
+  toast.textContent = '✓ Rosa Isabel vio la pantalla. Aviso detenido.';
+  toast.classList.add('open');
+  setTimeout(() => toast.classList.remove('open'), 5000);
+}
+// El audio en TV suele requerir un primer OK: arranca con la primera tecla o toque,
+// y también intenta solo a los 5 s por si el navegador lo permite.
+let audioStarted = false;
+function kickAudio() { if (!audioStarted) { audioStarted = true; startAudioAlert(); } }
+document.addEventListener('keydown', kickAudio, { once: false });
+document.addEventListener('click', kickAudio);
+setTimeout(kickAudio, 5000);
+
+render();
+</script>
+</body>
+</html>
