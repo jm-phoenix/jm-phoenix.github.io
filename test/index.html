@@ -82,6 +82,8 @@
   .modal .row.done .t { text-decoration: line-through; }
   .modal .row.selrow { outline: .45vh solid #facc15; }
   .modal .hint { font-size: 2.4vh; color: #facc15; margin-top: 2vh; }
+  #mRows { position: relative; overflow-y: auto; max-height: 56vh; padding: .6vh .6vw; scrollbar-width: none; }
+  #mRows::-webkit-scrollbar { display: none; }
   /* Aviso de audio */
   .toast {
     position: fixed; left: 50%; bottom: 12vh; transform: translateX(-50%);
@@ -230,7 +232,10 @@ let sel = 0, modalOpen = false, modalRow = 0;
 const COLS = 5;
 
 let showStars = true;
-setInterval(() => { showStars = !showStars; if (!modalOpen) render(); }, 5000);
+setInterval(() => {
+  showStars = !showStars;
+  document.querySelectorAll('.cell .stars').forEach((el, i) => { el.innerHTML = starLine(PEOPLE[i]); });
+}, 5000);
 function starLine(p) {
   if (!showStars) return '<span class="agebox">' + p.age + ' años' + (p.punished ? ' · castigado' : '') + '</span>';
   let s = '';
@@ -263,7 +268,8 @@ function render() {
     let body;
     if (list.length > 2) {
       const dur = Math.max(12, list.length * 4); const copies = Array(10).fill(list.map(item).join('')).join('');
-      body = '<div class="scrollbox"><div class="scrolltrack" style="animation-duration:' + dur + 's">' +
+      const phase = ((performance.now() / 1000) % dur).toFixed(2);
+      body = '<div class="scrollbox"><div class="scrolltrack" style="animation-duration:' + dur + 's;animation-delay:-' + phase + 's">' +
         copies + '</div></div>';
     } else {
       body = list.map(item).join('');
@@ -296,12 +302,21 @@ function renderModal() {
   document.getElementById('mTitle').textContent = (p.punished && p.full ? p.full : p.name);
   document.getElementById('mSub').textContent = p.age + ' años · ' + '★'.repeat(p.stars) + ' · ' +
     p.tasks.filter(t => !t.done).length + ' pendiente(s) de ' + p.tasks.length;
-  document.getElementById('mRows').innerHTML = p.tasks.map((t, i) =>
+  const box = document.getElementById('mRows');
+  const prevScroll = box.scrollTop;
+  box.innerHTML = p.tasks.map((t, i) =>
     '<div class="row ' + t.state + (t.done ? ' done' : '') + (i === modalRow ? ' selrow' : '') + '">' +
     '<span class="t">' + (t.done ? '✓ ' : '') + t.t + '</span><br>' +
     '<span class="when">' + t.when +
     (t.state === 'late' && !t.done ? ' · ¡vencida!' : t.state === 'soon' && !t.done ? ' · por vencer' : '') +
     '</span></div>').join('');
+  box.scrollTop = prevScroll;
+  const row = box.children[modalRow];
+  if (row) {
+    const top = row.offsetTop, bottom = top + row.offsetHeight;
+    if (top < box.scrollTop) box.scrollTop = Math.max(0, top - 8);
+    else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight + 8;
+  }
 }
 window.addEventListener('popstate', () => closeModal(true)); // Back del Fire TV
 
@@ -396,9 +411,9 @@ setTimeout(kickAudio, 5000);
 render();
 
 // ===== Rotación de pantallas: Home 60 s, demás 30 s, Prioridad intercalada =====
-const ROTATION = ['prioridad','vencidos','prioridad','verso','prioridad','radar','prioridad','manana','prioridad','reco','prioridad','imagen'];
+const SCREENS = ['vencidos','verso','radar','manana','reco','imagen'];
 const TONES = { prioridad:[880,880], vencidos:[392,330], verso:[523,659,784], radar:[440,554], manana:[659,784], reco:[587,880], imagen:[784,988] };
-let rotIdx = -1, rotTimer = null, pausedUntil = 0, currentScreen = 'home';
+let rotPos = 0, rotStage = 'afterHome', rotTimer = null, pausedUntil = 0, currentScreen = 'home';
 function tone(freqs) {
   try {
     const ctx = beep.ctx || (beep.ctx = new (window.AudioContext || window.webkitAudioContext)());
@@ -434,16 +449,20 @@ function fillVencidos() {
 }
 function nextScreen() {
   if (Date.now() < pausedUntil || modalOpen) { rotTimer = setTimeout(nextScreen, 5000); return; }
-  rotIdx++;
-  if (rotIdx >= ROTATION.length * 2) rotIdx = 0;
-  if (rotIdx % 2 === 0) { // Home entre cada pantalla
+  if (rotStage === 'afterHome' && audioOn) { // Home -> Prioridad -> Home -> pantalla
+    showScreen('prioridad');
+    rotStage = 'homeAfterPrioridad';
+    rotTimer = setTimeout(nextScreen, 30000);
+  } else if (rotStage === 'homeAfterPrioridad' || rotStage === 'homeAfterScreen') {
     showScreen('home');
+    rotStage = rotStage === 'homeAfterPrioridad' ? 'screen' : 'afterHome';
     rotTimer = setTimeout(nextScreen, 60000);
-  } else {
-    const name = ROTATION[(rotIdx - 1) / 2];
-    if (name === 'prioridad' && !audioOn) { nextScreen(); return; } // sin prioridad, se salta
+  } else { // 'screen', o 'afterHome' sin prioridad: directo a la pantalla
+    const name = SCREENS[rotPos];
+    rotPos = (rotPos + 1) % SCREENS.length;
     if (name === 'vencidos') fillVencidos();
     showScreen(name);
+    rotStage = 'homeAfterScreen';
     rotTimer = setTimeout(nextScreen, 30000);
   }
 }
