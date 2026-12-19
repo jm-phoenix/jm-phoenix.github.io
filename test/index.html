@@ -126,28 +126,28 @@ const PEOPLE = [
   { name: "Mamá", age: 44, bday: [1,29], stars: 5, tasks: [
     { t: "Lista de compras de Navidad", when: "Hoy", state: "ok" },
     { t: "Ropa de misa de los pequeños", when: "Hoy 5:00 p.m.", state: "soon" } ] },
-  { name: "Rosa Isabel", age: 20, bday: [7,4], stars: 4, tasks: [
+  { name: "Rosa", full: "Rosa Isabel", age: 20, bday: [7,4], stars: 4, tasks: [
     { t: "Mensaje de Papá: ver la pantalla", when: "Ahora", state: "late" },
     { t: "Ayudar con la cena", when: "Hoy 6:00 p.m.", state: "ok" } ] },
-  { name: "Jorge Luis", age: 18, bday: [5,23], stars: 3, punished: true, tasks: [
+  { name: "Jorge", full: "Jorge Luis", age: 18, bday: [5,23], stars: 3, punished: true, tasks: [
     { t: "Sacar la basura", when: "Venció 10:00 a.m.", state: "late" },
     { t: "Estudiar para el examen", when: "Hoy 7:00 p.m.", state: "ok" } ] },
-  { name: "María", age: 17, bday: [11,9], stars: 5, tasks: [
+  { name: "María", full: "María Amalia", age: 17, bday: [11,9], stars: 5, tasks: [
     { t: "Practicar piano 20 min", when: "Hoy 5:30 p.m.", state: "soon" },
     { t: "Ordenar su cuarto", when: "Mañana", state: "ok" } ] },
-  { name: "Sara", age: 14, bday: [4,28], stars: 4, tasks: [
+  { name: "Sara", full: "Sara Sofía", age: 14, bday: [4,28], stars: 4, tasks: [
     { t: "Probarse el traje del quinceañero", when: "Sábado", state: "ok" },
     { t: "Tarea de historia", when: "Venció ayer", state: "late" } ] },
-  { name: "Gabriela", age: 12, bday: [7,12], stars: 5, tasks: [
+  { name: "Gabriela", full: "Gabriela Victoria", age: 12, bday: [7,12], stars: 5, tasks: [
     { t: "Clase en casa: matemáticas", when: "Hoy 2:00 p.m.", state: "soon" },
     { t: "Leer 20 minutos", when: "Hoy", state: "ok" } ] },
-  { name: "Alexandra", age: 9, bday: [9,17], stars: 4, tasks: [
+  { name: "Alexandra", full: "Alexandra Noemí", age: 9, bday: [9,17], stars: 4, tasks: [
     { t: "Mochila preparada para el lunes", when: "Domingo", state: "ok" },
     { t: "Recoger los juguetes", when: "Hoy 4:30 p.m.", state: "soon" } ] },
-  { name: "René", age: 7, bday: [3,5], stars: 5, tasks: [
+  { name: "René", full: "René Antonio", age: 7, bday: [3,5], stars: 5, tasks: [
     { t: "Uniforme listo para el lunes", when: "Domingo", state: "ok" },
     { t: "Lavarse los dientes", when: "Hoy 8:00 p.m.", state: "ok" } ] },
-  { name: "Enrique", age: 4, bday: [9,26], stars: 5, tasks: [
+  { name: "Enrique", full: "Enrique Xavier", age: 4, bday: [9,26], stars: 5, tasks: [
     { t: "Siesta", when: "Hoy 1:00 p.m.", state: "soon" },
     { t: "Guardar los bloques", when: "Hoy", state: "ok" } ] },
 ];
@@ -186,7 +186,7 @@ function render() {
     const first = p.tasks.find(t => !t.done) || p.tasks[0];
     const pending = p.tasks.filter(t => !t.done).length;
     c.innerHTML =
-      '<h3><span class="dot ' + worstState(p) + '"></span>' + p.name + '</h3>' +
+      '<h3><span class="dot ' + worstState(p) + '"></span>' + (p.punished && p.full ? p.full : p.name) + '</h3>' +
       '<div class="stars' + (p.punished ? ' red' : '') + '">' + starLine(p) + '</div>' +
       bdayLine(p) +
       '<div class="task ' + first.state + (first.done ? ' done' : '') + '">' +
@@ -202,7 +202,7 @@ function render() {
 const wrap = document.getElementById('modalWrap');
 function openModal() {
   modalOpen = true; modalRow = 0;
-  if (PEOPLE[sel].name === 'Rosa Isabel') stopAudioAlert(true);
+  if (PEOPLE[sel].name === 'Rosa') stopAudioAlert(true);
   renderModal(); wrap.classList.add('open'); render();
   history.pushState({ modal: true }, '');
 }
@@ -213,7 +213,7 @@ function closeModal(fromBack) {
 }
 function renderModal() {
   const p = PEOPLE[sel];
-  document.getElementById('mTitle').textContent = p.name;
+  document.getElementById('mTitle').textContent = (p.punished && p.full ? p.full : p.name);
   document.getElementById('mSub').textContent = p.age + ' años · ' + '★'.repeat(p.stars) + ' · ' +
     p.tasks.filter(t => !t.done).length + ' pendiente(s) de ' + p.tasks.length;
   document.getElementById('mRows').innerHTML = p.tasks.map((t, i) =>
@@ -237,7 +237,7 @@ document.addEventListener('keydown', (e) => {
     else if (k === 'Enter' || code === 13) {
       const t = PEOPLE[sel].tasks[modalRow];
       t.done = !t.done;
-      if (PEOPLE[sel].name === 'Rosa Isabel') stopAudioAlert(true);
+      if (PEOPLE[sel].name === 'Rosa') stopAudioAlert(true);
     } else return;
     e.preventDefault(); renderModal(); render(); return;
   }
