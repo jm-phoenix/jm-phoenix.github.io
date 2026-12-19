@@ -47,7 +47,7 @@
     -webkit-mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
             mask-image: linear-gradient(transparent, black 12%, black 88%, transparent); }
   .scrolltrack { display: flex; flex-direction: column; gap: .8vh; animation: scrollup linear infinite; }
-  @keyframes scrollup { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+  @keyframes scrollup { from { transform: translateY(0); } to { transform: translateY(-10%); } }
   .stars { font-size: 2.8vh; letter-spacing: .3vw; color: #facc15; min-height: 3.4vh; }
   .stars .off { color: #3a4a6b; }
   .stars.red { color: #ef4444; }
@@ -262,9 +262,9 @@ function render() {
       '<span class="t">' + t.t + '</span><span class="when">' + t.when + '</span></div>';
     let body;
     if (list.length > 2) {
-      const dur = Math.max(12, list.length * 4);
+      const dur = Math.max(12, list.length * 4); const copies = Array(10).fill(list.map(item).join('')).join('');
       body = '<div class="scrollbox"><div class="scrolltrack" style="animation-duration:' + dur + 's">' +
-        list.map(item).join('') + list.map(item).join('') + '</div></div>';
+        copies + '</div></div>';
     } else {
       body = list.map(item).join('');
     }
