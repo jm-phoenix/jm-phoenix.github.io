@@ -133,6 +133,24 @@
   .lb-head { font-size: 3.1vh; margin: .6vh 0; }
   .lb-fam { display: grid; grid-template-columns: 19vw 38vw 1fr; align-items: center; gap: 1.2vw; margin: 1.4vh 0 2vh; font-size: 2.9vh; }
   .lb-fam .lb-fill { background: linear-gradient(90deg,#22c55e,#4ade80); }
+  #mobile { display: none; }
+  body.mobile { overflow: auto; height: auto; }
+  body.mobile .screen, body.mobile .hintbar, body.mobile .topbar, body.mobile #modal { display: none !important; }
+  body.mobile #mobile { display: block; font-size: 17px; padding-bottom: 40px; }
+  .mnav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 10px; background: #0d1626; }
+  .mnav a { color: #fff; text-decoration: none; background: rgba(255,255,255,.12); padding: 8px 14px; border-radius: 999px; white-space: nowrap; font-size: 15px; }
+  .msec { padding: 18px 16px 6px; scroll-margin-top: 64px; }
+  .msec h2 { font-size: 24px; margin: 0 0 12px; }
+  .mtask { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.07); border-radius: 14px; padding: 14px; margin: 10px 0; }
+  .mtask button { font-size: 22px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid #4ade80; background: transparent; color: #4ade80; flex: none; }
+  .mtask.done { opacity: .55; } .mtask.done .mt { text-decoration: line-through; }
+  .mtask .mw { color: #9fb3d1; font-size: 14px; }
+  .mshare { font-size: 17px; padding: 12px 20px; border-radius: 999px; border: 0; background: #facc15; color: #111; font-weight: 700; margin-top: 12px; }
+  body.mobile .lb-row { grid-template-columns: 8vw 24vw 30vw 1fr; font-size: 16px; gap: 2vw; }
+  body.mobile .lb-fam { grid-template-columns: 32vw 30vw 1fr; font-size: 15px; gap: 2vw; }
+  body.mobile .lb-pts, body.mobile .lb-head { font-size: 14px; }
+  body.mobile .row2 { font-size: 17px; margin: 8px 0; }
+  body.mobile .verse { font-size: 22px; }
   .screen .row2 { background: rgba(255,255,255,.06); border-radius: 1.4vh; padding: 1.6vh 2vw; margin-bottom: 1.4vh; }
   .screen .small { font-size: 2.6vh; color: #9fb3d1; }
   .screen img.radar { height: 100%; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; border-radius: 1.6vh; }
@@ -241,6 +259,7 @@
     <div class="imgday">🕯️🌿⭐</div>
     <div class="sbody" style="text-align:center"><div class="small">19 de diciembre · Tercera antífona de la O · Faltan 6 días para Navidad</div></div>
   </div>
+  <div id="mobile"></div>
   <video id="keepAwake" muted loop playsinline preload="auto"
     style="position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:.05;z-index:1;pointer-events:none"
     src="data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAMxbW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAlt0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAABAAAAAQAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAHTbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAAgABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABfm1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAT5zdGJsAAAAvnN0c2QAAAAAAAAAAQAAAK5hdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAABAAEABIAAAASAAAAAAAAAABFUxhdmM2Mi4yOC4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAANGF2Y0MBZAAK/+EAF2dkAAqs2V7ARAAAAwAEAAADAAg8SJZYAQAGaOvjyyLA/fj4AAAAABBwYXNwAAAAAQAAAAEAAAAUYnRydAAAAAAAAAtEAAAAAAAAABhzdHRzAAAAAAAAAAEAAAACAABAAAAAABRzdHNzAAAAAAAAAAEAAAABAAAAHHN0c2MAAAAAAAAAAQAAAAEAAAACAAAAAQAAABxzdHN6AAAAAAAAAAAAAAACAAACxQAAAAwAAAAUc3RjbwAAAAAAAAABAAADYQAAAGJ1ZHRhAAAAWm1ldGEAAAAAAAAAIWhkbHIAAAAAAAAAAG1kaXJhcHBsAAAAAAAAAAAAAAAALWlsc3QAAAAlqXRvbwAAAB1kYXRhAAAAAQAAAABMYXZmNjIuMTIuMTAyAAAACGZyZWUAAALZbWRhdAAAAq0GBf//qdxF6b3m2Ui3lizYINkj7u94MjY0IC0gY29yZSAxNjQgcjMxMDggMzFlMTlmOSAtIEguMjY0L01QRUctNCBBVkMgY29kZWMgLSBDb3B5bGVmdCAyMDAzLTIwMjMgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcHRpb25zOiBjYWJhYz0xIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDM6MHgxMTMgbWU9aGV4IHN1Ym1lPTcgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MSBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTEgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9LTIgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0yIGtleWludD0yNTAga2V5aW50X21pbj0xIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9NDAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAEGWIhAAW//730z/MsuyaJYEAAAAIQZohbEFf/vA="></video>
@@ -325,7 +344,7 @@ function render() {
   PEOPLE.forEach((p, i) => {
     const c = document.createElement('div');
     c.className = 'cell' + (i === sel && !modalOpen ? ' sel' : '');
-    const pendingTasks = p.tasks.filter(t => !t.done);
+    const pendingTasks = p.tasks.filter(t => !t.done && (t.due === undefined || t.due <= 3));
     const list = pendingTasks.length ? pendingTasks : p.tasks;
     const item = t => '<div class="task ' + t.state + (t.done ? ' done' : '') + '">' +
       '<span class="t">' + t.t + '</span><span class="when">' + t.when + '</span></div>';
@@ -368,7 +387,7 @@ function renderModal() {
     p.tasks.filter(t => !t.done).length + ' pendiente(s) de ' + p.tasks.length;
   const box = document.getElementById('mRows');
   const prevScroll = box.scrollTop;
-  box.innerHTML = p.tasks.map((t, i) =>
+  box.innerHTML = p.tasks.filter(t => t.due === undefined || t.due <= 3).map((t, i) =>
     '<div class="row ' + t.state + (t.done ? ' done' : '') + (i === modalRow ? ' selrow' : '') + '">' +
     '<span class="t">' + (t.done ? '✓ ' : '') + t.t + '</span><br>' +
     '<span class="when">' + t.when +
@@ -755,6 +774,64 @@ function buildRadar(boxId, innerId) {
     });
 }
 fillTiempo(); // calienta la barra superior con el clima real
+
+// ===== Versión celular: test/?mama, ?rene, ?papa... (control remoto personal) =====
+const RECO_PERSONAL = {
+  'Papá': 'Mago, mañana vigilia temprano: deja la ropa de misa de los pequeños lista hoy y acuéstate sin revisar el tablero otra vez. 🏔️',
+  'Mamá': 'Rosa, mañana la lista de Navidad se cierra temprano y la tarde es tuya. Yuki y Musa se encargan de recordar lo demás.',
+  'Rosa': 'Rosa, adelantar hoy lo de mañana te deja el domingo libre. Una tarea adelantada cuenta para las estrellas de su día.',
+  'Jorge': 'Jorge, sacar la basura a tiempo mañana te devuelve la estrella de arranque. Tú puedes, campeón.',
+  'María': 'María, vas de líder esta semana. Piano 20 minutos hoy y el sábado el premio mediano es tuyo.',
+  'Sara': 'Sara, prueba del traje mañana: deja los zapatos junto al traje hoy y cero corre-corre.',
+  'Gabriela': 'Gabriela, lectura de 20 minutos antes de dormir y amaneces con estrella.',
+  'Alexandra': 'Alexandra, mochila lista hoy = mañana sin prisa. ¡A por las 5 estrellas!',
+  'René': 'René, uniforme listo y dientes lavados: dos tareas y a dormir como campeón.',
+  'Enrique': 'Enrique, guardar los bloques hoy te gana una estrella brillante. ⭐'
+};
+function shareText(title, text) {
+  if (navigator.share) navigator.share({ title: title, text: text }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => alert('Copiado para compartir'));
+}
+(function mobileMode() {
+  const slug = location.search.replace('?', '').split('&')[0].split('=')[0]
+    .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const person = PEOPLE.find(p => p.name.toLowerCase().normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') === slug);
+  if (!person) return;
+  document.body.classList.add('mobile');
+  const tasks = person.tasks.filter(t => t.due === undefined || t.due <= 3);
+  document.getElementById('mobile').innerHTML =
+    '<nav class="mnav">' +
+    [['#m-persona', person.name], ['#m-clima', '🌤️ Clima'], ['#m-lideres', '⭐ Líderes'],
+     ['#m-verso', '🕯️ Verso'], ['#m-imagen', '🎄 Imagen'], ['#m-manana', '🌅 Mañana']]
+     .map(x => '<a href="' + x[0] + '">' + x[1] + '</a>').join('') + '</nav>' +
+    '<section class="msec" id="m-persona"><h2>' + person.name + ' · ' +
+    '⭐'.repeat(person.stars) + '</h2><div class="mw" style="color:#9fb3d1">Toca el círculo para marcar hecho · se ven tareas de hasta 3 días; adelantar cuenta para las estrellas de su día</div>' +
+    tasks.map((t, i) => '<div class="mtask" id="mt' + i + '"><button onclick="document.getElementById(\'mt' + i +
+      '\').classList.toggle(\'done\');this.textContent=this.textContent===\'✓\'?\'○\':\'✓\'">○</button>' +
+      '<div><div class="mt">' + t.t + '</div><div class="mw">' + t.when + '</div></div></div>').join('') + '</section>' +
+    '<section class="msec" id="m-clima"><h2>🌤️ Clima · San Juan</h2><div id="mClima">Cargando…</div></section>' +
+    '<section class="msec" id="m-lideres"><h2>⭐ Leaderboard</h2><div id="mLeader"></div></section>' +
+    '<section class="msec" id="m-verso"><h2>🕯️ Verso del día</h2>' +
+    '<div class="verse">«Raíz de Jesé, que te alzas como estandarte de los pueblos: ven a liberarnos, no tardes ya».</div>' +
+    '<button class="mshare" onclick="shareText(\'Verso del día\', \'O Radix Iesse: Raíz de Jesé, que te alzas como estandarte de los pueblos: ven a liberarnos, no tardes ya.\')">Compartir verso</button></section>' +
+    '<section class="msec" id="m-imagen"><h2>🎄 Imagen del día</h2>' +
+    '<div style="font-size:64px;text-align:center">🕯️🌿⭐</div>' +
+    '<div style="text-align:center;color:#9fb3d1">Tercera antífona de la O · Faltan días para Navidad</div>' +
+    '<button class="mshare" onclick="shareText(\'Imagen del día\', \'🕯️🌿⭐ Tercera antífona de la O: O Radix Iesse.\')">Compartir imagen</button></section>' +
+    '<section class="msec" id="m-manana"><h2>🌅 Para mañana</h2>' +
+    '<div class="row2">⛪ Ropa de misa lista hoy</div><div class="row2">🎒 Bultos y uniformes</div>' +
+    '<div class="row2" style="background:rgba(250,204,21,.12);border-radius:14px;padding:14px">🏔️ <b>Para ti, ' +
+    person.name + ':</b> ' + (RECO_PERSONAL[person.name] || '') + '</div></section>';
+  fillLeaderboard();
+  document.getElementById('mLeader').innerHTML = document.getElementById('leaderBody').innerHTML;
+  fillTiempo();
+  const copiaClima = () => {
+    const html = document.getElementById('tiempoBody').innerHTML;
+    if (html && html.indexOf('Cargando') < 0) document.getElementById('mClima').innerHTML = html;
+  };
+  copiaClima(); setInterval(copiaClima, 3000);
+})();
 
 // ===== Mantener la pantalla despierta: video en loop + Wake Lock =====
 let wakeLock = null;
