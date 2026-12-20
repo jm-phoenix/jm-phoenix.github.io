@@ -134,7 +134,8 @@
   .lb-fam { display: grid; grid-template-columns: 19vw 38vw 1fr; align-items: center; gap: 1.2vw; margin: 1.4vh 0 2vh; font-size: 2.9vh; }
   .lb-fam .lb-fill { background: linear-gradient(90deg,#22c55e,#4ade80); }
   #mobile { display: none; }
-  body.mobile { overflow: auto; height: auto; }
+  html:has(body.mobile) { overflow: auto; height: auto; }
+  body.mobile { overflow: auto; height: auto; display: block; }
   body.mobile .screen, body.mobile .hintbar, body.mobile .topbar, body.mobile #modal { display: none !important; }
   body.mobile #mobile { display: block; font-size: 17px; padding-bottom: 40px; }
   .mnav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 10px; background: #0d1626; }
