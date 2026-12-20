@@ -803,14 +803,22 @@ function shareText(title, text) {
   const tasks = person.tasks.filter(t => t.due === undefined || t.due <= 3);
   document.getElementById('mobile').innerHTML =
     '<nav class="mnav">' +
-    [['#m-persona', person.name], ['#m-clima', '🌤️ Clima'], ['#m-lideres', '⭐ Líderes'],
-     ['#m-verso', '🕯️ Verso'], ['#m-imagen', '🎄 Imagen'], ['#m-manana', '🌅 Mañana']]
+    [['#m-persona', person.name], ['#m-manana', '🌅 Mañana'], ['#m-clima', '🌤️ Clima'],
+     ['#m-lideres', '⭐ Líderes'], ['#m-verso', '🕯️ Verso'], ['#m-imagen', '🎄 Imagen']]
      .map(x => '<a href="' + x[0] + '">' + x[1] + '</a>').join('') + '</nav>' +
     '<section class="msec" id="m-persona"><h2>' + person.name + ' · ' +
     '⭐'.repeat(person.stars) + '</h2><div class="mw" style="color:#9fb3d1">Toca el círculo para marcar hecho · se ven tareas de hasta 3 días; adelantar cuenta para las estrellas de su día</div>' +
     tasks.map((t, i) => '<div class="mtask" id="mt' + i + '"><button onclick="document.getElementById(\'mt' + i +
       '\').classList.toggle(\'done\');this.textContent=this.textContent===\'✓\'?\'○\':\'✓\'">○</button>' +
       '<div><div class="mt">' + t.t + '</div><div class="mw">' + t.when + '</div></div></div>').join('') + '</section>' +
+    '<section class="msec" id="m-manana"><h2>🌅 Para mañana</h2>' +
+    '<div class="row2"><b>Mañana:</b> IV Domingo de Adviento</div>' +
+    '<div class="row2"><b>Hoy:</b> ropa de misa lista</div>' +
+    '<div class="row2"><b>Lunes:</b> uniformados, ropa lista domingo</div>' +
+    '<div class="row2"><b>25 dic:</b> Navidad</div>' +
+    '<div class="row2">⛪ Ropa de misa lista hoy</div><div class="row2">🎒 Bultos y uniformes</div>' +
+    '<div class="row2" style="background:rgba(250,204,21,.12);border-radius:14px;padding:14px">🏔️ <b>Para ti, ' +
+    person.name + ':</b> ' + (RECO_PERSONAL[person.name] || '') + '</div></section>' +
     '<section class="msec" id="m-clima"><h2>🌤️ Clima · San Juan</h2><div id="mClima">Cargando…</div></section>' +
     '<section class="msec" id="m-lideres"><h2>⭐ Leaderboard</h2><div id="mLeader"></div></section>' +
     '<section class="msec" id="m-verso"><h2>🕯️ Verso del día</h2>' +
@@ -820,14 +828,7 @@ function shareText(title, text) {
     '<div style="font-size:64px;text-align:center">🕯️🌿⭐</div>' +
     '<div style="text-align:center;color:#9fb3d1">Tercera antífona de la O · Faltan días para Navidad</div>' +
     '<button class="mshare" onclick="shareText(\'Imagen del día\', \'🕯️🌿⭐ Tercera antífona de la O: O Radix Iesse.\')">Compartir imagen</button></section>' +
-    '<section class="msec" id="m-manana"><h2>🌅 Para mañana</h2>' +
-    '<div class="row2"><b>Mañana:</b> IV Domingo de Adviento</div>' +
-    '<div class="row2"><b>Hoy:</b> ropa de misa lista</div>' +
-    '<div class="row2"><b>Lunes:</b> uniformados, ropa lista domingo</div>' +
-    '<div class="row2"><b>25 dic:</b> Navidad</div>' +
-    '<div class="row2">⛪ Ropa de misa lista hoy</div><div class="row2">🎒 Bultos y uniformes</div>' +
-    '<div class="row2" style="background:rgba(250,204,21,.12);border-radius:14px;padding:14px">🏔️ <b>Para ti, ' +
-    person.name + ':</b> ' + (RECO_PERSONAL[person.name] || '') + '</div></section>';
+    '';
   fillLeaderboard();
   document.getElementById('mLeader').innerHTML = document.getElementById('leaderBody').innerHTML;
   fillTiempo();
