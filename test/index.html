@@ -124,6 +124,15 @@
   .cal .day.past { opacity: .55; }
   .cal .dnum { font-weight: 800; font-size: 2.7vh; }
   .cal .ev { display: block; margin-top: .4vh; }
+  .lb-row { display: grid; grid-template-columns: 5vw 16vw 1fr 22vw; align-items: center; gap: 1.2vw; margin: 1.15vh 0; font-size: 3vh; }
+  .lb-rank { font-weight: 800; color: #facc15; text-align: center; }
+  .lb-bar { position: relative; height: 3.4vh; background: rgba(255,255,255,.10); border-radius: 1.7vh; }
+  .lb-fill { height: 100%; border-radius: 1.7vh; background: linear-gradient(90deg,#f59e0b,#facc15); }
+  .lb-tick { position: absolute; top: -.6vh; bottom: -.6vh; width: .35vw; background: #fff; opacity: .85; }
+  .lb-pts { font-size: 2.6vh; color: #cbd5e1; }
+  .lb-head { font-size: 3.1vh; margin: .6vh 0; }
+  .lb-fam { display: grid; grid-template-columns: 21vw 1fr 22vw; align-items: center; gap: 1.2vw; margin: 1.4vh 0 2vh; font-size: 2.9vh; }
+  .lb-fam .lb-fill { background: linear-gradient(90deg,#22c55e,#4ade80); }
   .screen .row2 { background: rgba(255,255,255,.06); border-radius: 1.4vh; padding: 1.6vh 2vw; margin-bottom: 1.4vh; }
   .screen .small { font-size: 2.6vh; color: #9fb3d1; }
   .screen img.radar { height: 100%; max-width: 100%; object-fit: contain; display: block; margin: 0 auto; border-radius: 1.6vh; }
@@ -148,7 +157,7 @@
     <span><b>Lunes:</b> uniformados, ropa lista domingo</span>
     <span><b>25 dic:</b> Navidad</span>
   </div>
-  <div class="hintbar">Flechas: moverse · OK: abrir persona · En el modal, OK marca hecho y ◀ cierra · Rotación: Home 60 s y demás 15 s · Bordes (repite para avanzar): ▲ tiempo/calendario/reco · ▼ mañana/verso/imagen · ◀ vencidos · ▶ por vencer · cualquier tecla regresa a Home · <span id="wakeState">🔆 pantalla despierta: activando…</span></div>
+  <div class="hintbar">Flechas: moverse · OK: abrir persona · En el modal, OK marca hecho y ◀ cierra · Rotación: Home 60 s y demás 15 s · Bordes (repite): ▲ tiempo/calendario/reco · ▼ mañana/verso/imagen/líderes · ◀ vencidos · ▶ por vencer · cualquier tecla regresa a Home · <span id="wakeState">🔆 pantalla despierta: activando…</span></div>
 
   <div class="modal-wrap" id="modalWrap">
     <div class="modal">
@@ -206,6 +215,10 @@
       <div class="cal" id="calBody"></div>
       <div class="small" style="margin-top:1.6vh">Semana pasada, actual y próximas 2 · En la versión real se conecta el calendario de iCloud de la familia.</div>
     </div>
+  </div>
+  <div class="screen" id="scr-leaderboard">
+    <div class="shead">⭐ Leaderboard · se canjea el sábado</div>
+    <div class="sbody" id="leaderBody"></div>
   </div>
   <div class="screen" id="scr-manana">
     <div class="shead">🌅 Para mañana · dejar listo hoy</div>
@@ -470,7 +483,7 @@ render();
 
 // ===== Rotación de pantallas: Home 60 s, demás 30 s, Prioridad intercalada =====
 const SCREENS = ['vencidos','verso','radar','calendario','manana','reco','imagen'];
-const TONES = { prioridad:[880,880], vencidos:[392,330], verso:[523,659,784], radar:[440,554], manana:[659,784], reco:[587,880], imagen:[784,988], tiempo:[659,880], porvencer:[554,440], calendario:[523,784] };
+const TONES = { prioridad:[880,880], vencidos:[392,330], verso:[523,659,784], radar:[440,554], manana:[659,784], reco:[587,880], imagen:[784,988], tiempo:[659,880], porvencer:[554,440], calendario:[523,784], leaderboard:[784,988,1175] };
 let rotPos = 0, rotStage = 'afterHome', rotTimer = null, pausedUntil = 0, currentScreen = 'home';
 function tone(freqs) {
   try {
@@ -536,7 +549,7 @@ document.addEventListener('keydown', () => {
 // ===== Pantallas abiertas a mano desde los bordes de Home =====
 const EDGE = {
   up: ['tiempo', 'calendario', 'reco'],
-  down: ['manana', 'verso', 'imagen'],
+  down: ['manana', 'verso', 'imagen', 'leaderboard'],
   left: ['vencidos'],
   right: ['porvencer']
 };
@@ -551,9 +564,37 @@ function openNavScreen(name) {
   if (name === 'vencidos') fillVencidos();
   if (name === 'porvencer') fillPorVencer();
   if (name === 'calendario') fillCalendario();
+  if (name === 'leaderboard') fillLeaderboard();
   if (name === 'tiempo') fillTiempo();
   showScreen(name);
   if (name === 'tiempo') buildRadar('radarBox', 'radarInner');
+}
+// Estrellas de la semana (sábado a sábado, máx. 35 = 5/día). Papá y Mamá son jueces: no entran.
+const WEEK = { Rosa: 31, Jorge: 22, 'María': 34, Sara: 29, Gabriela: 26, Alexandra: 33, 'René': 24, Enrique: 28 };
+const LAST_LEADER = { name: 'María', pts: 34 };
+function fillLeaderboard() {
+  const kids = PEOPLE.slice(2).map(p => ({ name: p.name, pts: WEEK[p.name] || 0 }))
+    .sort((a, b) => b.pts - a.pts);
+  const premio = pts => pts >= 35 ? '🏆 premio mayor' : pts >= 33 ? '🥈 premio mediano' :
+    pts >= 28 ? '🥉 premio menor' : 'faltan ' + (28 - pts) + ' ⭐ para premio menor';
+  let html = '<div class="lb-head">👑 Líder de la semana pasada: <b>' + LAST_LEADER.name +
+    '</b> · ' + LAST_LEADER.pts + ' ⭐</div>';
+  const fam = kids.reduce((a, k) => a + k.pts, 0), famMax = kids.length * 35;
+  const pct = Math.round(fam / famMax * 100);
+  const famPremio = pct >= 100 ? '🏆 premio mayor' : pct >= 90 ? '🥈 premio mediano' :
+    pct >= 80 ? '🥉 premio menor alcanzado' : 'faltan ' + (80 - pct) + '% para premio menor';
+  html += '<div class="lb-fam"><div>👨‍👩‍👧‍👦 Premio familiar</div>' +
+    '<div class="lb-bar"><div class="lb-fill" style="width:' + pct + '%"></div>' +
+    [80, 90].map(t => '<div class="lb-tick" style="left:' + t + '%"></div>').join('') + '</div>' +
+    '<div class="lb-pts">' + pct + '% · ' + famPremio + '</div></div>';
+  html += kids.map((k, i) =>
+    '<div class="lb-row"><div class="lb-rank">' + (i + 1) + '</div><div>' +
+    (i === 0 ? '👑 ' : '') + k.name + '</div>' +
+    '<div class="lb-bar"><div class="lb-fill" style="width:' + (k.pts / 35 * 100) + '%"></div>' +
+    [28, 33].map(t => '<div class="lb-tick" style="left:' + (t / 35 * 100) + '%"></div>').join('') + '</div>' +
+    '<div class="lb-pts">' + k.pts + '/35 ⭐ · ' + premio(k.pts) + '</div></div>').join('');
+  html += '<div class="small" style="margin-top:1.2vh">Marcas en la barra: 28 ⭐ premio menor · 33 mediano · 35 mayor · Familiar: 80% / 90% / 100% · Papá y Mamá son jueces, no compiten.</div>';
+  document.getElementById('leaderBody').innerHTML = html;
 }
 function fillCalendario() {
   const FIESTAS = [[12,24,'🎄 Nochebuena'],[12,25,'🎄 Navidad'],[12,31,'🎆 Despedida de año'],
