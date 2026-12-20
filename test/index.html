@@ -124,14 +124,14 @@
   .cal .day.past { opacity: .55; }
   .cal .dnum { font-weight: 800; font-size: 2.7vh; }
   .cal .ev { display: block; margin-top: .4vh; }
-  .lb-row { display: grid; grid-template-columns: 5vw 16vw 1fr 22vw; align-items: center; gap: 1.2vw; margin: 1.15vh 0; font-size: 3vh; }
+  .lb-row { display: grid; grid-template-columns: 4vw 13.8vw 38vw 1fr; align-items: center; gap: 1.2vw; margin: 1.15vh 0; font-size: 3vh; }
   .lb-rank { font-weight: 800; color: #facc15; text-align: center; }
   .lb-bar { position: relative; height: 3.4vh; background: rgba(255,255,255,.10); border-radius: 1.7vh; }
   .lb-fill { height: 100%; border-radius: 1.7vh; background: linear-gradient(90deg,#f59e0b,#facc15); }
   .lb-tick { position: absolute; top: -.6vh; bottom: -.6vh; width: .35vw; background: #fff; opacity: .85; }
-  .lb-pts { font-size: 2.6vh; color: #cbd5e1; }
+  .lb-pts { font-size: 2.5vh; color: #cbd5e1; white-space: nowrap; }
   .lb-head { font-size: 3.1vh; margin: .6vh 0; }
-  .lb-fam { display: grid; grid-template-columns: 21vw 1fr 22vw; align-items: center; gap: 1.2vw; margin: 1.4vh 0 2vh; font-size: 2.9vh; }
+  .lb-fam { display: grid; grid-template-columns: 19vw 38vw 1fr; align-items: center; gap: 1.2vw; margin: 1.4vh 0 2vh; font-size: 2.9vh; }
   .lb-fam .lb-fill { background: linear-gradient(90deg,#22c55e,#4ade80); }
   .screen .row2 { background: rgba(255,255,255,.06); border-radius: 1.4vh; padding: 1.6vh 2vw; margin-bottom: 1.4vh; }
   .screen .small { font-size: 2.6vh; color: #9fb3d1; }
@@ -292,7 +292,7 @@ const PEOPLE = [
 const grid = document.getElementById('grid');
 let sel = 0, modalOpen = false, modalRow = 0;
 let navHold = false, justReturned = false;
-let edgeDir = null, edgeIdx = 0;
+let edgeDir = null, edgeIdx = 0, navTimer = null;
 const COLS = 5;
 
 let showStars = true;
@@ -542,7 +542,7 @@ function nextScreen() {
 rotTimer = setTimeout(nextScreen, 60000); // primera vuelta: Home 60 s
 // Cualquier tecla: regresa a Home y pausa la rotación 1 minuto
 document.addEventListener('keydown', () => {
-  if (currentScreen !== 'home') { showScreen('home'); justReturned = true; }
+  if (currentScreen !== 'home') { showScreen('home'); justReturned = true; clearTimeout(navTimer); }
   pausedUntil = Date.now() + 60000;
 }, true);
 
@@ -561,6 +561,16 @@ function edgeCycle(dir) {
 }
 function openNavScreen(name) {
   navHold = true;
+  clearTimeout(navTimer);
+  navTimer = setTimeout(() => { // 1 minuto y a Home, para que siga el ciclo
+    if (!navHold || currentScreen === 'home') return;
+    navHold = false;
+    showScreen('home');
+    pausedUntil = 0;
+    rotStage = 'afterHome';
+    clearTimeout(rotTimer);
+    rotTimer = setTimeout(nextScreen, 60000);
+  }, 60000);
   if (name === 'vencidos') fillVencidos();
   if (name === 'porvencer') fillPorVencer();
   if (name === 'calendario') fillCalendario();
@@ -575,14 +585,14 @@ const LAST_LEADER = { name: 'María', pts: 34 };
 function fillLeaderboard() {
   const kids = PEOPLE.slice(2).map(p => ({ name: p.name, pts: WEEK[p.name] || 0 }))
     .sort((a, b) => b.pts - a.pts);
-  const premio = pts => pts >= 35 ? '🏆 premio mayor' : pts >= 33 ? '🥈 premio mediano' :
-    pts >= 28 ? '🥉 premio menor' : 'faltan ' + (28 - pts) + ' ⭐ para premio menor';
+  const premio = pts => pts >= 35 ? '🏆 mayor' : pts >= 33 ? '🥈 mediano' :
+    pts >= 28 ? '🥉 menor' : 'faltan ' + (28 - pts) + ' ⭐';
   let html = '<div class="lb-head">👑 Líder de la semana pasada: <b>' + LAST_LEADER.name +
     '</b> · ' + LAST_LEADER.pts + ' ⭐</div>';
   const fam = kids.reduce((a, k) => a + k.pts, 0), famMax = kids.length * 35;
   const pct = Math.round(fam / famMax * 100);
-  const famPremio = pct >= 100 ? '🏆 premio mayor' : pct >= 90 ? '🥈 premio mediano' :
-    pct >= 80 ? '🥉 premio menor alcanzado' : 'faltan ' + (80 - pct) + '% para premio menor';
+  const famPremio = pct >= 100 ? '🏆 mayor' : pct >= 90 ? '🥈 mediano' :
+    pct >= 80 ? '🥉 menor alcanzado' : 'faltan ' + (80 - pct) + '%';
   html += '<div class="lb-fam"><div>👨‍👩‍👧‍👦 Premio familiar</div>' +
     '<div class="lb-bar"><div class="lb-fill" style="width:' + pct + '%"></div>' +
     [80, 90].map(t => '<div class="lb-tick" style="left:' + t + '%"></div>').join('') + '</div>' +
@@ -734,7 +744,8 @@ function buildRadar(boxId, innerId) {
       requestAnimationFrame(() => {
         const box = document.getElementById(boxId);
         const sc = Math.max(box.clientWidth / W, box.clientHeight / H); // cover: de lado a lado, recorta el mar
-        const dx = (box.clientWidth - W * sc) / 2, dy = (box.clientHeight - H * sc) / 2;
+        const islaX = (lon2x(-66.25, z) - x0) * 256, islaY = (lat2y(18.22, z) - y0) * 256;
+        const dx = box.clientWidth / 2 - islaX * sc, dy = box.clientHeight / 2 - islaY * sc;
         inner.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')';
       });
     })
