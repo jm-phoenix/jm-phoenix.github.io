@@ -136,7 +136,7 @@
   #mobile { display: none; }
   html:has(body.mobile) { overflow: auto; height: auto; }
   body.mobile { overflow: auto; height: auto; display: block; }
-  body.mobile .screen, body.mobile .hintbar, body.mobile .topbar, body.mobile #modal { display: none !important; }
+  body.mobile > *:not(#mobile) { display: none !important; }
   body.mobile #mobile { display: block; font-size: 17px; padding-bottom: 40px; }
   .mnav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 10px; background: #0d1626; }
   .mnav a { color: #fff; text-decoration: none; background: rgba(255,255,255,.12); padding: 8px 14px; border-radius: 999px; white-space: nowrap; font-size: 15px; }
@@ -821,6 +821,10 @@ function shareText(title, text) {
     '<div style="text-align:center;color:#9fb3d1">Tercera antífona de la O · Faltan días para Navidad</div>' +
     '<button class="mshare" onclick="shareText(\'Imagen del día\', \'🕯️🌿⭐ Tercera antífona de la O: O Radix Iesse.\')">Compartir imagen</button></section>' +
     '<section class="msec" id="m-manana"><h2>🌅 Para mañana</h2>' +
+    '<div class="row2"><b>Mañana:</b> IV Domingo de Adviento</div>' +
+    '<div class="row2"><b>Hoy:</b> ropa de misa lista</div>' +
+    '<div class="row2"><b>Lunes:</b> uniformados, ropa lista domingo</div>' +
+    '<div class="row2"><b>25 dic:</b> Navidad</div>' +
     '<div class="row2">⛪ Ropa de misa lista hoy</div><div class="row2">🎒 Bultos y uniformes</div>' +
     '<div class="row2" style="background:rgba(250,204,21,.12);border-radius:14px;padding:14px">🏔️ <b>Para ti, ' +
     person.name + ':</b> ' + (RECO_PERSONAL[person.name] || '') + '</div></section>';
