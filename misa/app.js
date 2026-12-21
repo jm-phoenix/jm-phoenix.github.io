@@ -291,12 +291,26 @@
   // ---------- seguimiento por voz ----------
 
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var VOICE_LANG = 'es-PR'; // probar luego 'es-US' si el reconocimiento falla
+  var DEBUG_VOICE = /[?&]debug=1/.test(location.search);
+  var wakeLock = null;
+  function pedirWakeLock() {
+    if (navigator.wakeLock && voice && !voice.stopped) {
+      navigator.wakeLock.request('screen').then(function (wl) { wakeLock = wl; })
+        .catch(function () { /* sin wake lock: la pantalla puede apagarse */ });
+    }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') pedirWakeLock();
+  });
+  var ultimoScrollManual = 0;
+  window.addEventListener('scroll', function () { ultimoScrollManual = Date.now(); }, { passive: true });
 
   function startVoice(card, reading, btn) {
     stopVoice();
-    var tracker = new MisaVoice.VoiceTracker(reading.text, 5);
+    var tracker = new MisaVoice.VoiceTracker(reading.text);
     var v = card._voice;
-    voice = { card: card, tracker: tracker, v: v, rec: null, restarts: 0, stopped: false };
+    voice = { card: card, tracker: tracker, v: v, rec: null, fallosInmediatos: 0, inicioRec: 0, huboResultados: false, stopped: false, debugLog: [] };
 
     // Renderiza el texto como palabras con la línea por leer subrayada.
     var body = v.body;
@@ -324,18 +338,47 @@
     paintVoice();
 
     if (!SR) return;
+    pedirWakeLock();
+    if (DEBUG_VOICE) {
+      var dbgBtn = el('button', 'btn', 'Copiar registro');
+      dbgBtn.type = 'button';
+      dbgBtn.addEventListener('click', function () {
+        var txt = JSON.stringify(voice.debugLog, null, 1);
+        if (navigator.clipboard) navigator.clipboard.writeText(txt);
+        v.status.textContent = 'Registro copiado (' + voice.debugLog.length + ' eventos).';
+      });
+      v.controls.appendChild(dbgBtn);
+      voice.dbgBtn = dbgBtn;
+    }
     var rec = new SR();
     voice.rec = rec;
-    rec.lang = 'es-ES';
+    rec.lang = VOICE_LANG;
     rec.continuous = true;
     rec.interimResults = true;
+    rec.maxAlternatives = 3;
     rec.onresult = function (ev) {
       if (!voice || voice.stopped) return;
-      for (var i = ev.resultIndex; i < ev.results.length; i++) {
-        var res = ev.results[i];
-        if (res[0] && res[0].transcript) voice.tracker.advance(res[0].transcript);
+      voice.huboResultados = true;
+      voice.fallosInmediatos = 0;
+      var results = [];
+      for (var i = 0; i < ev.results.length; i++) {
+        var alts = [];
+        for (var a = 0; a < ev.results[i].length; a++) alts.push(ev.results[i][a].transcript);
+        results.push({
+          transcript: alts[0] || '',
+          alternatives: alts,
+          isFinal: ev.results[i].isFinal,
+          confidence: ev.results[i][0] ? ev.results[i][0].confidence : null
+        });
       }
-      voice.restarts = 0;
+      voice.tracker.update(results);
+      if (DEBUG_VOICE) {
+        voice.debugLog.push({
+          t: new Date().toISOString(), resultIndex: ev.resultIndex,
+          results: results,
+          cursor: voice.tracker.pos, committed: voice.tracker.committed
+        });
+      }
       paintVoice();
       if (voice.tracker.done()) {
         v.status.textContent = 'Lectura completada.';
@@ -352,18 +395,33 @@
       if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
         v.status.textContent = 'El micrófono no está permitido. Actívalo en los ajustes del navegador para usar el seguimiento por voz.';
         stopVoice();
+      } else if (ev.error === 'network') {
+        voice.reintentoRed = true; // onend reintenta con espera
       }
+      // 'no-speech' y 'aborted': solo reinician en onend.
     };
     rec.onend = function () {
       if (!voice || voice.stopped || voice.tracker.done()) return;
-      // El reconocimiento se detiene solo: se reanuda mientras siga la lectura.
-      if (voice.restarts < 5) {
-        voice.restarts++;
-        try { rec.start(); } catch (e) { /* se reintentará al tocar */ }
-      } else {
+      // Reinicio sin límite mientras la lectura esté activa; solo cuentan
+      // los fallos inmediatos (< 1 s y sin resultados).
+      var inmediato = Date.now() - voice.inicioRec < 1000 && !voice.huboResultados;
+      voice.fallosInmediatos = inmediato ? voice.fallosInmediatos + 1 : 0;
+      if (voice.fallosInmediatos >= 5) {
         v.status.textContent = 'El reconocimiento se detuvo. Toca «Seguir con la voz» para retomarlo.';
+        return;
       }
+      var espera = voice.reintentoRed ? 2000 : 250;
+      voice.reintentoRed = false;
+      setTimeout(function () {
+        if (!voice || voice.stopped || voice.tracker.done()) return;
+        voice.tracker.resetSession();
+        voice.inicioRec = Date.now();
+        voice.huboResultados = false;
+        if (DEBUG_VOICE) voice.debugLog.push({ t: new Date().toISOString(), sessionStart: true, results: [] });
+        try { rec.start(); } catch (e) { /* onend volverá a intentarlo */ }
+      }, espera);
     };
+    voice.inicioRec = Date.now();
     try { rec.start(); } catch (e) {
       v.status.textContent = 'No se pudo iniciar el reconocimiento en este navegador.';
     }
@@ -388,6 +446,18 @@
       s.classList.toggle('next-line', +s.dataset.seg === segIdx && !t.done());
     });
     voice.v.prog.style.width = Math.round(t.progress() * 100) + '%';
+    // Auto-scroll suave: palabra actual en el tercio superior, salvo que
+    // el usuario haya hecho scroll manual hace menos de 4 segundos.
+    if (!t.done() && Date.now() - ultimoScrollManual > 4000) {
+      var cur = body.querySelector('.w.current');
+      if (cur) {
+        var r = cur.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.15 || r.top > window.innerHeight * 0.45) {
+          window.scrollBy({ top: r.top - window.innerHeight / 3, behavior: 'smooth' });
+          ultimoScrollManual = Date.now(); // no pelear con el propio scroll
+        }
+      }
+    }
     if (!t.done() && SR) voice.v.status.textContent = 'Escuchando… ' + t.pos + ' de ' + t.total() + ' palabras.';
   }
 
@@ -414,6 +484,8 @@
     var v = voice.v;
     var card = voice.card;
     if (voice.nextBtn && voice.nextBtn.parentNode) voice.nextBtn.parentNode.removeChild(voice.nextBtn);
+    if (voice.dbgBtn && voice.dbgBtn.parentNode) voice.dbgBtn.parentNode.removeChild(voice.dbgBtn);
+    if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
     voice = null;
     // Restaura el texto plano de la lectura.
     var body = v.body;
