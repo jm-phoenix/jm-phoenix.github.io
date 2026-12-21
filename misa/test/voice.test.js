@@ -121,3 +121,19 @@ tr2.update([{ transcript: 'siglos amen', isFinal: false }]);
 eq(tr2.pos, romToks.length, 'v2 Amen lleva a total');
 ok(tr2.done(), 'v2 done tras Amen');
 console.log('OK v2 — atraso, final corto y Amén');
+
+// --- Fixture real Rom 16, 25-27 (126 eventos, lectura de Jorge) ---
+var fs = require('fs');
+var log = JSON.parse(fs.readFileSync(__dirname + '/fixtures/rom16-25-27.json', 'utf8'));
+var INTRO = 'Lectura de la carta del apóstol San Pablo a los romanos ';
+var tf = new V.VoiceTracker(INTRO + ROM);
+var hitos = { 18: 12, 22: 15, 37: 22, 65: 36, 97: 62, 118: 77 };
+log.forEach(function (ev, i) {
+  if (ev.sessionStart) tf.resetSession();
+  tf.update(ev.results || []);
+  ok(tf.pos >= ev.cursor, 'fixture evento ' + i + ' no va detrás de lo grabado');
+  if (hitos[i] !== undefined) eq(tf.pos, hitos[i], 'fixture hito evento ' + i);
+});
+eq(tf.pos, 77, 'fixture termina en total');
+ok(tf.done(), 'fixture done');
+console.log('OK fixture — hitos 12/15/22/36/62/77');

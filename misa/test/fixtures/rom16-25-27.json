@@ -1,0 +1,6584 @@
+[
+ {
+  "t": "2026-12-21T01:07:37.122Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Le",
+    "alternatives": [
+     "Le"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 0,
+  "committed": 0
+ },
+ {
+  "t": "2026-12-21T01:07:37.361Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura",
+    "alternatives": [
+     "Lectura"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 0,
+  "committed": 0
+ },
+ {
+  "t": "2026-12-21T01:07:37.840Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de",
+    "alternatives": [
+     "Lectura de"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 0,
+  "committed": 0
+ },
+ {
+  "t": "2026-12-21T01:07:37.847Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la",
+    "alternatives": [
+     "Lectura de la"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 0,
+  "committed": 0
+ },
+ {
+  "t": "2026-12-21T01:07:38.053Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carga",
+    "alternatives": [
+     "Lectura de la carga"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 4,
+  "committed": 1
+ },
+ {
+  "t": "2026-12-21T01:07:38.310Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta",
+    "alternatives": [
+     "Lectura de la carta"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 4,
+  "committed": 1
+ },
+ {
+  "t": "2026-12-21T01:07:38.316Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta de",
+    "alternatives": [
+     "Lectura de la carta de"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 4,
+  "committed": 1
+ },
+ {
+  "t": "2026-12-21T01:07:38.569Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del",
+    "alternatives": [
+     "Lectura de la carta del"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 5,
+  "committed": 2
+ },
+ {
+  "t": "2026-12-21T01:07:38.581Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del ap",
+    "alternatives": [
+     "Lectura de la carta del ap"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 5,
+  "committed": 2
+ },
+ {
+  "t": "2026-12-21T01:07:38.780Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol",
+    "alternatives": [
+     "Lectura de la carta del apóstol"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 6,
+  "committed": 3
+ },
+ {
+  "t": "2026-12-21T01:07:39.300Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San",
+    "alternatives": [
+     "Lectura de la carta del apóstol San"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 7,
+  "committed": 4
+ },
+ {
+  "t": "2026-12-21T01:07:39.310Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 8,
+  "committed": 5
+ },
+ {
+  "t": "2026-12-21T01:07:39.977Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 9,
+  "committed": 6
+ },
+ {
+  "t": "2026-12-21T01:07:40.249Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 10,
+  "committed": 7
+ },
+ {
+  "t": "2026-12-21T01:07:40.486Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los ro",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los ro"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 10,
+  "committed": 7
+ },
+ {
+  "t": "2026-12-21T01:07:40.944Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 11,
+  "committed": 8
+ },
+ {
+  "t": "2026-12-21T01:07:42.624Z",
+  "resultIndex": 0,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   }
+  ],
+  "cursor": 11,
+  "committed": 11
+ },
+ {
+  "t": "2026-12-21T01:07:43.332Z",
+  "resultIndex": 1,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Ehrman",
+    "alternatives": [
+     "Ehrman"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 11,
+  "committed": 11
+ },
+ {
+  "t": "2026-12-21T01:07:43.336Z",
+  "resultIndex": 1,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 11,
+  "committed": 11
+ },
+ {
+  "t": "2026-12-21T01:07:45.253Z",
+  "resultIndex": 1,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   }
+  ],
+  "cursor": 11,
+  "committed": 11
+ },
+ {
+  "t": "2026-12-21T01:07:46.238Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al",
+    "alternatives": [
+     "Al"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 11,
+  "committed": 11
+ },
+ {
+  "t": "2026-12-21T01:07:46.458Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que",
+    "alternatives": [
+     "Al que"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 11,
+  "committed": 11
+ },
+ {
+  "t": "2026-12-21T01:07:46.721Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede",
+    "alternatives": [
+     "Al que puede"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 11,
+  "committed": 11
+ },
+ {
+  "t": "2026-12-21T01:07:46.966Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede for",
+    "alternatives": [
+     "Al que puede for"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 11,
+  "committed": 11
+ },
+ {
+  "t": "2026-12-21T01:07:47.184Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fort",
+    "alternatives": [
+     "Al que puede fort"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 11,
+  "committed": 11
+ },
+ {
+  "t": "2026-12-21T01:07:47.429Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecer",
+    "alternatives": [
+     "Al que puede fortalecer"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 16,
+  "committed": 13
+ },
+ {
+  "t": "2026-12-21T01:07:47.928Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo",
+    "alternatives": [
+     "Al que puede fortalecerlo"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 16,
+  "committed": 13
+ },
+ {
+  "t": "2026-12-21T01:07:48.178Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecérlolo según",
+    "alternatives": [
+     "Al que puede fortalecérlolo según"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 17,
+  "committed": 14
+ },
+ {
+  "t": "2026-12-21T01:07:48.185Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según",
+    "alternatives": [
+     "Al que puede fortalecerlo según"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 17,
+  "committed": 14
+ },
+ {
+  "t": "2026-12-21T01:07:48.394Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el",
+    "alternatives": [
+     "Al que puede fortalecerlo según el"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 18,
+  "committed": 15
+ },
+ {
+  "t": "2026-12-21T01:07:48.624Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el ev",
+    "alternatives": [
+     "Al que puede fortalecerlo según el ev"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 18,
+  "committed": 15
+ },
+ {
+  "t": "2026-12-21T01:07:48.886Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangel",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangel"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 19,
+  "committed": 16
+ },
+ {
+  "t": "2026-12-21T01:07:49.105Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 19,
+  "committed": 16
+ },
+ {
+  "t": "2026-12-21T01:07:50.814Z",
+  "resultIndex": 2,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   }
+  ],
+  "cursor": 19,
+  "committed": 19
+ },
+ {
+  "t": "2026-12-21T01:07:51.993Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que",
+    "alternatives": [
+     "Que"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 19,
+  "committed": 19
+ },
+ {
+  "t": "2026-12-21T01:07:52.213Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo",
+    "alternatives": [
+     "Que yo"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 19,
+  "committed": 19
+ },
+ {
+  "t": "2026-12-21T01:07:52.466Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo pro",
+    "alternatives": [
+     "Que yo pro"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 19,
+  "committed": 19
+ },
+ {
+  "t": "2026-12-21T01:07:52.951Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo",
+    "alternatives": [
+     "Que yo proclamo"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 19,
+  "committed": 19
+ },
+ {
+  "t": "2026-12-21T01:07:54.644Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando",
+    "alternatives": [
+     "Que yo proclamo predicando"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 23,
+  "committed": 20
+ },
+ {
+  "t": "2026-12-21T01:07:54.863Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamó predicando",
+    "alternatives": [
+     "Que yo proclamó predicando"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 23,
+  "committed": 20
+ },
+ {
+  "t": "2026-12-21T01:07:55.121Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamó predicando a",
+    "alternatives": [
+     "Que yo proclamó predicando a"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 24,
+  "committed": 21
+ },
+ {
+  "t": "2026-12-21T01:07:55.330Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamó predicando a Cris",
+    "alternatives": [
+     "Que yo proclamó predicando a Cris"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 24,
+  "committed": 21
+ },
+ {
+  "t": "2026-12-21T01:07:55.336Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamó predicando a Cristo",
+    "alternatives": [
+     "Que yo proclamó predicando a Cristo"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 25,
+  "committed": 22
+ },
+ {
+  "t": "2026-12-21T01:07:55.842Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamó predicando a Cristo Jesús",
+    "alternatives": [
+     "Que yo proclamó predicando a Cristo Jesús"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 26,
+  "committed": 23
+ },
+ {
+  "t": "2026-12-21T01:07:57.258Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamó predicando a Cristo Jesús re",
+    "alternatives": [
+     "Que yo proclamó predicando a Cristo Jesús re"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 26,
+  "committed": 23
+ },
+ {
+  "t": "2026-12-21T01:07:57.516Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamó predicando a Cristo Jesús revela",
+    "alternatives": [
+     "Que yo proclamó predicando a Cristo Jesús revela"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 26,
+  "committed": 23
+ },
+ {
+  "t": "2026-12-21T01:07:57.764Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamó predicando a Cristo Jesús revelación",
+    "alternatives": [
+     "Que yo proclamó predicando a Cristo Jesús revelación"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 27,
+  "committed": 24
+ },
+ {
+  "t": "2026-12-21T01:07:57.977Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamó predicando a Cristo Jesús revelación del",
+    "alternatives": [
+     "Que yo proclamó predicando a Cristo Jesús revelación del"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 28,
+  "committed": 25
+ },
+ {
+  "t": "2026-12-21T01:07:58.230Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamó predicando a Cristo Jesús revelación del Mean",
+    "alternatives": [
+     "Que yo proclamó predicando a Cristo Jesús revelación del Mean"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 28,
+  "committed": 25
+ },
+ {
+  "t": "2026-12-21T01:07:58.490Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamó predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 29,
+  "committed": 26
+ },
+ {
+  "t": "2026-12-21T01:08:00.409Z",
+  "resultIndex": 3,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   }
+  ],
+  "cursor": 29,
+  "committed": 29
+ },
+ {
+  "t": "2026-12-21T01:08:01.594Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Mante",
+    "alternatives": [
+     "Mante"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 29,
+  "committed": 29
+ },
+ {
+  "t": "2026-12-21T01:08:01.805Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manten",
+    "alternatives": [
+     "Manten"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 29,
+  "committed": 29
+ },
+ {
+  "t": "2026-12-21T01:08:02.060Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Mantenimiento",
+    "alternatives": [
+     "Mantenimiento"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 29,
+  "committed": 29
+ },
+ {
+  "t": "2026-12-21T01:08:03.011Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Mantenimiento en",
+    "alternatives": [
+     "Mantenimiento en"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 29,
+  "committed": 29
+ },
+ {
+  "t": "2026-12-21T01:08:03.022Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Mantenimiento en secre",
+    "alternatives": [
+     "Mantenimiento en secre"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 29,
+  "committed": 29
+ },
+ {
+  "t": "2026-12-21T01:08:03.259Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secre",
+    "alternatives": [
+     "Manteniendo en secre"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 29,
+  "committed": 29
+ },
+ {
+  "t": "2026-12-21T01:08:03.510Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto",
+    "alternatives": [
+     "Manteniendo en secreto"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 32,
+  "committed": 29
+ },
+ {
+  "t": "2026-12-21T01:08:03.513Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto de",
+    "alternatives": [
+     "Manteniendo en secreto de"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 32,
+  "committed": 29
+ },
+ {
+  "t": "2026-12-21T01:08:03.986Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante",
+    "alternatives": [
+     "Manteniendo en secreto durante"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 33,
+  "committed": 30
+ },
+ {
+  "t": "2026-12-21T01:08:04.244Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante sig",
+    "alternatives": [
+     "Manteniendo en secreto durante sig"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 33,
+  "committed": 30
+ },
+ {
+  "t": "2026-12-21T01:08:04.458Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 34,
+  "committed": 31
+ },
+ {
+  "t": "2026-12-21T01:08:06.164Z",
+  "resultIndex": 4,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   }
+  ],
+  "cursor": 34,
+  "committed": 34
+ },
+ {
+  "t": "2026-12-21T01:08:07.143Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Extern",
+    "alternatives": [
+     "Extern"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 34,
+  "committed": 34
+ },
+ {
+  "t": "2026-12-21T01:08:07.561Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos",
+    "alternatives": [
+     "Externos"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 34,
+  "committed": 34
+ },
+ {
+  "t": "2026-12-21T01:08:07.842Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y",
+    "alternatives": [
+     "Externos y"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 34,
+  "committed": 34
+ },
+ {
+  "t": "2026-12-21T01:08:08.091Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y Man",
+    "alternatives": [
+     "Externos y Man"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 34,
+  "committed": 34
+ },
+ {
+  "t": "2026-12-21T01:08:08.300Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifest",
+    "alternatives": [
+     "Externos y manifest"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 34,
+  "committed": 34
+ },
+ {
+  "t": "2026-12-21T01:08:08.762Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando",
+    "alternatives": [
+     "Externos y manifestando"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 37,
+  "committed": 34
+ },
+ {
+  "t": "2026-12-21T01:08:09.287Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora",
+    "alternatives": [
+     "Externos y manifestando ahora"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 38,
+  "committed": 35
+ },
+ {
+  "t": "2026-12-21T01:08:10.954Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en",
+    "alternatives": [
+     "Externos y manifestando ahora en"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 39,
+  "committed": 36
+ },
+ {
+  "t": "2026-12-21T01:08:11.204Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los",
+    "alternatives": [
+     "Externos y manifestando ahora en los"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 40,
+  "committed": 37
+ },
+ {
+  "t": "2026-12-21T01:08:11.668Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escri",
+    "alternatives": [
+     "Externos y manifestando ahora en los escri"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 40,
+  "committed": 37
+ },
+ {
+  "t": "2026-12-21T01:08:11.678Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 41,
+  "committed": 38
+ },
+ {
+  "t": "2026-12-21T01:08:11.929Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos prof",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos prof"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 41,
+  "committed": 38
+ },
+ {
+  "t": "2026-12-21T01:08:12.393Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 42,
+  "committed": 39
+ },
+ {
+  "t": "2026-12-21T01:08:14.056Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 42,
+  "committed": 39
+ },
+ {
+  "t": "2026-12-21T01:08:14.530Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 44,
+  "committed": 41
+ },
+ {
+  "t": "2026-12-21T01:08:14.536Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a cono",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a cono"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 44,
+  "committed": 41
+ },
+ {
+  "t": "2026-12-21T01:08:15.034Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 45,
+  "committed": 42
+ },
+ {
+  "t": "2026-12-21T01:08:15.249Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 46,
+  "committed": 43
+ },
+ {
+  "t": "2026-12-21T01:08:15.254Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por Dez",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por Dez"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 46,
+  "committed": 43
+ },
+ {
+  "t": "2026-12-21T01:08:15.767Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 47,
+  "committed": 44
+ },
+ {
+  "t": "2026-12-21T01:08:16.238Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 47,
+  "committed": 44
+ },
+ {
+  "t": "2026-12-21T01:08:16.453Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 49,
+  "committed": 46
+ },
+ {
+  "t": "2026-12-21T01:08:17.178Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios et",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios et"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 49,
+  "committed": 46
+ },
+ {
+  "t": "2026-12-21T01:08:17.681Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 50,
+  "committed": 47
+ },
+ {
+  "t": "2026-12-21T01:08:18.895Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 51,
+  "committed": 48
+ },
+ {
+  "t": "2026-12-21T01:08:19.631Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 53,
+  "committed": 50
+ },
+ {
+  "t": "2026-12-21T01:08:19.876Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 54,
+  "committed": 51
+ },
+ {
+  "t": "2026-12-21T01:08:20.119Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 55,
+  "committed": 52
+ },
+ {
+  "t": "2026-12-21T01:08:20.563Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 56,
+  "committed": 53
+ },
+ {
+  "t": "2026-12-21T01:08:21.548Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 57,
+  "committed": 54
+ },
+ {
+  "t": "2026-12-21T01:08:21.767Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 57,
+  "committed": 54
+ },
+ {
+  "t": "2026-12-21T01:08:23.223Z",
+  "resultIndex": 5,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   }
+  ],
+  "cursor": 57,
+  "committed": 57
+ },
+ {
+  "t": "2026-12-21T01:08:26.773Z",
+  "resultIndex": 6,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De",
+    "alternatives": [
+     "De"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 57,
+  "committed": 57
+ },
+ {
+  "t": "2026-12-21T01:08:26.786Z",
+  "resultIndex": 6,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la",
+    "alternatives": [
+     "De la"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 57,
+  "committed": 57
+ },
+ {
+  "t": "2026-12-21T01:08:27.018Z",
+  "resultIndex": 6,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 57,
+  "committed": 57
+ },
+ {
+  "t": "2026-12-21T01:08:28.689Z",
+  "resultIndex": 6,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   }
+  ],
+  "cursor": 57,
+  "committed": 57
+ },
+ {
+  "t": "2026-12-21T01:08:31.591Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al",
+    "alternatives": [
+     "Al"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 57,
+  "committed": 57
+ },
+ {
+  "t": "2026-12-21T01:08:31.810Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios",
+    "alternatives": [
+     "Al Dios"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 57,
+  "committed": 57
+ },
+ {
+  "t": "2026-12-21T01:08:32.057Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único",
+    "alternatives": [
+     "Al Dios único"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 63,
+  "committed": 60
+ },
+ {
+  "t": "2026-12-21T01:08:32.787Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio",
+    "alternatives": [
+     "Al Dios único sabio"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 66,
+  "committed": 63
+ },
+ {
+  "t": "2026-12-21T01:08:34.453Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por",
+    "alternatives": [
+     "Al Dios único sabio por"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 67,
+  "committed": 64
+ },
+ {
+  "t": "2026-12-21T01:08:34.703Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jes",
+    "alternatives": [
+     "Al Dios único sabio por Jes"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 67,
+  "committed": 64
+ },
+ {
+  "t": "2026-12-21T01:08:35.170Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 68,
+  "committed": 65
+ },
+ {
+  "t": "2026-12-21T01:08:36.369Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 69,
+  "committed": 66
+ },
+ {
+  "t": "2026-12-21T01:08:36.626Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 70,
+  "committed": 67
+ },
+ {
+  "t": "2026-12-21T01:08:37.103Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 71,
+  "committed": 68
+ },
+ {
+  "t": "2026-12-21T01:08:37.359Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 72,
+  "committed": 69
+ },
+ {
+  "t": "2026-12-21T01:08:37.571Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los hijos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los hijos"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 72,
+  "committed": 69
+ },
+ {
+  "t": "2026-12-21T01:08:37.818Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 73,
+  "committed": 70
+ },
+ {
+  "t": "2026-12-21T01:08:37.831Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 74,
+  "committed": 71
+ },
+ {
+  "t": "2026-12-21T01:08:38.082Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 75,
+  "committed": 72
+ },
+ {
+  "t": "2026-12-21T01:08:38.293Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los sig",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los sig"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 75,
+  "committed": 72
+ },
+ {
+  "t": "2026-12-21T01:08:38.544Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 76,
+  "committed": 73
+ },
+ {
+  "t": "2026-12-21T01:08:40.224Z",
+  "resultIndex": 7,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+     "Al dios único sabio por Jesucristo la gloria por los siglos de los siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9779999852180481
+   }
+  ],
+  "cursor": 76,
+  "committed": 76
+ },
+ {
+  "t": "2026-12-21T01:08:40.464Z",
+  "resultIndex": 8,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+     "Al dios único sabio por Jesucristo la gloria por los siglos de los siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9779999852180481
+   },
+   {
+    "transcript": "Am",
+    "alternatives": [
+     "Am"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 76,
+  "committed": 76
+ },
+ {
+  "t": "2026-12-21T01:08:40.470Z",
+  "resultIndex": 8,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+     "Al dios único sabio por Jesucristo la gloria por los siglos de los siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9779999852180481
+   },
+   {
+    "transcript": "Amén",
+    "alternatives": [
+     "Amén"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 76,
+  "committed": 76
+ },
+ {
+  "t": "2026-12-21T01:08:41.914Z",
+  "resultIndex": 8,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+     "Al dios único sabio por Jesucristo la gloria por los siglos de los siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9779999852180481
+   },
+   {
+    "transcript": "Amén palabra",
+    "alternatives": [
+     "Amén palabra"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 76,
+  "committed": 76
+ },
+ {
+  "t": "2026-12-21T01:08:42.132Z",
+  "resultIndex": 8,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+     "Al dios único sabio por Jesucristo la gloria por los siglos de los siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9779999852180481
+   },
+   {
+    "transcript": "Amén palabra de",
+    "alternatives": [
+     "Amén palabra de"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 76,
+  "committed": 76
+ },
+ {
+  "t": "2026-12-21T01:08:42.392Z",
+  "resultIndex": 8,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+     "Al dios único sabio por Jesucristo la gloria por los siglos de los siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9779999852180481
+   },
+   {
+    "transcript": "Amén palabra de Dios",
+    "alternatives": [
+     "Amén palabra de Dios"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 76,
+  "committed": 76
+ },
+ {
+  "t": "2026-12-21T01:08:45.975Z",
+  "resultIndex": 8,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+     "Al dios único sabio por Jesucristo la gloria por los siglos de los siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9779999852180481
+   },
+   {
+    "transcript": "Amén palabra de Dios",
+    "alternatives": [
+     "Amén palabra de Dios"
+    ],
+    "isFinal": true,
+    "confidence": 0.9890000224113464
+   }
+  ],
+  "cursor": 76,
+  "committed": 76
+ },
+ {
+  "t": "2026-12-21T01:08:46.693Z",
+  "resultIndex": 9,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+     "Al dios único sabio por Jesucristo la gloria por los siglos de los siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9779999852180481
+   },
+   {
+    "transcript": "Amén palabra de Dios",
+    "alternatives": [
+     "Amén palabra de Dios"
+    ],
+    "isFinal": true,
+    "confidence": 0.9890000224113464
+   },
+   {
+    "transcript": "Am",
+    "alternatives": [
+     "Am"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 76,
+  "committed": 76
+ },
+ {
+  "t": "2026-12-21T01:08:46.697Z",
+  "resultIndex": 9,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+     "Al dios único sabio por Jesucristo la gloria por los siglos de los siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9779999852180481
+   },
+   {
+    "transcript": "Amén palabra de Dios",
+    "alternatives": [
+     "Amén palabra de Dios"
+    ],
+    "isFinal": true,
+    "confidence": 0.9890000224113464
+   },
+   {
+    "transcript": "Amén",
+    "alternatives": [
+     "Amén"
+    ],
+    "isFinal": false,
+    "confidence": 0
+   }
+  ],
+  "cursor": 76,
+  "committed": 76
+ },
+ {
+  "t": "2026-12-21T01:08:48.612Z",
+  "resultIndex": 9,
+  "results": [
+   {
+    "transcript": "Lectura de la carta del apóstol San Pablo a los romanos",
+    "alternatives": [
+     "Lectura de la carta del apóstol San Pablo a los romanos",
+     "Lectura de la carta de del apóstol San Pablo a los romanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "Hermanos",
+    "alternatives": [
+     "Hermanos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   },
+   {
+    "transcript": "Al que puede fortalecerlo según el evangelio",
+    "alternatives": [
+     "Al que puede fortalecerlo según el evangelio",
+     "Al que pueda fortalecerlo según el evangelio",
+     "Al que puede fortalecerlos según el evangelio"
+    ],
+    "isFinal": true,
+    "confidence": 0.8930000066757202
+   },
+   {
+    "transcript": "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+    "alternatives": [
+     "Que yo proclamo predicando a Cristo Jesús revelación del misterio",
+     "Que yo proclamó predicando a Cristo Jesús revelación del misterio"
+    ],
+    "isFinal": true,
+    "confidence": 0.9810000061988831
+   },
+   {
+    "transcript": "Manteniendo en secreto durante siglos",
+    "alternatives": [
+     "Manteniendo en secreto durante siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9959999918937683
+   },
+   {
+    "transcript": "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+    "alternatives": [
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para atraer a todas las naciones a los",
+     "Externos y manifestando ahora en los escritos proféticos todo a conocer por decreto de Dios eterno para detener a todas las naciones a los"
+    ],
+    "isFinal": true,
+    "confidence": 0.953000009059906
+   },
+   {
+    "transcript": "De la fe",
+    "alternatives": [
+     "De la fe"
+    ],
+    "isFinal": true,
+    "confidence": 0.996999979019165
+   },
+   {
+    "transcript": "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+    "alternatives": [
+     "Al Dios único sabio por Jesucristo la gloria por los siglos de los siglos",
+     "Al dios único sabio por Jesucristo la gloria por los siglos de los siglos"
+    ],
+    "isFinal": true,
+    "confidence": 0.9779999852180481
+   },
+   {
+    "transcript": "Amén palabra de Dios",
+    "alternatives": [
+     "Amén palabra de Dios"
+    ],
+    "isFinal": true,
+    "confidence": 0.9890000224113464
+   },
+   {
+    "transcript": "Amén",
+    "alternatives": [
+     "Amén"
+    ],
+    "isFinal": true,
+    "confidence": 0.9919999837875366
+   }
+  ],
+  "cursor": 76,
+  "committed": 76
+ }
+]
