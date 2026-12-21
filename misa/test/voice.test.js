@@ -91,3 +91,33 @@ t8.update([{ transcript: 'en el dia 3 dios hizo la tierra y vio que era bueno lo
 eq(t8.pos, idxOf('gloria') + 1, '(k) numero 3 y cielo sin s');
 
 console.log('OK — ' + n + ' pruebas del seguimiento por voz');
+
+// --- Ajuste v2: el cursor no va tarde ---
+var ROM = 'Hermanos: Al que puede fortaleceros según el Evangelio que yo proclamo, ' +
+  'predicando a Cristo Jesús, revelación del misterio mantenido en secreto durante ' +
+  'siglos eternos y manifestado ahora en los escritos proféticos, dado a conocer ' +
+  'por decreto del Dios eterno, para traer a todas las naciones a la obediencia ' +
+  'de la fe al Dios, único sabio, por Jesucristo, la gloria por los siglos de los siglos. Amén';
+var romToks = V.tokenize(ROM);
+var tr = new V.VoiceTracker(ROM);
+// Parciales palabra por palabra tras pausa: atraso máximo 1.
+var parcial = '';
+for (var w = 0; w < romToks.length; w++) {
+  parcial += (parcial ? ' ' : '') + romToks[w].norm;
+  tr.update([{ transcript: parcial, isFinal: false }]);
+  ok(tr.pos >= w, 'v2 atraso <=1 en palabra ' + w + ' pos=' + tr.pos);
+  ok(tr.pos <= w + 2, 'v2 adelanto <=1 en palabra ' + w + ' pos=' + tr.pos);
+}
+// Final corto con 1 palabra de contenido confirma («De la fe»).
+var tr2 = new V.VoiceTracker(ROM);
+var feIdx = romToks.findIndex(function (x) { return x.norm === 'obediencia'; });
+tr2.setPosition(feIdx);
+tr2.update([{ transcript: 'de la fe', isFinal: true }]);
+eq(tr2.committed, feIdx + 4, 'v2 final De la fe confirma');
+// Amén cierra la lectura.
+tr2 = new V.VoiceTracker(ROM);
+tr2.setPosition(romToks.length - 2);
+tr2.update([{ transcript: 'siglos amen', isFinal: false }]);
+eq(tr2.pos, romToks.length, 'v2 Amen lleva a total');
+ok(tr2.done(), 'v2 done tras Amen');
+console.log('OK v2 — atraso, final corto y Amén');

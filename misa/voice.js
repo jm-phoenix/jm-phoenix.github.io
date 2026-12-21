@@ -257,9 +257,16 @@
     };
   }
 
-  function confident(a) {
-    return a.lastMatched >= 0 &&
-      a.contentMatches >= CONFIG.minContentMatches &&
+  // Confianza según distancia del salto desde lo confirmado:
+  // 0-2: basta 1 coincidencia (aunque sea común); 3-8: 1 con contenido;
+  // >8: >=2 con contenido. Finales: >=1 con contenido confirma.
+  function confident(a, committed, isFinal) {
+    if (!a || a.lastMatched < 0 || !a.matched.length) return false;
+    if (isFinal) return a.contentMatches >= 1;
+    var salto = Math.abs((a.lastMatched + 1) - (committed || 0));
+    if (salto <= 2) return a.matched.length >= 1;
+    if (salto <= 8) return a.contentMatches >= 1 && a.ratio >= CONFIG.minAlignedRatio;
+    return a.contentMatches >= CONFIG.minContentMatches &&
       a.ratio >= CONFIG.minAlignedRatio;
   }
 
@@ -355,7 +362,7 @@
       if (r.lastMatched >= 0) ends.push({ pos: r.lastMatched + 1, score: r.score, r: r });
     }
     ends.sort(function (x, y) { return y.score - x.score; });
-    if (!ends.length || !confident(ends[0].r)) return false;
+    if (!ends.length || ends[0].r.contentMatches < CONFIG.minContentMatches) return false;
     var second = null;
     for (var k = 1; k < ends.length; k++) {
       if (Math.abs(ends[k].pos - ends[0].pos) > 10) { second = ends[k]; break; }
@@ -382,15 +389,22 @@
     var a = this._alignHyp(alternatives);
     // Alineación confiada pero detrás de lo confirmado: no es progreso,
     // cuenta como fallo (posible salto del lector -> relocalizar).
-    if (a && confident(a) && a.lastMatched + 1 > this.committed) {
+    if (a && confident(a, this.committed, isFinal) && a.lastMatched + 1 > this.committed) {
       this.failStreak = 0;
       this.relocCandidate = null;
       var target = a.lastMatched + 1;
-      // Invariante: cursor - committed <= hyp + confirmLag
-      target = Math.min(target, this.committed + a.hypLen + CONFIG.confirmLag);
+      // Tope de avance solo con evidencia débil (<2 con contenido).
+      if (a.contentMatches < 2) {
+        target = Math.min(target, this.committed + a.hypLen + CONFIG.confirmLag);
+      }
       target = Math.max(target, this.committed);
       this.cursor = target;
-      var confirmTo = isFinal ? target : target - CONFIG.confirmLag;
+      // Fin: en las últimas 2 palabras, coincidir con la última cierra.
+      if (this.cursor >= this.tokens.length - 2 &&
+          a.matched.indexOf(this.tokens.length - 1) >= 0) {
+        this.cursor = this.tokens.length;
+      }
+      var confirmTo = isFinal ? this.cursor : target - CONFIG.confirmLag;
       if (confirmTo > this.committed) this.committed = confirmTo;
       this._syncPos();
       return this.cursor !== before;
