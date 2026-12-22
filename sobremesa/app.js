@@ -22,9 +22,9 @@ const els = {
   splash: $('#splash'), tabs: $('#tabs'), card: $('#card'),
   cardCategory: $('#cardCategory'), question: $('#questionText'),
   status: $('#cardStatus'), mainBtn: $('#mainBtn'), prevBtn: $('#prevBtn'),
-  nextBtn: $('#nextBtn'), ttsBtn: $('#ttsBtn'), ttsStopBtn: $('#ttsStopBtn'),
+  ttsBtn: $('#ttsBtn'), downloadBtn: $('#downloadBtn'),
   recordBtn: $('#recordBtn'), recStatus: $('#recStatus'), recTime: $('#recTime'),
-  downloadWrap: $('#downloadWrap'), note: $('#toolNote'),
+  note: $('#toolNote'),
   themeBtn: $('#themeBtn'), a11yBtn: $('#a11yBtn'), dialog: $('#a11yDialog'),
   awake: $('#awakeStatus'), video: $('#keepAwake'), hint: $('#categoryHint')
 };
@@ -95,6 +95,9 @@ let spinTimer = null;
 let pool = [];
 let poolIndex = 0;
 let current = null; // pregunta revelada en la tarjeta
+let recording = false;
+let lastRecording = null; // {url, filename} de la última grabación
+let ttsSpeaking = false;
 
 function reducedMotion() {
   return state.settings.noMotion ||
@@ -103,6 +106,9 @@ function reducedMotion() {
 
 function startRoulette() {
   stopTTS();
+  /* Si está grabando, se detiene antes de girar: el nombre del archivo
+     es la pregunta grabada y no puede quedar hablando de otra. */
+  if (recording) stopRecording();
   pool = buildPool(state.activeCategory);
   if (!pool.length) { els.status.textContent = 'No hay preguntas en esta categoría.'; return; }
   if (reducedMotion()) { reveal(pool[0]); return; }
@@ -140,7 +146,7 @@ function reveal(q) {
   if (cs.history[cs.history.length - 1] !== q.id) cs.history.push(q.id);
   cs.historyIndex = cs.history.length - 1;
   save();
-  showQuestion(q, 'A conversar. Cuando quieran, «Próxima».');
+  showQuestion(q, 'A conversar. Cuando quieran, giren de nuevo.');
 }
 
 function showQuestion(q, statusText) {
@@ -154,9 +160,9 @@ function showQuestion(q, statusText) {
 function updateControls() {
   const cs = catState(state.activeCategory);
   els.prevBtn.disabled = spinning || cs.historyIndex <= 0;
-  els.nextBtn.disabled = spinning;
-  els.ttsBtn.disabled = !current || spinning;
+  els.ttsBtn.disabled = !ttsSupported ? true : (ttsSpeaking ? false : (!current || spinning));
   els.recordBtn.disabled = recording ? false : (!current || spinning);
+  els.downloadBtn.disabled = !lastRecording;
 }
 
 /* ---------- Pestañas ---------- */
@@ -178,6 +184,7 @@ function renderTabs() {
 }
 
 function selectCategory(cat, focusTab) {
+  if (recording) stopRecording();
   if (spinning) { clearInterval(spinTimer); spinning = false; els.card.classList.remove('spinning'); }
   stopTTS();
   state.activeCategory = cat;
@@ -273,24 +280,32 @@ if (ttsSupported && window.speechSynthesis.onvoiceschanged !== undefined) {
 }
 function stopTTS() {
   if (ttsSupported) window.speechSynthesis.cancel();
-  els.ttsStopBtn.hidden = true;
+  ttsSpeaking = false;
+  els.ttsBtn.textContent = 'Escuchar pregunta';
+  updateControls();
 }
 els.ttsBtn.addEventListener('click', () => {
   if (!ttsSupported || !current) return;
+  if (ttsSpeaking) { stopTTS(); return; }
   stopTTS();
   const u = new SpeechSynthesisUtterance(current.text);
   const v = spanishVoice();
   if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'es-PR'; }
   u.rate = 0.95;
-  u.onend = u.onerror = () => { els.ttsStopBtn.hidden = true; };
-  els.ttsStopBtn.hidden = false;
+  u.onend = u.onerror = () => {
+    ttsSpeaking = false;
+    els.ttsBtn.textContent = 'Escuchar pregunta';
+    updateControls();
+  };
+  ttsSpeaking = true;
+  els.ttsBtn.textContent = 'Detener lectura';
+  updateControls();
   window.speechSynthesis.speak(u);
 });
-els.ttsStopBtn.addEventListener('click', stopTTS);
 
 /* ---------- Grabación de audio ---------- */
 let recorder = null, recChunks = [], recStream = null;
-let recording = false, recStart = 0, recTimer = null, recQuestion = null, recMime = '';
+let recStart = 0, recTimer = null, recQuestion = null, recMime = '';
 let downloadUrl = null;
 
 function sanitizeFilename(text) {
@@ -339,11 +354,10 @@ async function startRecording() {
   recorder.start(1000);
   recording = true;
   recStart = Date.now();
-  els.recordBtn.textContent = '■ Detener';
+  els.recordBtn.textContent = '■ Detener grabación';
   els.recordBtn.disabled = false;
   els.recStatus.hidden = false;
   els.note.textContent = '';
-  els.downloadWrap.hidden = true;
   const tick = () => {
     const s = Math.floor((Date.now() - recStart) / 1000);
     els.recTime.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
@@ -368,20 +382,20 @@ function finishRecording() {
     '_' + stamp(new Date()) + '.' + ext;
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
   downloadUrl = URL.createObjectURL(blob);
-  // Enlace visible siempre (respaldo para Safari/iOS) + descarga automática
-  els.downloadWrap.innerHTML = '';
-  const a = document.createElement('a');
-  a.href = downloadUrl;
-  a.download = filename;
-  a.textContent = 'Descargar grabación (.' + ext + ')';
-  els.downloadWrap.appendChild(a);
-  els.downloadWrap.hidden = false;
+  lastRecording = { url: downloadUrl, filename };
+  updateControls(); // habilita el botón amarillo de descarga
   const auto = document.createElement('a');
   auto.href = downloadUrl; auto.download = filename;
   document.body.appendChild(auto); auto.click(); auto.remove();
   els.note.textContent = 'Grabación lista: ' + filename;
 }
 els.recordBtn.addEventListener('click', () => { recording ? stopRecording() : startRecording(); });
+els.downloadBtn.addEventListener('click', () => {
+  if (!lastRecording) return;
+  const a = document.createElement('a');
+  a.href = lastRecording.url; a.download = lastRecording.filename;
+  document.body.appendChild(a); a.click(); a.remove();
+});
 
 /* ---------- Mantener pantalla encendida (video 2×2 + Wake Lock si existe) ---------- */
 /* Video MP4 silencioso mínimo (16×16, se muestra a 2×2 px) en Data URI: offline garantizado. */
@@ -417,23 +431,14 @@ els.mainBtn.addEventListener('click', () => { spinning ? stopRoulette() : startR
 els.card.addEventListener('click', (e) => {
   if (spinning && e.target !== els.mainBtn) stopRoulette();
 });
-els.nextBtn.addEventListener('click', () => {
-  const cs = catState(state.activeCategory);
-  if (cs.historyIndex < cs.history.length - 1) {
-    cs.historyIndex++;
-    save();
-    const q = byId.get(cs.history[cs.historyIndex]);
-    if (q) { showQuestion(q, ''); return; }
-  }
-  startRoulette(); // descarta la actual y gira de nuevo
-});
 els.prevBtn.addEventListener('click', () => {
+  if (recording) stopRecording();
   const cs = catState(state.activeCategory);
   if (cs.historyIndex > 0) {
     cs.historyIndex--;
     save();
     const q = byId.get(cs.history[cs.historyIndex]);
-    if (q) showQuestion(q, 'Pregunta anterior. «Próxima» regresa.');
+    if (q) showQuestion(q, 'Pregunta anterior.');
   }
 });
 

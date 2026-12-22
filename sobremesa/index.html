@@ -65,6 +65,11 @@
 </nav>
 
 <main>
+  <div class="controls" aria-label="Controles de la tarjeta">
+    <button id="prevBtn" type="button" disabled>← Volver a la anterior</button>
+    <button id="ttsBtn" type="button" disabled>Escuchar pregunta</button>
+  </div>
+
   <section class="card" id="card" aria-live="polite">
     <p class="card-category" id="cardCategory">Navidad</p>
     <p class="question" id="questionText">Toca el botón para girar la ruleta de preguntas.</p>
@@ -72,25 +77,18 @@
     <button id="mainBtn" type="button">Girar la ruleta</button>
   </section>
 
-  <div class="controls" aria-label="Controles de la tarjeta">
-    <button id="prevBtn" type="button" disabled>← Volver a la anterior</button>
-    <button id="nextBtn" type="button">Próxima →</button>
-  </div>
-
   <div class="tools">
-    <button id="ttsBtn" type="button" disabled>Escuchar pregunta</button>
-    <button id="ttsStopBtn" type="button" hidden>Detener lectura</button>
     <button id="recordBtn" type="button" disabled>● Grabar</button>
+    <button id="downloadBtn" type="button" disabled>Descargar última grabación</button>
   </div>
   <p class="rec-status" id="recStatus" hidden><span class="rec-dot" aria-hidden="true"></span> Grabando <span id="recTime">00:00</span></p>
-  <p class="download-wrap" id="downloadWrap" hidden></p>
   <p class="note" id="toolNote"></p>
 </main>
 
 <footer>
   <span>Hecho con ♥ por Inriris</span>
   <span id="awakeStatus" title="Método para mantener la pantalla encendida">Pantalla: al primer toque</span>
-  <span>v2</span>
+  <span>v3</span>
 </footer>
 
 <dialog id="a11yDialog" aria-labelledby="a11yTitle">

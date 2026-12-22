@@ -1,7 +1,7 @@
 /* Sobremesa — Service Worker (Cache First, 100% offline tras la primera carga)
    REGLA: cada cambio de código sube la versión de CACHE (v1 → v2 → v3…),
    si no el equipo sigue sirviendo la versión vieja para siempre. */
-const CACHE = 'sobremesa-v2';
+const CACHE = 'sobremesa-v3';
 const ASSETS = [
   './',
   'index.html',
