@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sobremesa — Juego de conversación familiar</title>
+<meta name="description" content="Sobremesa: juego de conversación familiar 100% offline. 400 preguntas para Navidad, cumpleaños, velorios y la mesa de todos los días.">
+<meta name="theme-color" content="#1E3A2F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sobremesa">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-category="navidad">
+<!-- Decoración sutil por categoría (sin interferir con la lectura) -->
+<div class="decor" aria-hidden="true">
+  <svg class="decor-a"><use id="decorUseA" href="#motif-snow"></use></svg>
+  <svg class="decor-b"><use id="decorUseB" href="#motif-snow"></use></svg>
+  <svg class="decor-c"><use id="decorUseC" href="#motif-snow"></use></svg>
+</div>
+
+<!-- Sprite de motivos decorativos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="motif-snow" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M50 5v90M12 27l76 46M88 27L12 73M50 5l-9 12M50 5l9 12M50 95l-9-12M50 95l9-12M12 27l15 1M12 27l7 13M88 73l-15-1M88 73l-7-13M88 27l-15 1M88 27l-7 13M12 73l15-1M12 73l7-13"/></g></symbol>
+    <symbol id="motif-leaf" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M82 18C45 20 20 45 18 82c37-2 62-27 64-64Z"/><path d="M18 82C35 60 55 40 82 18"/></g></symbol>
+    <symbol id="motif-candle" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M50 8c8 10 8 18 0 26-8-8-8-16 0-26Z"/><path d="M50 34v8M36 92V48a14 6 0 0 1 28 0v44M28 92h44"/></g></symbol>
+    <symbol id="motif-heart" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M50 84C20 62 10 45 10 31 10 18 20 10 31 10c8 0 15 4 19 11 4-7 11-11 19-11 11 0 21 8 21 21 0 14-10 31-40 53Z"/></symbol>
+    <symbol id="motif-star" viewBox="0 0 100 100"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M50 6l11 30 32 3-24 21 7 31-26-17-26 17 7-31L7 39l32-3Z"/></symbol>
+    <symbol id="motif-botanical" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M50 92V38M50 58C35 58 25 48 24 32c16 1 25 10 26 26ZM50 44c15 0 25-10 26-26-16 1-25 10-26 26Z"/></g></symbol>
+    <symbol id="motif-confetti" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="22" cy="24" r="6"/><rect x="62" y="14" width="16" height="16" rx="3"/><path d="M18 66l14 14M32 66L18 80M68 58c8 8 16 8 24 0M62 86h22"/></g></symbol>
+    <symbol id="motif-cup" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 42h52v22a16 16 0 0 1-16 16H34a16 16 0 0 1-16-16Z"/><path d="M70 48h6a10 10 0 0 1 0 20h-8M34 32c-4-6 4-8 0-14M52 32c-4-6 4-8 0-14M14 92h64"/></g></symbol>
+    <symbol id="motif-frame" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="12" y="16" width="76" height="62" rx="6"/><circle cx="34" cy="38" r="7"/><path d="M14 72l24-22 16 14 14-10 18 18"/></g></symbol>
+    <symbol id="motif-people" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="34" cy="32" r="12"/><circle cx="68" cy="32" r="12"/><path d="M12 86c2-16 12-24 22-24s20 8 22 24M52 68c4-4 10-6 16-6 10 0 18 8 20 24"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- Splash -->
+<div id="splash" role="button" tabindex="0" aria-label="Sobremesa. Toca para entrar.">
+  <img src="assets/icon.svg" alt="" width="168" height="168">
+  <p class="splash-name">Sobremesa</p>
+  <p class="splash-sub">Conversación familiar, sin prisa</p>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/icon.svg" alt="" width="38" height="38">
+    <div>
+      <h1>Sobremesa</h1>
+      <p id="categoryHint">Elige una pestaña y toca la tarjeta</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button id="themeBtn" type="button" aria-pressed="false">Oscuro</button>
+    <button id="a11yBtn" type="button" aria-haspopup="dialog" aria-label="Ajustes de accesibilidad">Aa</button>
+  </div>
+</header>
+
+<nav class="tabs-wrap" aria-label="Categorías">
+  <div id="tabs" role="tablist" aria-label="Categorías de preguntas"></div>
+</nav>
+
+<main>
+  <section class="card" id="card" aria-live="polite">
+    <p class="card-category" id="cardCategory">Navidad</p>
+    <p class="question" id="questionText">Toca el botón para girar la ruleta de preguntas.</p>
+    <p class="card-status" id="cardStatus">Cuando quieras detenerla, toca otra vez.</p>
+    <button id="mainBtn" type="button">Girar la ruleta</button>
+  </section>
+
+  <div class="controls" aria-label="Controles de la tarjeta">
+    <button id="prevBtn" type="button" disabled>← Volver a la anterior</button>
+    <button id="nextBtn" type="button">Próxima →</button>
+  </div>
+
+  <div class="tools">
+    <button id="ttsBtn" type="button" disabled>Escuchar pregunta</button>
+    <button id="ttsStopBtn" type="button" hidden>Detener lectura</button>
+    <button id="recordBtn" type="button" disabled>● Grabar</button>
+  </div>
+  <p class="rec-status" id="recStatus" hidden><span class="rec-dot" aria-hidden="true"></span> Grabando <span id="recTime">00:00</span></p>
+  <p class="download-wrap" id="downloadWrap" hidden></p>
+  <p class="note" id="toolNote"></p>
+</main>
+
+<footer>
+  <span>Hecho con ♥ por Inriris</span>
+  <span id="awakeStatus" title="Método para mantener la pantalla encendida">Pantalla: al primer toque</span>
+  <span>v1</span>
+</footer>
+
+<dialog id="a11yDialog" aria-labelledby="a11yTitle">
+  <form method="dialog" class="dialog-head">
+    <h2 id="a11yTitle">Accesibilidad</h2>
+    <button type="submit" aria-label="Cerrar ajustes">✕</button>
+  </form>
+  <div class="setting">
+    <label for="dyslexiaToggle"><strong>Modo dislexia</strong><small>Tipografía y espaciado más cómodos</small></label>
+    <input id="dyslexiaToggle" type="checkbox">
+  </div>
+  <div class="setting">
+    <label for="fontRange"><strong>Tamaño de fuente</strong><small id="fontValue">1.0×</small></label>
+    <div class="font-controls">
+      <button id="fontMinus" type="button" aria-label="Reducir fuente">A-</button>
+      <input id="fontRange" type="range" min="0.9" max="1.6" step="0.1" value="1">
+      <button id="fontPlus" type="button" aria-label="Aumentar fuente">A+</button>
+    </div>
+  </div>
+  <div class="setting">
+    <label for="contrastToggle"><strong>Alto contraste</strong><small>Lectura cómoda a distancia en la mesa</small></label>
+    <input id="contrastToggle" type="checkbox">
+  </div>
+  <div class="setting">
+    <label for="motionToggle"><strong>Sin animaciones</strong><small>Selección directa, sin ruleta rápida</small></label>
+    <input id="motionToggle" type="checkbox">
+  </div>
+  <p class="dialog-note">Los ajustes se guardan en este equipo. Sin cuentas y sin internet.</p>
+</dialog>
+
+<!-- Mantener pantalla encendida: video 2×2 px en loop (método compatible iOS/Android) -->
+<video id="keepAwake" width="2" height="2" playsinline muted loop aria-hidden="true" tabindex="-1"></video>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

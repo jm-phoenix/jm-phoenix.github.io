@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sobremesa">
+  <rect width="512" height="512" rx="112" fill="#1E3A2F"/>
+  <rect x="86" y="96" width="340" height="320" rx="44" fill="#F8F1E5"/>
+  <rect x="86" y="96" width="340" height="320" rx="44" fill="none" stroke="#E5B25D" stroke-width="10"/>
+  <!-- vapor que forma burbuja de diálogo -->
+  <path d="M196 150c-14-20 14-26 0-46M256 150c-14-20 14-26 0-46M316 150c-14-20 14-26 0-46" fill="none" stroke="#E5B25D" stroke-width="13" stroke-linecap="round" transform="translate(0 58)"/>
+  <!-- dos tazas sobre la mesa -->
+  <g fill="none" stroke="#1E3A2F" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 268h104v44a38 38 0 0 1-38 38h-28a38 38 0 0 1-38-38Z" fill="#fff"/>
+    <path d="M244 282h14a24 24 0 0 1 0 48h-18"/>
+    <path d="M268 268h104v44a38 38 0 0 1-38 38h-28a38 38 0 0 1-38-38Z" fill="#fff"/>
+    <path d="M372 282h14a24 24 0 0 1 0 48h-18"/>
+    <path d="M122 386h268" stroke="#6B2D2C"/>
+  </g>
+  <circle cx="192" cy="300" r="9" fill="#E5B25D"/>
+  <circle cx="320" cy="300" r="9" fill="#E5B25D"/>
+</svg>
