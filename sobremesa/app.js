@@ -235,6 +235,7 @@ function applySettings() {
   $('#motionToggle').checked = !!s.noMotion;
   $('#fontRange').value = s.fontScale;
   $('#fontValue').textContent = Number(s.fontScale).toFixed(1) + '×';
+  scheduleMeasure();
 }
 function bindSetting(id, key) {
   $(id).addEventListener('change', (e) => {
@@ -481,11 +482,55 @@ function hideSplash() {
 setTimeout(hideSplash, 1400);
 els.splash.addEventListener('click', hideSplash);
 
+
+/* ---------- Tamaño fijo de tarjeta ----------
+   Se mide la pregunta más larga del banco + 3 palabras esdrújulas de
+   colchón («rápidamente, cálidamente, mágicamente») en el equipo y con
+   los ajustes actuales, y esa altura se reserva para TODAS las tarjetas.
+   Así el botón «¡Detener!» no brinca de sitio durante la ruleta.
+   Se miden las 15 más largas por si el ajuste de líneas de otra
+   pregunta alta diera una tarjeta mayor que la más larga en caracteres. */
+const ESDRUJULAS = ' rápidamente, cálidamente, mágicamente.';
+function measureCardHeight() {
+  if (!QUESTIONS.length || !els.question) return;
+  const cardStyle = getComputedStyle(els.card);
+  const innerWidth = els.card.clientWidth -
+    parseFloat(cardStyle.paddingLeft) - parseFloat(cardStyle.paddingRight);
+  const clone = els.question.cloneNode(false);
+  clone.removeAttribute('id');
+  clone.setAttribute('aria-hidden', 'true');
+  /* Ancho interior de la tarjeta; el max-width en ch de la clase .question
+     sigue aplicando al clon, igual que a la pregunta visible. */
+  clone.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;' +
+    'min-height:0;height:auto;width:' + innerWidth + 'px;';
+  els.card.appendChild(clone);
+  const candidates = QUESTIONS.slice()
+    .sort((a, b) => b.text.length - a.text.length).slice(0, 15);
+  let tallest = 0;
+  for (const q of candidates) {
+    clone.textContent = q.text + ESDRUJULAS;
+    tallest = Math.max(tallest, clone.offsetHeight);
+  }
+  clone.remove();
+  if (tallest > 0) {
+    document.documentElement.style.setProperty('--question-min-height', tallest + 'px');
+  }
+}
+let measureTimer = null;
+function scheduleMeasure() {
+  clearTimeout(measureTimer);
+  measureTimer = setTimeout(measureCardHeight, 120);
+}
+window.addEventListener('resize', scheduleMeasure);
+window.addEventListener('orientationchange', scheduleMeasure);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleMeasure);
+
 /* ---------- Arranque ---------- */
 applyTheme();
 applySettings();
 if (!byCategory.has(state.activeCategory)) state.activeCategory = CATEGORIES[0].id;
 selectCategory(state.activeCategory, false);
+measureCardHeight();
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

@@ -2,6 +2,7 @@
    Sin dependencias externas: todo funciona offline. */
 :root{
   --font-scale:1;
+  --question-min-height:10em; /* lo calcula app.js: pregunta más larga + 3 esdrújulas */
   --bg:#F8F1E5; --surface:#FFFDF7; --text:#22312A; --muted:#5B6B62;
   --accent:#1E3A2F; --accent-2:#8A2F2B; --gold:#B9822E; --gold-soft:#E5B25D;
   --border:#DCCDB4; --btn-text:#FFFDF7; --focus:#0B5FFF;
@@ -101,13 +102,16 @@ main{max-width:880px;margin:0 auto;padding:.4rem 1rem 1rem}
   padding:clamp(1.4rem,5vw,2.6rem) clamp(1.1rem,5vw,2.6rem) 1.8rem;min-height:320px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
 .card-category{margin:0;text-transform:uppercase;letter-spacing:.16em;font-size:.82rem;
-  font-weight:700;color:var(--accent-2)}
-.question{font-family:Georgia,"Times New Roman",serif;margin:0;max-width:22ch;
-  font-size:calc(clamp(1.55rem,6vw,2.5rem) * var(--font-scale));line-height:1.28;text-wrap:balance}
+  font-weight:700;color:var(--accent-2);min-height:3em;display:flex;align-items:center;justify-content:center}
+.question{font-family:Georgia,"Times New Roman",serif;margin:0;max-width:22ch;width:100%;
+  font-size:calc(clamp(1.55rem,6vw,2.5rem) * var(--font-scale));line-height:1.28;text-wrap:balance;
+  /* Altura fija para todas: la de la pregunta más larga + 3 palabras esdrújulas
+     (medida en vivo por app.js). Así el botón de detener no brinca en la ruleta. */
+  min-height:var(--question-min-height);display:flex;align-items:center;justify-content:center}
 body.dyslexia .question{font-family:inherit}
 .card.spinning .question{opacity:.72}
-.card-status{margin:0;color:var(--muted);font-size:.95rem;min-height:1.4em}
-#mainBtn{background:var(--accent);color:var(--btn-text);border-color:var(--accent);
+.card-status{margin:0;color:var(--muted);font-size:.95rem;min-height:3em;display:flex;align-items:center;justify-content:center}
+#mainBtn{margin-top:auto;background:var(--accent);color:var(--btn-text);border-color:var(--accent);
   font-size:1.12rem;font-weight:700;padding:.9rem 2rem;min-height:58px;min-width:min(320px,86%)}
 #mainBtn:hover{filter:brightness(1.12)}
 
