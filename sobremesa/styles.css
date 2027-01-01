@@ -26,6 +26,7 @@ body[data-category="sobremesa_reir"]{--accent:#1E3A2F;--accent-2:#C06B2B;--gold:
 body[data-category="sobremesa_recuerdos"]{--accent:#5B4632;--accent-2:#1E3A2F;--gold:#B9822E}
 body[data-category="sobremesa_quien"]{--accent:#6B2D2C;--accent-2:#1E3A2F;--gold:#B9822E}
 body[data-category="sobremesa_corazon"]{--accent:#7A2E3F;--accent-2:#1E3A2F;--gold:#B9822E}
+body[data-category="sobremesa_agradecer"]{--accent:#8A5A1E;--accent-2:#1E3A2F;--gold:#B9822E}
 html[data-theme="dark"] body{--accent:#7FB69E}
 html[data-theme="dark"] body[data-category="accion_de_gracias"]{--accent:#E0A37E}
 html[data-theme="dark"] body[data-category="velorios_homenajes"]{--accent:#9DB4C8}
@@ -36,6 +37,7 @@ html[data-theme="dark"] body[data-category="cumpleanos_otras"]{--accent:#B7B2E8}
 html[data-theme="dark"] body[data-category="sobremesa_recuerdos"]{--accent:#D3B48F}
 html[data-theme="dark"] body[data-category="sobremesa_quien"]{--accent:#E3A7AC}
 html[data-theme="dark"] body[data-category="sobremesa_corazon"]{--accent:#E8A9B8}
+html[data-theme="dark"] body[data-category="sobremesa_agradecer"]{--accent:#E8C98A}
 
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -162,3 +164,5 @@ dialog::backdrop{background:rgba(10,20,16,.55)}
 @media (min-width:900px){
   .question{max-width:26ch}
 }
+
+.round-info{text-align:center;color:var(--muted);margin:0 0 .8rem;font-weight:600;letter-spacing:.02em}

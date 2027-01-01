@@ -13,8 +13,16 @@ const MOTIFS = {
   ano_nuevo_reyes: '#motif-star', madres_padres: '#motif-botanical',
   cumpleanos_otras: '#motif-confetti', sobremesa_reir: '#motif-cup',
   sobremesa_recuerdos: '#motif-frame', sobremesa_quien: '#motif-people',
-  sobremesa_corazon: '#motif-heart'
+  sobremesa_corazon: '#motif-heart', sobremesa_agradecer: '#motif-heart'
 };
+
+/* Partida de 4 rondas: escalera de intimidad tipo Aron (1997) + cierre. */
+const ROUNDS = [
+  { level: 1, name: 'Para reír', sub: 'apertura' },
+  { level: 2, name: 'Para recordar', sub: 'personal' },
+  { level: 3, name: 'Para conectar', sub: 'íntimo' },
+  { level: 4, name: 'Para agradecer', sub: 'cierre' }
+];
 
 const LS_KEY = 'sobremesa:v1';
 const $ = (s) => document.querySelector(s);
@@ -22,7 +30,8 @@ const els = {
   splash: $('#splash'), tabs: $('#tabs'), card: $('#card'),
   cardCategory: $('#cardCategory'), question: $('#questionText'),
   status: $('#cardStatus'), mainBtn: $('#mainBtn'), prevBtn: $('#prevBtn'),
-  ttsBtn: $('#ttsBtn'), downloadBtn: $('#downloadBtn'),
+  ttsBtn: $('#ttsBtn'), passBtn: $('#passBtn'), roundInfo: $('#roundInfo'),
+  downloadBtn: $('#downloadBtn'),
   recordBtn: $('#recordBtn'), recStatus: $('#recStatus'), recTime: $('#recTime'),
   note: $('#toolNote'),
   themeBtn: $('#themeBtn'), a11yBtn: $('#a11yBtn'), dialog: $('#a11yDialog'),
@@ -69,24 +78,30 @@ function shuffle(arr) {
   return a;
 }
 
-/* Arma el pool de 10 según la regla de reinicio:
-   - Si quedan >=10 sin servir: pool sale de las no servidas.
-   - Si quedan <10: se reintegran todas, pero las últimas 9 servidas
-     quedan fuera de esta selección (y siguen marcadas como servidas,
-     así no se repiten hasta agotar el resto). */
-function buildPool(cat) {
-  const all = byCategory.get(cat) || [];
+/* Arma el pool de 5 de la sección (categoría × nivel de la ronda):
+   - Si quedan >=5 sin servir en la sección: pool sale de las no servidas.
+   - Si quedan <5: se reintegran las de la sección, pero las últimas 4
+     servidas quedan fuera de esta selección (y siguen marcadas, así no
+     se repiten hasta agotar el resto). Cada sección tiene 15+. */
+function buildPool(cat, level) {
+  const section = (byCategory.get(cat) || []).filter((q) => q.level === level);
   const cs = catState(cat);
   const servedSet = new Set(cs.served.filter((id) => byId.has(id)));
-  let candidates = all.filter((q) => !servedSet.has(q.id));
-  if (candidates.length < 10) {
-    const last9 = cs.served.slice(-9);
-    cs.served = last9.slice();
-    const excluded = new Set(last9);
-    candidates = all.filter((q) => !excluded.has(q.id));
+  let candidates = section.filter((q) => !servedSet.has(q.id));
+  if (candidates.length < 5) {
+    const sectionServed = cs.served.filter((id) => {
+      const q = byId.get(id); return q && q.category === cat && q.level === level;
+    });
+    const last4 = sectionServed.slice(-4);
+    const keep = new Set(last4);
+    cs.served = cs.served.filter((id) => {
+      const q = byId.get(id);
+      return !(q && q.category === cat && q.level === level) || keep.has(id);
+    });
+    candidates = section.filter((q) => !keep.has(q.id));
     save();
   }
-  return shuffle(candidates).slice(0, Math.min(10, candidates.length));
+  return shuffle(candidates).slice(0, Math.min(5, candidates.length));
 }
 
 /* ---------- Ruleta ---------- */
@@ -98,6 +113,16 @@ let current = null; // pregunta revelada en la tarjeta
 let recording = false;
 let lastRecording = null; // {url, filename} de la última grabación
 let ttsSpeaking = false;
+let round = 1; // ronda actual de la partida (1-4)
+let phase = 'ready'; // ready | spinning | revealed | finished
+
+function updateRoundUI() {
+  const dots = ROUNDS.map((r, i) => (i < round ? '●' : '○')).join(' ');
+  const r = ROUNDS[round - 1];
+  els.roundInfo.textContent = phase === 'finished'
+    ? '● ● ● ●  Partida terminada'
+    : dots + '  Ronda ' + round + ' de 4 · ' + r.name + ' (' + r.sub + ')';
+}
 
 function reducedMotion() {
   return state.settings.noMotion ||
@@ -109,15 +134,17 @@ function startRoulette() {
   /* Si está grabando, se detiene antes de girar: el nombre del archivo
      es la pregunta grabada y no puede quedar hablando de otra. */
   if (recording) stopRecording();
-  pool = buildPool(state.activeCategory);
-  if (!pool.length) { els.status.textContent = 'No hay preguntas en esta categoría.'; return; }
+  pool = buildPool(state.activeCategory, ROUNDS[round - 1].level);
+  if (!pool.length) { els.status.textContent = 'No hay preguntas en esta ronda.'; return; }
   if (reducedMotion()) { reveal(pool[0]); return; }
   spinning = true;
+  phase = 'spinning';
   els.card.setAttribute('aria-live', 'off');
   poolIndex = 0;
   els.card.classList.add('spinning');
   els.mainBtn.textContent = '¡Detener!';
-  els.status.textContent = 'Girando… toca «Detener» cuando quieras.';
+  els.status.textContent = 'Ronda ' + round + ': ' + ROUNDS[round - 1].name + '. Girando… toca «Detener» cuando quieras.';
+  updateRoundUI(); updateControls();
   els.question.textContent = pool[0].text;
   clearInterval(spinTimer);
   spinTimer = setInterval(() => {
@@ -146,15 +173,46 @@ function reveal(q) {
   if (cs.history[cs.history.length - 1] !== q.id) cs.history.push(q.id);
   cs.historyIndex = cs.history.length - 1;
   save();
-  showQuestion(q, 'A conversar. Cuando quieran, giren de nuevo.');
+  phase = 'revealed';
+  const status = round < 4
+    ? 'A conversar. Quien pregunta, también responde. Cuando quieran, la próxima ronda.'
+    : 'Última ronda. A agradecer, y aterrizamos suave.';
+  showQuestion(q, status);
 }
 
 function showQuestion(q, statusText) {
   current = q;
   els.question.textContent = q.text;
   els.status.textContent = statusText || '';
-  els.mainBtn.textContent = 'Girar la ruleta';
+  if (phase === 'revealed') {
+    els.mainBtn.textContent = round < 4
+      ? 'Siguiente ronda: ' + ROUNDS[round].name + ' →'
+      : 'Terminar partida';
+  } else if (phase === 'finished') {
+    els.mainBtn.textContent = 'Nueva partida';
+  } else {
+    els.mainBtn.textContent = 'Girar la ruleta';
+  }
+  updateRoundUI();
   updateControls();
+}
+
+function mainAction() {
+  if (spinning) { stopRoulette(); return; }
+  if (phase === 'revealed') {
+    if (round < 4) { round++; phase = 'ready'; startRoulette(); }
+    else {
+      phase = 'finished';
+      if (recording) stopRecording();
+      stopTTS();
+      els.status.textContent = 'Partida terminada. Cuando quieran, otra sobremesa.';
+      els.mainBtn.textContent = 'Nueva partida';
+      updateRoundUI(); updateControls();
+    }
+    return;
+  }
+  if (phase === 'finished') { round = 1; phase = 'ready'; }
+  startRoulette();
 }
 
 function updateControls() {
@@ -163,6 +221,7 @@ function updateControls() {
   els.ttsBtn.disabled = !ttsSupported ? true : (ttsSpeaking ? false : (!current || spinning));
   els.recordBtn.disabled = recording ? false : (!current || spinning);
   els.downloadBtn.disabled = !lastRecording;
+  els.passBtn.disabled = spinning || phase !== 'revealed';
 }
 
 /* ---------- Pestañas ---------- */
@@ -199,15 +258,17 @@ function selectCategory(cat, focusTab) {
     if (u) u.setAttribute('href', motif);
   });
   renderTabs();
+  round = 1; phase = 'ready';
   const cs = catState(cat);
   const last = cs.historyIndex >= 0 ? byId.get(cs.history[cs.historyIndex]) : null;
   if (last) {
-    showQuestion(last, 'Última pregunta de esta pestaña. Gira para una nueva.');
+    showQuestion(last, 'Última pregunta de esta pestaña. Gira para empezar la partida: ronda 1, Para reír.');
   } else {
     current = null;
-    els.question.textContent = 'Toca el botón para girar la ruleta de preguntas.';
-    els.status.textContent = 'Cuando quieras detenerla, toca otra vez.';
+    els.question.textContent = 'Partida de 4 rondas: reír, recordar, conectar y agradecer.';
+    els.status.textContent = 'Una pregunta por ronda, responde toda la mesa. Gira para empezar.';
     els.mainBtn.textContent = 'Girar la ruleta';
+    updateRoundUI();
     updateControls();
   }
   if (focusTab) {
@@ -427,7 +488,12 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* ---------- Controles principales ---------- */
-els.mainBtn.addEventListener('click', () => { spinning ? stopRoulette() : startRoulette(); });
+els.mainBtn.addEventListener('click', mainAction);
+els.passBtn.addEventListener('click', () => {
+  if (phase !== 'revealed' || spinning) return;
+  phase = 'ready';
+  startRoulette(); // Pasar sin castigo: otra pregunta de la misma ronda
+});
 els.card.addEventListener('click', (e) => {
   if (spinning && e.target !== els.mainBtn) stopRoulette();
 });
@@ -450,7 +516,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ' ' || e.key === 'Enter') {
     if (tag === 'button' || tag === 'input' || tag === 'a') return; // el botón enfocado manda
     e.preventDefault();
-    spinning ? stopRoulette() : startRoulette();
+    mainAction();
   } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
     if (e.target.getAttribute && e.target.getAttribute('role') === 'tab') {
       e.preventDefault();
