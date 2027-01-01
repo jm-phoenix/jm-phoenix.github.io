@@ -84,13 +84,20 @@ header,nav,main,footer{position:relative;z-index:1}
 .topbar{position:sticky;top:0;z-index:30;background:var(--bg);
   border-bottom:1px solid var(--border);
   display:flex;justify-content:space-between;align-items:center;gap:1rem;
-  margin:0 auto;padding:.65rem max(1rem,calc((100vw - 880px)/2 + 1rem))}
+  margin:0 auto;padding:calc(.65rem + env(safe-area-inset-top)) max(1rem,calc((100vw - 880px)/2 + 1rem)) .65rem}
 .brand{display:flex;gap:.8rem;align-items:center;min-width:0}
 .brand img{border-radius:10px}
 .brand h1{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;margin:0;line-height:1.1}
 .brand p{margin:.15rem 0 0;color:var(--muted);font-size:.92rem}
 .top-actions{display:flex;gap:.5rem;flex-shrink:0}
-#a11yBtn{font-weight:700;min-width:52px}
+#menuBtn{font-weight:700;min-width:52px;font-size:1.25rem;line-height:1}
+.top-actions{position:relative}
+.menu{position:absolute;top:calc(100% + .5rem);right:0;z-index:40;min-width:220px;
+  background:var(--surface);border:2px solid var(--border);border-radius:18px;
+  box-shadow:var(--shadow);padding:.5rem;display:flex;flex-direction:column;gap:.35rem}
+.menu[hidden]{display:none}
+.menu button{border-radius:12px;text-align:left;font-weight:600;border-color:transparent}
+.menu button:hover{border-color:var(--accent)}
 
 /* Pestañas */
 .tabs-wrap{max-width:880px;margin:0 auto;padding:.4rem 0 .2rem}
@@ -166,3 +173,7 @@ dialog::backdrop{background:rgba(10,20,16,.55)}
 }
 
 .round-info{text-align:center;color:var(--muted);margin:0 0 .8rem;font-weight:600;letter-spacing:.02em}
+
+.instructions p,.instructions li{margin:.55rem 0}
+.instructions ol{margin:.4rem 0;padding-left:1.4rem}
+dialog{max-height:calc(100dvh - 2rem);overflow:auto}

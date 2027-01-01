@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sobremesa — Juego de conversación familiar</title>
-<meta name="description" content="Sobremesa: juego de conversación familiar 100% offline. 400 preguntas para Navidad, cumpleaños, velorios y la mesa de todos los días.">
+<meta name="description" content="Sobremesa: juego de conversación familiar 100% offline. 969 preguntas para Navidad, cumpleaños, velorios y la mesa de todos los días.">
 <meta name="theme-color" content="#1E3A2F">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -56,8 +56,12 @@
     </div>
   </div>
   <div class="top-actions">
-    <button id="themeBtn" type="button" aria-pressed="false">Oscuro</button>
-    <button id="a11yBtn" type="button" aria-haspopup="dialog" aria-label="Ajustes de accesibilidad">Aa</button>
+    <button id="menuBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="mainMenu" aria-label="Menú">☰</button>
+    <div id="mainMenu" class="menu" role="menu" hidden>
+      <button id="instructionsBtn" type="button" role="menuitem">Instrucciones</button>
+      <button id="themeBtn" type="button" role="menuitem" aria-pressed="false">Tema oscuro</button>
+      <button id="a11yBtn" type="button" role="menuitem" aria-haspopup="dialog">Accesibilidad</button>
+    </div>
   </div>
 </header>
 
@@ -75,7 +79,7 @@
 
   <section class="card" id="card" aria-live="polite">
     <p class="card-category" id="cardCategory">Navidad</p>
-    <p class="question" id="questionText">Toca el botón para girar la ruleta de preguntas.</p>
+    <p class="question" id="questionText">Bienvenidos a la sobremesa.</p>
     <p class="card-status" id="cardStatus">Cuando quieras detenerla, toca otra vez.</p>
     <button id="mainBtn" type="button">Girar la ruleta</button>
   </section>
@@ -90,9 +94,30 @@
 
 <footer>
   <span>Hecho con ♥ por Inriris</span>
-  <span id="awakeStatus" title="Método para mantener la pantalla encendida">Pantalla: al primer toque</span>
-  <span>v5</span>
+  <span>v6</span>
 </footer>
+
+<dialog id="instructionsDialog" aria-labelledby="instructionsTitle">
+  <form method="dialog" class="dialog-head">
+    <h2 id="instructionsTitle">Instrucciones</h2>
+    <button type="submit" aria-label="Cerrar instrucciones">✕</button>
+  </form>
+  <div class="instructions">
+    <p><strong>La partida tiene 4 rondas</strong>, una pregunta por ronda, y responde toda la mesa:</p>
+    <ol>
+      <li><strong>Para reír</strong> — apertura, para calentar.</li>
+      <li><strong>Para recordar</strong> — personal, historias y memoria.</li>
+      <li><strong>Para conectar</strong> — íntimo, lo que cuesta decir.</li>
+      <li><strong>Para agradecer</strong> — cierre, aterrizamos suave.</li>
+    </ol>
+    <p>Toca <strong>«Girar la ruleta»</strong> y otra vez <strong>«¡Detener!»</strong> cuando quieras. La pregunta que salga es la de la ronda.</p>
+    <p><strong>Quien pregunta, también responde.</strong> Nadie se expone solo.</p>
+    <p>Si una pregunta no cae bien, toca <strong>«Pasar»</strong>: sale otra de la misma ronda, sin castigo. Y cualquiera puede pasar su turno de responder.</p>
+    <p>Al terminar la cuarta ronda vuelves a la tarjeta de bienvenida. Cambiar de pestaña empieza una partida nueva en esa categoría.</p>
+    <p>Con <strong>«Grabar»</strong> guardas la conversación de esa pregunta; la grabación se baja sola al detenerla, con el nombre de la pregunta. Si giras la ruleta grabando, la grabación se detiene primero.</p>
+    <p><strong>«Escuchar pregunta»</strong> la lee en voz alta y <strong>«Volver a la anterior»</strong> regresa a la pregunta pasada. Las preguntas no se repiten hasta agotar la sección.</p>
+  </div>
+</dialog>
 
 <dialog id="a11yDialog" aria-labelledby="a11yTitle">
   <form method="dialog" class="dialog-head">

@@ -35,7 +35,9 @@ const els = {
   recordBtn: $('#recordBtn'), recStatus: $('#recStatus'), recTime: $('#recTime'),
   note: $('#toolNote'),
   themeBtn: $('#themeBtn'), a11yBtn: $('#a11yBtn'), dialog: $('#a11yDialog'),
-  awake: $('#awakeStatus'), video: $('#keepAwake'), hint: $('#categoryHint')
+  menuBtn: $('#menuBtn'), menu: $('#mainMenu'),
+  instructionsBtn: $('#instructionsBtn'), instructionsDialog: $('#instructionsDialog'),
+  video: $('#keepAwake'), hint: $('#categoryHint')
 };
 
 /* ---------- Estado persistente ---------- */
@@ -197,6 +199,17 @@ function showQuestion(q, statusText) {
   updateControls();
 }
 
+function showWelcome(statusText) {
+  current = null;
+  const label = (CATEGORIES.find((c) => c.id === state.activeCategory) || {}).label || '';
+  els.question.textContent = 'Bienvenidos a la sobremesa de ' + label + '.';
+  els.status.textContent = statusText ||
+    'Partida de 4 rondas: reír, recordar, conectar y agradecer. Gira la ruleta para empezar.';
+  els.mainBtn.textContent = 'Girar la ruleta';
+  updateRoundUI();
+  updateControls();
+}
+
 function mainAction() {
   if (spinning) { stopRoulette(); return; }
   if (phase === 'revealed') {
@@ -205,13 +218,11 @@ function mainAction() {
       phase = 'finished';
       if (recording) stopRecording();
       stopTTS();
-      els.status.textContent = 'Partida terminada. Cuando quieran, otra sobremesa.';
-      els.mainBtn.textContent = 'Nueva partida';
-      updateRoundUI(); updateControls();
+      round = 1; phase = 'ready';
+      showWelcome('Partida terminada. Cuando quieran, otra sobremesa: gira la ruleta.');
     }
     return;
   }
-  if (phase === 'finished') { round = 1; phase = 'ready'; }
   startRoulette();
 }
 
@@ -259,18 +270,7 @@ function selectCategory(cat, focusTab) {
   });
   renderTabs();
   round = 1; phase = 'ready';
-  const cs = catState(cat);
-  const last = cs.historyIndex >= 0 ? byId.get(cs.history[cs.historyIndex]) : null;
-  if (last) {
-    showQuestion(last, 'Última pregunta de esta pestaña. Gira para empezar la partida: ronda 1, Para reír.');
-  } else {
-    current = null;
-    els.question.textContent = 'Partida de 4 rondas: reír, recordar, conectar y agradecer.';
-    els.status.textContent = 'Una pregunta por ronda, responde toda la mesa. Gira para empezar.';
-    els.mainBtn.textContent = 'Girar la ruleta';
-    updateRoundUI();
-    updateControls();
-  }
+  showWelcome();
   if (focusTab) {
     const tab = document.getElementById('tab-' + cat);
     if (tab) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
@@ -282,7 +282,7 @@ function applyTheme() {
   const dark = state.theme ? state.theme === 'dark'
     : window.matchMedia('(prefers-color-scheme: dark)').matches;
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  els.themeBtn.textContent = dark ? 'Claro' : 'Oscuro';
+  els.themeBtn.textContent = dark ? 'Tema claro' : 'Tema oscuro';
   els.themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
 }
 els.themeBtn.addEventListener('click', () => {
@@ -320,7 +320,27 @@ function setFont(v) {
 $('#fontRange').addEventListener('input', (e) => setFont(parseFloat(e.target.value)));
 $('#fontMinus').addEventListener('click', () => setFont(state.settings.fontScale - 0.1));
 $('#fontPlus').addEventListener('click', () => setFont(state.settings.fontScale + 0.1));
+function closeMenu() {
+  els.menu.hidden = true;
+  els.menuBtn.setAttribute('aria-expanded', 'false');
+}
+els.menuBtn.addEventListener('click', () => {
+  const open = els.menu.hidden;
+  els.menu.hidden = !open;
+  els.menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) els.instructionsBtn.focus();
+});
+document.addEventListener('click', (e) => {
+  if (!els.menu.hidden && !els.menu.contains(e.target) && e.target !== els.menuBtn) closeMenu();
+});
+els.instructionsBtn.addEventListener('click', () => {
+  closeMenu();
+  if (typeof els.instructionsDialog.showModal === 'function') els.instructionsDialog.showModal();
+  else els.instructionsDialog.setAttribute('open', '');
+});
+els.themeBtn.addEventListener('click', closeMenu);
 els.a11yBtn.addEventListener('click', () => {
+  closeMenu();
   if (typeof els.dialog.showModal === 'function') els.dialog.showModal();
   else els.dialog.setAttribute('open', '');
 });
@@ -468,12 +488,10 @@ async function startKeepAwake() {
   try {
     els.video.src = KEEPAWAKE_SRC;
     await els.video.play();
-    els.awake.textContent = 'Pantalla: video activo';
   } catch (e) { /* se intenta Wake Lock abajo */ }
   try {
     if ('wakeLock' in navigator) {
       wakeLock = await navigator.wakeLock.request('screen');
-      els.awake.textContent = 'Pantalla: Wake Lock + video';
       wakeLock.addEventListener('release', () => { wakeLock = null; });
     }
   } catch (e) { /* el video sigue siendo el método principal */ }
@@ -511,8 +529,8 @@ els.prevBtn.addEventListener('click', () => {
 /* ---------- Teclado ---------- */
 document.addEventListener('keydown', (e) => {
   const tag = (e.target.tagName || '').toLowerCase();
-  if (e.key === 'Escape' && els.dialog.open) { els.dialog.close(); return; }
-  if (els.dialog.open) return;
+  if (e.key === 'Escape' && !els.menu.hidden) { closeMenu(); els.menuBtn.focus(); return; }
+  if (els.dialog.open || els.instructionsDialog.open) return;
   if (e.key === ' ' || e.key === 'Enter') {
     if (tag === 'button' || tag === 'input' || tag === 'a') return; // el botón enfocado manda
     e.preventDefault();
